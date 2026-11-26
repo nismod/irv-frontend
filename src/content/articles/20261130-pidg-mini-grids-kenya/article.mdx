@@ -1,0 +1,381 @@
+import { defineArticleMeta } from '@/content/articles/article-meta';
+
+import fig2Placeholder from './fig2-placeholder-subcounty-wealth.png';
+import fig3SiteInspection from './fig3-site-inspection.png';
+import fig4NeedVsRisk from './fig4-need-vs-risk.png';
+import {
+  sitesViewLayers,
+} from './map-layers';
+import { ArticleTable, table1, table2, table3 } from './tables';
+import thumbnail from './thumbnail.png';
+import fig2Video from './fig2-national-tool-video.mp4';
+import logoHowden from './logo-howden-foundation.png';
+import logoOxford from './logo-oxford-eci.png';
+import logoPidg from './logo-pidg.png';
+
+export const meta = defineArticleMeta({
+  title: 'Mini-grid investments in Kenya: who benefits, and are the assets at risk?',
+  description:
+    'A case study showing how an infrastructure investor (PIDG) can use the GRI Risk Viewer and national metrics to screen mini-grid investments for social need and climate risk.',
+  date: '2026-11-30',
+  author: 'Mark Bernhofen (University of Oxford) & Stuart Cannon (PIDG)',
+  thumbnail,
+});
+
+Solar mini-grids can bring first-time or much improved electricity access to
+communities that are not served by national grid infrastructure. This case study
+follows a portfolio of mini-grid investments supported by the [Private Infrastructure
+Development Group (PIDG)](https://pidg.org/) in north-west Kenya through two questions
+central to such investments: who do they help, and will the assets continue to serve their
+beneficiaries as climate risks increase?
+
+It shows how the Global Resilience Index (GRI) Risk Viewer and the new national metric
+functionality can help answer these questions at the earliest stages of investment 
+decision-making. 
+
+<Callout title="Key messages">
+
+- **Targeting.** About 60% of the mini-grid sites are in sub-counties ranked
+  among Kenya's 22 poorest (out of 290) on the Relative Wealth Index.
+- **People.** In Loima and Turkana North, more than 70% of the people exposed to
+  a 1-in-100-year flood are in Kenya's poorest fifth. In Turkana West, flooding
+  disrupts school access for 5,700 children in an average year.
+- **Assets.** A first-order screen flags more than half the sites as exposed to at least
+  one climate hazard (flooding, extreme heat, drought or earthquakes). This
+  informs which hazards to investigate at which site, ahead of detailed
+  assessment and climate-proofing.
+- **Workflow.** Free, open tools give a two-step screen (who benefits, and what
+  is at risk) that fits into early appraisal and due diligence, ahead of
+  detailed engineering studies.
+
+</Callout>
+
+## The investor's decision problem
+
+Off-grid energy is a priority sector for PIDG because of its high development
+impact and its potential to build the climate resilience of the communities it
+serves. Mini-grids power livelihoods and businesses, agricultural processing,
+cooling and refrigeration, water pumping, clinics and schools. Each of these can
+equip households with the tools to cope with and recover from floods, droughts,
+heatwaves and other climate extremes.
+
+During early-stage appraisal, though, investors face three challenges:
+
+- **Who benefits.** There is often a limited view of _who_ an investment will
+  reach, yet capital should go to projects that support the people most in need
+  and most vulnerable.
+- **Physical climate risk.** There is often a limited view of the climate
+  hazards facing small, distributed assets. A mini-grid that fails in a flood or
+  degrades in extreme heat stops delivering its benefits, often to people with no
+  alternative.
+- **Enhancing impact.** Investors need to understand how the impact and
+  resilience-building features of an investment can be strengthened, for example
+  through the additional services provided by a mini-grid.
+
+## The investment: solar mini-grids in Turkana
+
+Turkana County in north-west Kenya is largely arid and semi-arid, and many
+households depend on pastoralism. At just 8.8%, it has the lowest rate of
+electricity access of any county in Kenya ([2019 Kenya Population and Housing
+Census](https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-4-Distribution-of-Population-by-Socio-Economic-Characteristics.pdf)).
+Heavy rain can bring sudden flooding along its rivers and seasonal watercourses,
+while high temperatures and recurrent drought put constant pressure on
+livelihoods.
+
+PIDG is working with renewable energy developer Rural Village Energy Solutions
+(RVE.SOL) to support the scale-up of its multi-sector KUDURA Power East Africa
+(KPEA) business. Through a USD 4.2m equity investment and a USD 474,000 technical
+assistance grant, within a total project cost of USD 11.3m, PIDG is supporting
+the KUDURA mini-grid project, which includes 20 mini-grid sites in Turkana
+County.
+
+For this case study we use an earlier-stage pipeline of 28 sites in Turkana
+County (Figure 1), which was later refined to the 20 sites being
+implemented. The full pipeline is used to show how the tools work and how they
+fit into investment decision-making.
+
+<ArticleFigure
+  title="Figure 1. Mini-grid sites in north-west Kenya"
+  caption="Original pipeline of 28 mini-grid sites in Turkana County."
+>
+  <ArticleMap
+    viewLayers={sitesViewLayers}
+    height={420}
+    initialViewState={{
+      latitude: 3.0,
+      longitude: 35.6,
+      zoom: 6.3,
+      minZoom: 5, 
+      maxZoom: 10,
+    }}
+  ></ArticleMap>
+</ArticleFigure>
+
+Each mini-grid is a solar PV and battery system of 20&ndash;60 kWp that provides
+household and business connections. Some sites also provide street lighting,
+which improves security and supports night-time trading. A pilot water project,
+which pumps and purifies water, has also been trialled, with plans to scale up.
+Customers buy both power and water using the same electronic tokens.
+
+### Appraising a site: the current approach
+
+Developers such as KUDURA have historically identified new mini-grid sites
+through government referrals, community petitions and outreach, screened against
+grid extension plans and demographic data before field surveys. A growing number
+of open-source tools support this, mostly focused on electricity access data.
+
+These criteria test whether a site is viable. They say less about who the
+investment will reach, how climate-vulnerable those people are, or how a flood or
+drought would affect them. That is the gap the national metric tool can help to fill.
+
+## Who benefits? Screening sub-counties with the national metric tool
+
+The new national metric tool summarises hazard, exposure, vulnerability, risk and
+adaptation data as metrics for sub-national areas, such as counties and sub-counties.
+For each area, users can see how wealthy people are relative to the rest of the country,
+how many are exposed to hazards such as river flooding, how that exposure is split
+across wealth groups, and how far people travel to reach schools and health facilities.
+Areas can also be compared with each other in league tables.
+
+For PIDG, the starting point was the five Kenyan sub-counties where the mini-grid sites
+are located. Using the tool, we compared these sub-counties against all 290 in Kenya, 
+to see how poor the communities each site would serve are, how exposed they are to 
+flooding, and who within them is most at risk (Figure 2, Table 1).
+
+
+<ArticleFigure
+  title="Figure 2. Explore sub-county metrics in the national metric tool"
+  caption="Collecting the sub-county exposure and risk metrics that are summarised in Table 1."
+>
+  <video
+    src={fig2Video}
+    poster={fig2Placeholder}
+    autoPlay loop
+    muted
+    playsInline
+    width="100%"
+  />
+</ArticleFigure>
+
+**Table 1. Who the mini-grids serve: sub-county vulnerability profile**
+
+<ArticleTable
+  head={table1.head}
+  rows={table1.rows}
+  note="Ranks are out of Kenya's 290 sub-counties. For the Relative Wealth Index, 290 is the poorest;
+   for the other metrics, 1 is the highest (most people exposed, longest journey or most children disrupted).
+   Population is the sub-county total, with the share in Kenya's poorest wealth quintile in brackets."
+/>
+
+Three of the five sub-counties, home to roughly 60% of the sites, are among the poorest
+in Kenya: Loima ranks 3rd poorest, Turkana North 9th, and Turkana South 22nd. Remoteness
+adds to the picture: in Turkana North the average walk to school takes almost two hours,
+and in Loima over an hour and a half, among the longest in the country. Turkana Central
+is wealthier (relative to the other four sub-counties) but has Kenya's third-largest 
+flood-exposed population. Turkana West has the most children with flood-disrupted school
+access in Kenya.
+
+
+The tool also shows _who_ within each sub-county is exposed. In Loima and Turkana
+North, 71% and 100% of the people exposed to a 1-in-100-year flood are in Kenya's
+poorest wealth quintile, and in Turkana South it is almost half (49%). In Turkana
+Central and Turkana West the picture is reversed: these sub-counties have the
+largest exposed populations, but only 3% and 9% of those exposed are in the
+poorest quintile. This matters for an investor because the same flood exposure
+can translate into very different capacities to cope and recover.
+
+Table 1 combines climate hazard exposure (flooding) with vulnerability (wealth
+and access to services); together they describe the risk to the people each
+mini-grid might serve. Run across all 290 sub-counties, this screen can support 
+investors in understanding if their capital is being allocated to those most in 
+need, whilst also supporting the assessment of project level impacts.
+
+## Is the asset at risk? Screening sites with the GRI Risk Viewer
+
+The GRI Risk Viewer brings together open, global datasets on climate and
+geophysical hazards. Its site inspection tool extracts the value of every hazard
+layer at a given location: river and coastal flooding, tropical cyclones,
+extreme heat, drought and earthquakes, for today's climate and, where available,
+future scenarios.
+
+Not every hazard matters equally for a solar mini-grid:
+
+- **River flooding** can damage solar arrays, inverters, battery banks and
+  distribution lines, and cut off access for maintenance. It can take a site out
+  of service suddenly and completely.
+- **Extreme heat** reduces solar panel output, speeds up battery degradation and
+  can increase the risk of battery thermal runaway and fire, raising operating
+  costs and shortening asset life. It also raises demand for cooling.
+- **Drought** matters most for sites that pump water, where it can lower water
+  levels just as demand peaks. It also hits the livestock and crop incomes that
+  customers rely on to pay for power.
+- **Earthquakes** are relevant because Turkana lies in the East African Rift,
+  which affects the design of structures and battery housings.
+- **Coastal flooding and tropical cyclones** are not a concern for the project 
+  locations (far inland and outside cyclone zones), but are included in the 
+  screening for illustration purposes and consistency with wider portfolio screening.
+
+Figure 3 shows the site inspection tool for an illustrative (hypothetical) site in 
+Turkana.
+
+<ArticleFigure
+  title="Figure 3. Inspect the hazards at a site"
+  caption="The GRI Risk Viewer's site inspection tool at an illustrative site in Turkana, with a rating for each hazard. Click to open this site in the viewer."
+>
+  <a href='/view/hazard?y=4.24444&x=34.99914&z=10.98&sections=%7B%22hazards%22%3A%7B%22fluvial%22%3A%7B%22aqueduct%22%3Atrue%7D%7D%7D&site=%224.243927%2C34.966348%22'>
+    <img
+      alt="Site inspection panel in the GRI Risk Viewer for an illustrative site in Turkana"
+      src={fig3SiteInspection}
+      width="100%"
+      height="auto"
+    />
+  </a>
+</ArticleFigure>
+
+The project site coordinates were uploaded to the GRI Risk Viewer and hazard metrics
+extracted for each location. To align with PIDG's existing risk thresholds and
+capture project-specific vulnerabilities, the metrics were downloaded and custom
+hazard intensity thresholds applied.
+
+The site inspection screen found four sites at high risk of river flooding, eight exposed
+to extreme heat and three exposed to drought. The tool gives a high-level, first-order
+screen, which should guide more detailed investigation, assessment and adaptation planning.
+
+Table 2 sets out, for illustration, the next steps that follow from the screen
+and the types of action a project developer can take to manage these risks, so
+that sites keep delivering power as climate risks increase.
+
+**Table 2. Illustrative adaptation measures for mini-grid projects, by climate hazard**
+
+<ArticleTable head={table2.head} rows={table2.rows} />
+
+
+The case study is an operational investment. Applied to a prospective
+investment, the same screen can identify the adaptation measures needed, flag
+design or operational changes, and show where site surveys or detailed studies
+would be most valuable.
+
+<Callout title="In practice: how KUDURA managed these risks">
+As part of project development, the company carried out a comprehensive climate
+change risk assessment of each site, considering the impact of climate risks on
+project viability at every stage of the project cycle. This informed adaptation
+measures including civil engineering measures to reduce flood and soil-erosion risk
+at vulnerable locations, and enhanced battery enclosure ventilation to reduce
+extreme heat risk. The company is also developing water access projects in
+water-scarce, marginalised areas, to help communities cope with droughts that dry
+up the surface water they rely on for household use and livestock.
+</Callout>
+
+## Risk aware, not risk averse
+
+The places where climate risks are greatest are often the places where need is
+greatest. As an impact investor focused on improving livelihoods in
+climate-vulnerable communities, PIDG has to understand two things: how exposed a
+community is to climate hazards, and what climate risks the investment itself
+faces. High risk does not rule out investment. It means the risks have to be
+understood and managed, so that capital still goes to the projects with the
+greatest impact.
+
+The two tools support this assessment. The GRI Risk Viewer identifies the
+climate hazards the community and the investment may be exposed to. The national
+metric tool assesses the community's wider vulnerabilities. Plotting each site by
+community need and climate risk sorts potential sites into four broad groups
+(Figure 4):
+
+- **Invest and climate-proof (high need, high risk).** These sites serve the
+  most vulnerable communities and face the highest climate risks, so adaptation
+  measures here protect the largest number of people.
+- **Invest as planned (high need, low risk).** The expected access and
+  resilience benefits are less exposed to climate hazards, which are monitored
+  over the asset's life.
+- **Redesign or reconsider (low need, high risk).** These sites carry
+  significant climate risk for a smaller development benefit. Changing the siting
+  or design may reduce the risk enough to proceed.
+- **Standard due diligence (low need, low risk).** These sites are lower
+  priority on both measures and go through the normal investment process.
+
+<ArticleFigure
+  title="Figure 4. Need versus risk: where to act first"
+  caption="Sites are grouped by the need of the community they serve (national metric tool) 
+  and the risks the asset faces (GRI Risk Viewer). All the case study sites fall on the
+  high-need side."
+>
+  <img
+    alt="Two-by-two matrix of community need against asset climate risk exposure, with four 
+    groups: invest and climate-proof, invest as planned, redesign or reconsider, and 
+    standard due diligence. The high-need side is shaded to show where the case study 
+    sites fall."
+    src={fig4NeedVsRisk}
+    width="100%"
+    height="auto"
+  />
+</ArticleFigure>
+
+In this case study, every site falls on the high-need side of the matrix. Each sub-county
+served is either among Kenya's poorest (Loima, Turkana North, and Turkana South) or has a
+large population exposed to flooding (Turkana West and Turkana Central). Sites flagged for
+at least one hazard fall in the "invest and climate-proof" group, where adaptation protects
+the most vulnerable customers and the case for asset-level adaptation investment is strongest.
+The remaining sites can go ahead as planned, with climate hazards monitored over the asset's 
+lifetime.
+
+## Building resilience through investment
+
+Screening is only half the story. An investor also needs to know what an
+investment does for people's resilience.
+
+Mini-grids build resilience in two ways. First, electricity carries other
+services. Reliable power can run water pumping and purification, cold storage
+for food and medicines, phone charging and mobile money, lighting, and the
+processing equipment that small businesses rely on. During a drought, a flood or
+a heatwave, these services can help people keep earning, protect what they have
+and recover faster.
+
+Second, decentralised power can be more resilient than a single grid connection.
+A local solar and battery system does not depend on long transmission lines that
+can be impacted by floods, storms or heat stress, and where the main grid does reach
+remote areas it is often unreliable. A well-sited, well-maintained mini-grid can
+keep running when other infrastructure fails, provided it is protected from the
+hazards it faces itself, which is why risk management at the asset level matters
+so much.
+
+## Where the tools fit in the investment cycle
+
+Open, global-to-national tools cover the early, low-cost screening stages of an
+investment decision, and help to target the more detailed studies that follow
+(Table 3).
+
+**Table 3. Where each tool fits in the investment cycle**
+
+<ArticleTable head={table3.head} rows={table3.rows} />
+
+Neither tool replaces site surveys, engineering design or engagement with the
+communities served. What they offer is a consistent, free first look at two
+questions that matter to investors: who an investment helps, and whether it will
+keep helping them under climate change.
+
+## Acknowledgements
+
+This case study was produced as part of J-ADAPT, a project led by the University
+of Oxford's Environmental Change Institute and funded by the Howden Foundation.
+J-ADAPT develops climate risk analytics and metrics that integrate social
+vulnerability, to help target adaptation investment where it is needed most. We
+thank PIDG for their collaboration on this case study and for sharing details of 
+their mini-grid investment.
+
+<div
+  style={{
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '2.5rem',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: '2rem 0',
+  }}
+>
+  <img src={logoOxford} alt="Environmental Change Institute, University of Oxford" style={{ height: 56 }} />
+  <img src={logoHowden} alt="Howden Foundation" style={{ height: 48 }} />
+  <img src={logoPidg} alt="PIDG" style={{ height: 48 }} />
+</div>
+
+If you have comments or suggestions, please <MdLink href="mailto:mark.bernhofen@eci.ox.ac.uk?subject=GRI Risk Viewer: mini-grid case study">contact us</MdLink>.
