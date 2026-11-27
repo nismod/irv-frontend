@@ -7,7 +7,10 @@ import {
   sitesViewLayers,
 } from './map-layers';
 import { ArticleTable, table1, table2, table3 } from './tables';
-import thumbnail from './thumbnail.png';
+import photoVillage from './photo-1-village-aerial.jpg';
+import photoSite from './photo-2-mini-grid-site.jpg';
+import photoTechnician from './photo-3-technician.jpg';
+import thumbnail from './photo-3-technician.jpg';
 import fig2Video from './fig2-national-tool-video.mp4';
 import logoHowden from './logo-howden-foundation.png';
 import logoOxford from './logo-oxford-eci.png';
@@ -116,6 +119,23 @@ household and business connections. Some sites also provide street lighting,
 which improves security and supports night-time trading. A pilot water project,
 which pumps and purifies water, has also been trialled, with plans to scale up.
 Customers buy both power and water using the same electronic tokens.
+
+<ArticleFigure
+  title="KUDURA mini-grids in Turkana"
+    caption="A village in Turkana (left), a KUDURA mini-grid site (centre) and a technician at one of the sites (right). Photos: PIDG."
+>
+  <div
+    style={{
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+      gap: '0.5rem',
+    }}
+  >
+    <img src={photoVillage} alt="Aerial view of a village in Turkana with a fenced solar mini-grid" width="100%" />
+    <img src={photoSite} alt="Aerial view of a fenced mini-grid site with solar panels and a battery enclosure" width="100%" />
+    <img src={photoTechnician} alt="A technician at a row of solar panels" width="100%" />
+  </div>
+</ArticleFigure>
 
 ### Appraising a site: the current approach
 
@@ -377,5 +397,20 @@ their mini-grid investment.
   <img src={logoHowden} alt="Howden Foundation" style={{ height: 48 }} />
   <img src={logoPidg} alt="PIDG" style={{ height: 48 }} />
 </div>
+
+### About PIDG
+
+The Private Infrastructure Development Group (PIDG) is an innovative infrastructure
+project developer and investor which has been mobilising private investment in
+sustainable and inclusive infrastructure in sub-Saharan Africa and south and
+southeast Asia for 25 years. PIDG's capital mobilising solutions include technical
+assistance, InfraCo, GuarantCo, the Emerging Africa and Asia Infrastructure Fund
+(EAAIF), and local credit enhancement facilities. So far, PIDG has committed
+USD 6.6b, bringing 286 infrastructure projects to financial close, which has
+mobilised USD 32.7b from the private sector and USD 51.4b overall. The projects
+supported by PIDG provide an estimated 240 million people with access to new or
+improved infrastructure. PIDG is funded by the governments of the United Kingdom,
+the Netherlands, Switzerland, Australia, and Sweden, and Global Affairs Canada.
+[www.pidg.org](https://www.pidg.org)
 
 If you have comments or suggestions, please <MdLink href="mailto:mark.bernhofen@eci.ox.ac.uk?subject=GRI Risk Viewer: mini-grid case study">contact us</MdLink>.
