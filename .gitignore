@@ -2,6 +2,9 @@ node_modules
 build
 bundle-analyse.html
 
+# Storybook
+storybook-static
+
 # env files
 .env
 
