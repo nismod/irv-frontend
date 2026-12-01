@@ -17,6 +17,9 @@ export function createEslintConfig({ typeAware = true } = {}) {
       ignores: [
         '.local/*',
         'build/*',
+        // Storybook build output (gitignored; must not be linted on `eslint .`)
+        'storybook-static/**',
+        'bundle-analyse.html',
         // top-level JS files
         '*.js',
         '*.mjs',
