@@ -10,8 +10,10 @@ product routes when ready. Kept separate from the existing MUI shell until then.
 | `mukhda/`    | `@/lib/mukhda/...`    | UI kit (components, tokens, docs chrome)            |
 | `playfair/`  | `@/lib/playfair/...`  | Charts, legends, figure helpers (visx + `--play-*`) |
 | `portolano/` | `@/lib/portolano/...` | MapLibre + deck.gl map engine                       |
+| `pawehe/`    | `@/lib/pawehe/...`    | Session, URL sync, stage joins, map recipes         |
 
 Mukhda here uses react-router (`AppLink`) and a Vite docs markdown loader.
+Pawehe URL sync also uses react-router; `PaweheProvider` is jotai-only.
 
 ## Styles
 
@@ -28,5 +30,5 @@ playfair `--play-*` tokens + semantic theme + IRV house fonts (`Inter` /
 
 ## Usage
 
-- Review with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`)
+- Review with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`, `pawehe`)
 - Do not import into product routes until that integration is intentional

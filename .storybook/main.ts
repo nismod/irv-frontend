@@ -42,7 +42,7 @@ const storybookOptimizeDeps = [
 /**
  * Storybook for UI libraries under `src/lib/jadapt`.
  * One entry per lib (same shape as jadapt_mono) so the sidebar splits mukhda /
- * playfair / portolano.
+ * playfair / portolano / pawehe.
  */
 const config: StorybookConfig = {
   stories: [
@@ -60,6 +60,11 @@ const config: StorybookConfig = {
       directory: '../src/lib/jadapt/portolano',
       files: '**/*.stories.@(ts|tsx)',
       titlePrefix: 'portolano',
+    },
+    {
+      directory: '../src/lib/jadapt/pawehe',
+      files: '**/*.stories.@(ts|tsx)',
+      titlePrefix: 'pawehe',
     },
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],

@@ -21,6 +21,7 @@
       "@/lib/mukhda/*": ["./src/lib/jadapt/mukhda/*"],
       "@/lib/playfair/*": ["./src/lib/jadapt/playfair/*"],
       "@/lib/portolano/*": ["./src/lib/jadapt/portolano/*"],
+      "@/lib/pawehe/*": ["./src/lib/jadapt/pawehe/*"],
       "@/lib/jadapt/*": ["./src/lib/jadapt/*"],
       "@/.storybook/*": ["./.storybook/*"],
       "@/*": ["./src/*"]

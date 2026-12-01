@@ -1,11 +1,13 @@
 /*
- * Island stylesheet for IRV jadapt UI libs (mukhda + playfair + portolano).
+ * Island stylesheet for IRV jadapt UI libs
+ * (mukhda + playfair + portolano + pawehe).
  *
  * IRV house style: Inter / InterDisplay from `/fonts`, mukhda tokens, playfair
- * `--play-*` tokens, semantic theme, and site-header chrome. Portolano has no
- * token sheet — MapLibre CSS loads from BaseMap. Loaded by Storybook now;
- * product routes may import the same file later. Do not import from the global
- * MUI shell (`src/index.css` / App) until a jadapt surface needs it.
+ * `--play-*` tokens, pawehe `--paw-*` tokens, semantic theme, and site-header
+ * chrome. Portolano has no token sheet — MapLibre CSS loads from BaseMap.
+ * Loaded by Storybook now; product routes may import the same file later. Do
+ * not import from the global MUI shell (`src/index.css` / App) until a jadapt
+ * surface needs it.
  */
 
 @import 'tailwindcss';
@@ -14,11 +16,14 @@
 @import './mukhda/styles/tokens.css';
 /* Playfair roles alias mukhda scales; keep after mukhda tokens. */
 @import './playfair/styles/tokens.css';
+/* Pawehe aliases mukhda type; keep after mukhda tokens. */
+@import './pawehe/styles/tokens.css';
 
 /* Generate utilities only for the island and Storybook helpers. */
 @source "./mukhda/**/*.{ts,tsx,css}";
 @source "./playfair/**/*.{ts,tsx,css}";
 @source "./portolano/**/*.{ts,tsx,css}";
+@source "./pawehe/**/*.{ts,tsx,css}";
 @source "../../../.storybook/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
