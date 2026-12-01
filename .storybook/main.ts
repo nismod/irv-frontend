@@ -3,7 +3,7 @@ import { mergeConfig } from 'vite';
 
 /**
  * Prebundle packages that Storybook Vite otherwise resolves inconsistently
- * (Base UI subpaths; visx chart kit used by playfair).
+ * (Base UI subpaths; visx for playfair; deck/maplibre for portolano).
  */
 const storybookOptimizeDeps = [
   '@base-ui/react/accordion',
@@ -31,12 +31,18 @@ const storybookOptimizeDeps = [
   '@visx/shape',
   '@visx/voronoi',
   '@visx/xychart',
+  '@deck.gl/core',
+  '@deck.gl/extensions',
+  '@deck.gl/geo-layers',
+  '@deck.gl/layers',
+  '@deck.gl/mapbox',
+  'maplibre-gl',
 ] as const;
 
 /**
  * Storybook for UI libraries under `src/lib/jadapt`.
  * One entry per lib (same shape as jadapt_mono) so the sidebar splits mukhda /
- * playfair instead of nesting everything under a single island prefix.
+ * playfair / portolano.
  */
 const config: StorybookConfig = {
   stories: [
@@ -49,6 +55,11 @@ const config: StorybookConfig = {
       directory: '../src/lib/jadapt/playfair',
       files: '**/*.stories.@(ts|tsx)',
       titlePrefix: 'playfair',
+    },
+    {
+      directory: '../src/lib/jadapt/portolano',
+      files: '**/*.stories.@(ts|tsx)',
+      titlePrefix: 'portolano',
     },
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],

@@ -1,4 +1,6 @@
 import type { Preview } from '@storybook/react-vite';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState, type ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 
 import '@/lib/jadapt/jadapt.css';
@@ -16,13 +18,29 @@ function storyPathname(context: { args: unknown; parameters: unknown }): string 
 }
 
 /**
+ * Storybook-only react-query client for island stories that call `useQuery`
+ * (e.g. portolano terracotta colormaps). Does not replace the app QueryClient.
+ */
+function StorybookQueryClient({ children }: { children: ReactNode }) {
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: { queries: { retry: false } },
+      }),
+  );
+
+  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+}
+
+/**
  * Shared Storybook preview for UI libraries under `src/lib/jadapt`.
  *
  * Theme toolbar (`siteTheme`) remounts an in-memory ThemeProvider so light/dark
  * applies across stories without fighting localStorage. MemoryRouter is keyed by
- * story pathname for AppLink / useLocation chrome. Non-fullscreen stories get
- * padded canvas chrome so semantic background/foreground show the active theme.
- * `docs.autodocs: 'tag'` builds Docs pages for stories with `tags: ['autodocs']`;
+ * story pathname for AppLink / useLocation chrome. StorybookQueryClient covers
+ * island stories that call `useQuery` (portolano terracotta). Non-fullscreen
+ * stories get padded canvas chrome so semantic background/foreground show the
+ * active theme. `docs.autodocs: 'tag'` builds Docs for `tags: ['autodocs']`;
  * `a11y.test: 'todo'` runs the a11y addon without failing the suite yet.
  */
 const preview: Preview = {
@@ -65,11 +83,13 @@ const preview: Preview = {
 
       return (
         <ThemeProvider key={theme} defaultTheme={theme} persist={false}>
-          <div className={cn('bg-background text-foreground', !isFullscreen && 'p-6')}>
-            <MemoryRouter key={pathname} initialEntries={[pathname]}>
-              <Story />
-            </MemoryRouter>
-          </div>
+          <StorybookQueryClient>
+            <div className={cn('bg-background text-foreground', !isFullscreen && 'p-6')}>
+              <MemoryRouter key={pathname} initialEntries={[pathname]}>
+                <Story />
+              </MemoryRouter>
+            </div>
+          </StorybookQueryClient>
         </ThemeProvider>
       );
     },

@@ -5,10 +5,11 @@ product routes when ready. Kept separate from the existing MUI shell until then.
 
 ## Libraries
 
-| On disk     | Import path          | Role                                                |
-| ----------- | -------------------- | --------------------------------------------------- |
-| `mukhda/`   | `@/lib/mukhda/...`   | UI kit (components, tokens, docs chrome)            |
-| `playfair/` | `@/lib/playfair/...` | Charts, legends, figure helpers (visx + `--play-*`) |
+| On disk      | Import path           | Role                                                |
+| ------------ | --------------------- | --------------------------------------------------- |
+| `mukhda/`    | `@/lib/mukhda/...`    | UI kit (components, tokens, docs chrome)            |
+| `playfair/`  | `@/lib/playfair/...`  | Charts, legends, figure helpers (visx + `--play-*`) |
+| `portolano/` | `@/lib/portolano/...` | MapLibre + deck.gl map engine                       |
 
 Mukhda here uses react-router (`AppLink`) and a Vite docs markdown loader.
 
@@ -27,5 +28,5 @@ playfair `--play-*` tokens + semantic theme + IRV house fonts (`Inter` /
 
 ## Usage
 
-- Review with `npm run storybook` (sidebar groups: `mukhda`, `playfair`)
+- Review with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`)
 - Do not import into product routes until that integration is intentional
