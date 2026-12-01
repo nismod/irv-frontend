@@ -149,7 +149,7 @@ export const table3 = {
     [
       'Pre-due diligence / DD scoping',
       'Which sites face material hazard?',
-      'GRI Risk Viewer site inspection',
+      'Site inspection tool',
       'Red, amber, green or custom-threshold site screen',
     ],
     [

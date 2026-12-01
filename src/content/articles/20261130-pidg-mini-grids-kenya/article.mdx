@@ -2,7 +2,9 @@ import { defineArticleMeta } from '@/content/articles/article-meta';
 
 import fig2Placeholder from './fig2-placeholder-subcounty-wealth.png';
 import fig3SiteInspection from './fig3-site-inspection.png';
-import fig4NeedVsRisk from './fig4-need-vs-risk.png';
+import fig4Process from './fig4-pidg-screening-process.png';
+import fig5NeedVsRisk from './fig5-need-vs-risk.png';
+
 import {
   sitesViewLayers,
 } from './map-layers';
@@ -32,21 +34,22 @@ Development Group (PIDG)](https://pidg.org/) in north-west Kenya through two que
 central to such investments: who do they help, and will the assets continue to serve their
 beneficiaries as climate risks increase?
 
-It shows how the Global Resilience Index (GRI) Risk Viewer and the new national metric
-functionality can help answer these questions at the earliest stages of investment 
-decision-making. 
+It shows how two tools in the Global Resilience Index (GRI) Risk Viewer, developed by the 
+University of Oxford, can help answer these questions at the earliest stages of investment 
+decision-making: the new national metric tool and the site inspection tool (together, 
+"the GRI tools").
 
 <Callout title="Key messages">
 
-- **Targeting.** About 60% of the mini-grid sites are in sub-counties ranked
+- **Targeting.** About 65% of the mini-grid sites are in sub-counties ranked
   among Kenya's 22 poorest (out of 290) on the Relative Wealth Index.
 - **People.** In Loima and Turkana North, more than 70% of the people exposed to
   a 1-in-100-year flood are in Kenya's poorest fifth. In Turkana West, flooding
   disrupts school access for 5,700 children in an average year.
-- **Assets.** A first-order screen flags more than half the sites as exposed to at least
-  one climate hazard (flooding, extreme heat, drought or earthquakes). This
-  informs which hazards to investigate at which site, ahead of detailed
-  assessment and climate-proofing.
+- **Assets.** A first-order screen flags about 70% of the mini-grid sites as 
+  being at risk of at least one climate hazard, which includes flooding, extreme
+  heat, drought, and earthquakes. This informs which hazards to investigate at 
+  which site, ahead of detailed assessment and climate-proofing.
 - **Workflow.** Free, open tools give a two-step screen (who benefits, and what
   is at risk) that fits into early appraisal and due diligence, ahead of
   detailed engineering studies.
@@ -73,7 +76,8 @@ During early-stage appraisal, though, investors face three challenges:
   alternative.
 - **Enhancing impact.** Investors need to understand how the impact and
   resilience-building features of an investment can be strengthened, for example
-  through the additional services provided by a mini-grid.
+  through the additional services provided by a mini-grid, such as water pumping
+  and purification.
 
 ## The investment: solar mini-grids in Turkana
 
@@ -146,7 +150,21 @@ of open-source tools support this, mostly focused on electricity access data.
 
 These criteria test whether a site is viable. They say less about who the
 investment will reach, how climate-vulnerable those people are, or how a flood or
-drought would affect them. That is the gap the national metric tool can help to fill.
+drought would affect them, or how the mini-grid could be enhanced to improve
+their resilience to climate change. That is the gap the national metric tool can
+help to fill.
+
+<Callout title="Stuart Cannon, PIDG">
+
+"Early on, we usually rely on the developer's own information: site locations,
+expected connection numbers, and a broad description of the customer base, such
+as households, small businesses and public facilities. On climate hazards, we
+would normally have country- or regional-level risk information, plus any
+site-specific screening that we conduct. However, this can be challenging for
+highly distributed small sites, and specific data on the climate vulnerabilities
+of customers is often not known."
+
+</Callout>
 
 ## Who benefits? Screening sub-counties with the national metric tool
 
@@ -187,11 +205,11 @@ flooding, and who within them is most at risk (Figure 2, Table 1).
    Population is the sub-county total, with the share in Kenya's poorest wealth quintile in brackets."
 />
 
-Three of the five sub-counties, home to roughly 60% of the sites, are among the poorest
-in Kenya: Loima ranks 3rd poorest, Turkana North 9th, and Turkana South 22nd. Remoteness
-adds to the picture: in Turkana North the average walk to school takes almost two hours,
-and in Loima over an hour and a half, among the longest in the country. Turkana Central
-is wealthier (relative to the other four sub-counties) but has Kenya's third-largest 
+Three of the five sub-counties, home to nearly two-thirds of the originally identified sites, 
+are among the poorest in Kenya: Loima ranks 3rd poorest, Turkana North 9th, and Turkana 
+South 22nd. Remoteness adds to the picture: in Turkana North the average walk to school
+takes almost two hours, and in Loima over an hour and a half, among the longest in the country.
+Turkana Central is wealthier (relative to the other four sub-counties) but has Kenya's third-largest 
 flood-exposed population. Turkana West has the most children with flood-disrupted school
 access in Kenya.
 
@@ -199,16 +217,29 @@ access in Kenya.
 The tool also shows _who_ within each sub-county is exposed. In Loima and Turkana
 North, 71% and 100% of the people exposed to a 1-in-100-year flood are in Kenya's
 poorest wealth quintile, and in Turkana South it is almost half (49%). In Turkana
-Central and Turkana West the picture is reversed: these sub-counties have the
+Central and Turkana Wes, the picture is reversed: these sub-counties have the
 largest exposed populations, but only 3% and 9% of those exposed are in the
 poorest quintile. This matters for an investor because the same flood exposure
 can translate into very different capacities to cope and recover.
 
 Table 1 combines climate hazard exposure (flooding) with vulnerability (wealth
-and access to services); together they describe the risk to the people each
-mini-grid might serve. Run across all 290 sub-counties, this screen can support 
-investors in understanding if their capital is being allocated to those most in 
-need, whilst also supporting the assessment of project level impacts.
+and access to services); together they describe the risk to the people that each
+mini-grid serves. Run across all 290 sub-counties, this screen can support 
+investors to understand if their capital is being allocated to those most in 
+need, whilst also supporting the assessment of project-level climate impacts
+(see the site-level analysis below).
+
+<Callout title="Stuart Cannon, PIDG">
+
+"It confirms that the investment is reaching the communities it is meant to
+reach. These are some of the poorest and most climate-exposed people in Kenya.
+Every investment and credit paper is supported by an impact assessment, which
+covers who the investment benefits, its exposure to climate risk, and any
+features that build resilience. The national metric tool strengthens each of those
+parts. It gives us a more robust, independent picture of who benefits, both at
+approval and in our impact reporting."
+
+</Callout>
 
 ## Is the asset at risk? Screening sites with the GRI Risk Viewer
 
@@ -234,6 +265,8 @@ Not every hazard matters equally for a solar mini-grid:
 - **Coastal flooding and tropical cyclones** are not a concern for the project 
   locations (far inland and outside cyclone zones), but are included in the 
   screening for illustration purposes and consistency with wider portfolio screening.
+  In other climates, high winds from cyclones can damage ground- and roof-mounted
+  PV arrays.
 
 Figure 3 shows the site inspection tool for an illustrative (hypothetical) site in 
 Turkana.
@@ -253,13 +286,20 @@ Turkana.
 </ArticleFigure>
 
 The project site coordinates were uploaded to the GRI Risk Viewer and hazard metrics
-extracted for each location. To align with PIDG's existing risk thresholds and
-capture project-specific vulnerabilities, the metrics were downloaded and custom
-hazard intensity thresholds applied.
+extracted for each location. To integrate with PIDG's existing risk thresholds and
+capture project-specific vulnerabilities, the hazard metrics were downloaded and custom
+hazard intensity thresholds applied. A site was flagged for:
 
-The site inspection screen found four sites at high risk of river flooding, eight exposed
-to extreme heat and three exposed to drought. The tool gives a high-level, first-order
-screen, which should guide more detailed investigation, assessment and adaptation planning.
+- **River flooding** if it is flooded in a 1-in-100-year event
+- **Extreme heat** if the annual probability of a heatwave is 0.3 or more
+- **Drought** if the annual probability of a drought is 0.3 or more
+- **Earthquakes** if peak ground acceleration exceeds 0.1 g in a 1-in-475-year event
+
+No site was exposed to coastal flooding or tropical cyclones.
+
+The screen flagged four sites for river flooding, eight for extreme heat, three
+for drought and ten for earthquakes. The tool gives a high-level, first-order screen,
+which should guide more detailed investigation, assessment and adaptation planning.
 
 Table 2 sets out, for illustration, the next steps that follow from the screen
 and the types of action a project developer can take to manage these risks, so
@@ -273,7 +313,20 @@ that sites keep delivering power as climate risks increase.
 The case study is an operational investment. Applied to a prospective
 investment, the same screen can identify the adaptation measures needed, flag
 design or operational changes, and show where site surveys or detailed studies
-would be most valuable.
+would be most valuable. Figure 4 shows where screening with the GRI tools fits
+in PIDG's climate risk screening and assessment process.
+
+<ArticleFigure
+  title="Figure 4. PIDG's climate risk screening and assessment process"
+  caption="Where the GRI tools fit in PIDG's climate risk process."
+>
+  <img
+    alt="Flowchart of six investment stages: pipeline origination and clearance in principle (screening with GRI tools), due diligence (detailed study), financial close (decision point), design and construction (detailed study), and monitoring (screening with GRI tools)."
+    src={fig4Process}
+    width="100%"
+    height="auto"
+  />
+</ArticleFigure>
 
 <Callout title="In practice: how KUDURA managed these risks">
 As part of project development, the company carried out a comprehensive climate
@@ -296,11 +349,20 @@ faces. High risk does not rule out investment. It means the risks have to be
 understood and managed, so that capital still goes to the projects with the
 greatest impact.
 
+<Callout title="Stuart Cannon, PIDG">
+
+"When a site serves very vulnerable communities but faces high hazard, we don't
+see that as a reason to walk away. Those communities often stand to gain the
+most. Instead, we focus on understanding the risk and supporting the client to
+build adaptation measures into the design and operation of the asset."
+
+</Callout>
+
 The two tools support this assessment. The GRI Risk Viewer identifies the
 climate hazards the community and the investment may be exposed to. The national
 metric tool assesses the community's wider vulnerabilities. Plotting each site by
 community need and climate risk sorts potential sites into four broad groups
-(Figure 4):
+(Figure 5):
 
 - **Invest and climate-proof (high need, high risk).** These sites serve the
   most vulnerable communities and face the highest climate risks, so adaptation
@@ -315,7 +377,7 @@ community need and climate risk sorts potential sites into four broad groups
   priority on both measures and go through the normal investment process.
 
 <ArticleFigure
-  title="Figure 4. Need versus risk: where to act first"
+  title="Figure 5. Need versus risk: where to act first"
   caption="Sites are grouped by the need of the community they serve (national metric tool) 
   and the risks the asset faces (GRI Risk Viewer). All the case study sites fall on the
   high-need side."
@@ -325,7 +387,7 @@ community need and climate risk sorts potential sites into four broad groups
     groups: invest and climate-proof, invest as planned, redesign or reconsider, and 
     standard due diligence. The high-need side is shaded to show where the case study 
     sites fall."
-    src={fig4NeedVsRisk}
+    src={fig5NeedVsRisk}
     width="100%"
     height="auto"
   />
@@ -354,10 +416,33 @@ and recover faster.
 Second, decentralised power can be more resilient than a single grid connection.
 A local solar and battery system does not depend on long transmission lines that
 can be impacted by floods, storms or heat stress, and where the main grid does reach
-remote areas it is often unreliable. A well-sited, well-maintained mini-grid can
-keep running when other infrastructure fails, provided it is protected from the
-hazards it faces itself, which is why risk management at the asset level matters
-so much.
+remote areas it is often unreliable. Because mini-grids are modular, they also
+spread the risk: if one or two systems are damaged, the others keep supplying
+power, and the damaged ones can usually be repaired and reconnected much faster
+than large on-grid infrastructure. This only works if each mini-grid is well
+sited, well maintained and protected from the hazards it faces itself, which is
+why risk management at the asset level matters so much.
+
+<Callout title="What KUDURA customers say">
+
+A survey of KUDURA Power customers found that:
+
+- about 70% had experienced at least one climate shock in the past 24 months,
+  with drought the most frequent
+- 94% live in rural areas, and 75% live below the USD 3.65-a-day poverty line,
+  compared with 58% nationally
+- 71% say they cannot easily find a good alternative to KUDURA Power
+- 86% say their quality of life has improved, and 46% that it has "very much
+  improved"
+- 85% have cut their use of previous energy sources, mainly kerosene lamps and
+  solar lanterns
+
+</Callout>
+
+Reliable, clean electricity does not build resilience on its own, though. It
+contributes to resilience where it enables access to other services, such as
+refrigeration, connectivity and healthcare, that help households absorb and
+recover from shocks like drought and flooding.
 
 ## Where the tools fit in the investment cycle
 
@@ -372,7 +457,19 @@ investment decision, and help to target the more detailed studies that follow
 Neither tool replaces site surveys, engineering design or engagement with the
 communities served. What they offer is a consistent, free first look at two
 questions that matter to investors: who an investment helps, and whether it will
-keep helping them under climate change.
+keep helping them in the face of future climate hazards.
+
+<Callout title="Stuart Cannon, PIDG">
+
+"Understanding who our investments reach, and the climate risks those
+communities face, is key to building resilience where it matters most.
+Combining customer insight with asset-level climate risk data helps PIDG target
+investment, design better services and track resilience outcomes. Because the
+tools are open source, we can share them with our clients and partners, putting
+robust climate risk data in the hands of the businesses that build and run
+infrastructure so they can plan and prepare for climate impacts."
+
+</Callout>
 
 ## Acknowledgements
 
