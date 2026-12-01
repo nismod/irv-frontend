@@ -22,6 +22,8 @@ function storyPathname(context: { args: unknown; parameters: unknown }): string 
  * applies across stories without fighting localStorage. MemoryRouter is keyed by
  * story pathname for AppLink / useLocation chrome. Non-fullscreen stories get
  * padded canvas chrome so semantic background/foreground show the active theme.
+ * `docs.autodocs: 'tag'` builds Docs pages for stories with `tags: ['autodocs']`;
+ * `a11y.test: 'todo'` runs the a11y addon without failing the suite yet.
  */
 const preview: Preview = {
   globalTypes: {
@@ -42,11 +44,17 @@ const preview: Preview = {
     siteTheme: 'light',
   },
   parameters: {
+    docs: {
+      autodocs: 'tag',
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+    },
+    a11y: {
+      test: 'todo',
     },
   },
   decorators: [
