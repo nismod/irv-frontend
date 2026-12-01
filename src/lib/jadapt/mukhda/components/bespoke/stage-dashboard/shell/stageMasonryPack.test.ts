@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { describe, expect, it } from 'vitest';
 
 import {
   computeStageMasonryLayout,
@@ -11,51 +10,47 @@ import {
 
 describe('stageMasonryColumnCount', () => {
   it('caps by tile count so empty tracks never open', () => {
-    assert.equal(
+    expect(
       stageMasonryColumnCount({
         widthPx: 2000,
         tileCount: 2,
         minColumnPx: 448,
         maxColumns: 3,
       }),
-      2,
-    );
+    ).toBe(2);
   });
 
   it('caps by width at the min column size', () => {
-    assert.equal(
+    expect(
       stageMasonryColumnCount({
         widthPx: 900,
         tileCount: 5,
         minColumnPx: 448,
         maxColumns: 3,
       }),
-      2,
-    );
+    ).toBe(2);
   });
 
   it('never exceeds maxColumns', () => {
-    assert.equal(
+    expect(
       stageMasonryColumnCount({
         widthPx: 5000,
         tileCount: 10,
         minColumnPx: 200,
         maxColumns: 3,
       }),
-      3,
-    );
+    ).toBe(3);
   });
 
   it('returns 1 for non-finite or empty inputs', () => {
-    assert.equal(
+    expect(
       stageMasonryColumnCount({
         widthPx: 0,
         tileCount: 3,
         minColumnPx: 448,
         maxColumns: 3,
       }),
-      1,
-    );
+    ).toBe(1);
   });
 });
 
@@ -70,7 +65,7 @@ describe('packStageMasonryColumns', () => {
       ],
     });
 
-    assert.deepEqual(packed, [['age', 'sex'], ['ranking']]);
+    expect(packed).toEqual([['age', 'sex'], ['ranking']]);
   });
 
   it('places three equal-height items one per column when N is 3', () => {
@@ -83,7 +78,7 @@ describe('packStageMasonryColumns', () => {
       ],
     });
 
-    assert.deepEqual(packed, [['a'], ['b'], ['c']]);
+    expect(packed).toEqual([['a'], ['b'], ['c']]);
   });
 
   it('never opens more columns than items', () => {
@@ -95,8 +90,8 @@ describe('packStageMasonryColumns', () => {
       ],
     });
 
-    assert.equal(packed.length, 2);
-    assert.deepEqual(packed.flat().sort(), ['only', 'two'].sort());
+    expect(packed.length).toBe(2);
+    expect(packed.flat().sort()).toEqual(['only', 'two'].sort());
   });
 
   it('spreads unknown zero heights across columns like equals', () => {
@@ -109,17 +104,17 @@ describe('packStageMasonryColumns', () => {
       ],
     });
 
-    assert.deepEqual(packed, [['a'], ['b'], ['c']]);
+    expect(packed).toEqual([['a'], ['b'], ['c']]);
   });
 });
 
 describe('stageMasonryPacksEqual', () => {
   it('detects identical packs', () => {
-    assert.equal(stageMasonryPacksEqual([['a', 'b'], ['c']], [['a', 'b'], ['c']]), true);
+    expect(stageMasonryPacksEqual([['a', 'b'], ['c']], [['a', 'b'], ['c']])).toBe(true);
   });
 
   it('detects different assignment', () => {
-    assert.equal(stageMasonryPacksEqual([['a'], ['b']], [['a', 'b']]), false);
+    expect(stageMasonryPacksEqual([['a'], ['b']], [['a', 'b']])).toBe(false);
   });
 });
 
@@ -139,14 +134,14 @@ describe('computeStageMasonryLayout', () => {
     });
 
     // (800 - 12) / 2 = 394
-    assert.equal(layout.columnWidthPx, 394);
-    assert.deepEqual(layout.placements, [
+    expect(layout.columnWidthPx).toBe(394);
+    expect(layout.placements).toEqual([
       { id: 'age', leftPx: 0, topPx: 0, widthPx: 394 },
       { id: 'sex', leftPx: 0, topPx: 412, widthPx: 394 },
       { id: 'ranking', leftPx: 406, topPx: 0, widthPx: 394 },
     ]);
     // ranking alone is taller than age+gap+sex (400+12+300 = 712)
-    assert.equal(layout.hostHeightPx, 900);
+    expect(layout.hostHeightPx).toBe(900);
   });
 
   it('caps column width and leaves trailing host space unused', () => {
@@ -158,9 +153,9 @@ describe('computeStageMasonryLayout', () => {
       maxColumnWidthPx: 480,
     });
 
-    assert.equal(layout.columnWidthPx, 480);
-    assert.equal(layout.placements[0]?.widthPx, 480);
-    assert.equal(layout.placements[0]?.leftPx, 0);
+    expect(layout.columnWidthPx).toBe(480);
+    expect(layout.placements[0]?.widthPx).toBe(480);
+    expect(layout.placements[0]?.leftPx).toBe(0);
   });
 
   it('returns empty layout for empty columns', () => {
@@ -170,7 +165,7 @@ describe('computeStageMasonryLayout', () => {
       hostWidthPx: 800,
       gapPx: 12,
     });
-    assert.deepEqual(layout, {
+    expect(layout).toEqual({
       placements: [],
       hostHeightPx: 0,
       columnWidthPx: 0,
@@ -198,7 +193,7 @@ describe('stageMasonryLayoutsEqual', () => {
       hostWidthPx: 500,
       gapPx: 10,
     });
-    assert.equal(stageMasonryLayoutsEqual(a, b), true);
+    expect(stageMasonryLayoutsEqual(a, b)).toBe(true);
   });
 
   it('detects geometry changes', () => {
@@ -214,7 +209,7 @@ describe('stageMasonryLayoutsEqual', () => {
       hostWidthPx: 400,
       gapPx: 10,
     });
-    assert.equal(stageMasonryLayoutsEqual(a, b), false);
+    expect(stageMasonryLayoutsEqual(a, b)).toBe(false);
   });
 });
 
@@ -257,9 +252,9 @@ describe('stable identity under pack reassignment', () => {
     const packCompare = packWithHeights(compareHeights);
 
     // Height jump must actually reassign (the remount trigger in the old tree).
-    assert.deepEqual(packShare, [['age', 'sex'], ['ranking']]);
-    assert.deepEqual(packCompare, [['age'], ['sex', 'ranking']]);
-    assert.equal(stageMasonryPacksEqual(packShare, packCompare), false);
+    expect(packShare).toEqual([['age', 'sex'], ['ranking']]);
+    expect(packCompare).toEqual([['age'], ['sex', 'ranking']]);
+    expect(stageMasonryPacksEqual(packShare, packCompare)).toBe(false);
 
     const layoutShare = computeStageMasonryLayout({
       columns: packShare,
@@ -277,12 +272,9 @@ describe('stable identity under pack reassignment', () => {
     const ids = (layout: { placements: readonly { id: string }[] }) =>
       [...layout.placements.map((p) => p.id)].sort();
 
-    assert.deepEqual(ids(layoutShare), ['age', 'ranking', 'sex']);
-    assert.deepEqual(ids(layoutCompare), ['age', 'ranking', 'sex']);
+    expect(ids(layoutShare)).toEqual(['age', 'ranking', 'sex']);
+    expect(ids(layoutCompare)).toEqual(['age', 'ranking', 'sex']);
     // Authored render order is independent of pack — component iterates `items`.
-    assert.deepEqual(
-      authored.map((item) => item.id),
-      ['age', 'sex', 'ranking'],
-    );
+    expect(authored.map((item) => item.id)).toEqual(['age', 'sex', 'ranking']);
   });
 });

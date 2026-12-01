@@ -1,8 +1,11 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 
-/** Mukhda Base UI subpath entries — prebundle so Storybook Vite resolves them. */
-const baseUiOptimizeDeps = [
+/**
+ * Prebundle packages that Storybook Vite otherwise resolves inconsistently
+ * (Base UI subpaths; visx chart kit used by playfair).
+ */
+const storybookOptimizeDeps = [
   '@base-ui/react/accordion',
   '@base-ui/react/button',
   '@base-ui/react/checkbox',
@@ -18,18 +21,34 @@ const baseUiOptimizeDeps = [
   '@base-ui/react/tabs',
   '@base-ui/react/tooltip',
   '@base-ui/react/use-render',
+  '@visx/axis',
+  '@visx/brush',
+  '@visx/curve',
+  '@visx/event',
+  '@visx/group',
+  '@visx/responsive',
+  '@visx/scale',
+  '@visx/shape',
+  '@visx/voronoi',
+  '@visx/xychart',
 ] as const;
 
 /**
  * Storybook for UI libraries under `src/lib/jadapt`.
- * Stories live next to those components (*.stories.ts / *.stories.tsx).
+ * One entry per lib (same shape as jadapt_mono) so the sidebar splits mukhda /
+ * playfair instead of nesting everything under a single island prefix.
  */
 const config: StorybookConfig = {
   stories: [
     {
-      directory: '../src/lib/jadapt',
+      directory: '../src/lib/jadapt/mukhda',
       files: '**/*.stories.@(ts|tsx)',
-      titlePrefix: 'jadapt',
+      titlePrefix: 'mukhda',
+    },
+    {
+      directory: '../src/lib/jadapt/playfair',
+      files: '**/*.stories.@(ts|tsx)',
+      titlePrefix: 'playfair',
     },
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
@@ -39,7 +58,7 @@ const config: StorybookConfig = {
   async viteFinal(viteConfig) {
     return mergeConfig(viteConfig, {
       optimizeDeps: {
-        include: [...baseUiOptimizeDeps],
+        include: [...storybookOptimizeDeps],
       },
     });
   },

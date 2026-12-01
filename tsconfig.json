@@ -19,6 +19,7 @@
     "incremental": true,
     "paths": {
       "@/lib/mukhda/*": ["./src/lib/jadapt/mukhda/*"],
+      "@/lib/playfair/*": ["./src/lib/jadapt/playfair/*"],
       "@/lib/jadapt/*": ["./src/lib/jadapt/*"],
       "@/.storybook/*": ["./.storybook/*"],
       "@/*": ["./src/*"]

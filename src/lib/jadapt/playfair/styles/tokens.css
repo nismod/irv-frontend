@@ -1,0 +1,100 @@
+/*
+ * playfair design tokens (primitives → roles → clients).
+ * Legend components consume client tokens only (--play-legend-*).
+ * Chart components consume client tokens only (--play-chart-*).
+ * Figure stat tiles consume client tokens only (--play-stat-*).
+ */
+
+:root {
+  /* ── type / space roles (aliases mukhda scale) ── */
+  --play-type-family-default: var(--muk-type-family-data);
+  --play-type-size-body: var(--muk-type-size-body);
+  --play-type-weight-semibold: var(--muk-type-weight-semibold);
+  --play-padding-comfortable: var(--muk-padding-comfortable);
+  --play-size-space-xs: var(--muk-size-space-xs);
+  --play-size-space-sm: var(--muk-size-space-sm);
+
+  /* ── legend primitives ── */
+  --play-size-legend-title: var(--muk-field-label-size);
+  --play-size-legend-label: var(--muk-type-size-data);
+  --play-size-legend-bar-height: 1.25rem;
+  --play-size-legend-bar-width: 12.25rem;
+  --play-size-legend-swatch: 0.5rem;
+
+  /* ── legend swatch border (theme-aware contrast on any fill) ── */
+  --play-color-legend-swatch-border: color-mix(in oklch, var(--foreground) 22%, transparent);
+  /* Hollow proportional symbols — stronger stroke than filled swatches. */
+  --play-color-legend-symbol-border: color-mix(in oklch, var(--foreground) 52%, transparent);
+
+  /* ── legend clients ── */
+  --play-legend-title-size: var(--play-size-legend-title);
+  --play-legend-title-family: var(--play-type-family-default);
+  --play-legend-label-size: var(--play-size-legend-label);
+  --play-legend-label-family: var(--play-type-family-default);
+  --play-legend-bar-height: var(--play-size-legend-bar-height);
+  --play-legend-bar-width: var(--play-size-legend-bar-width);
+  --play-legend-swatch-size: var(--play-size-legend-swatch);
+  --play-legend-swatch-border: var(--play-color-legend-swatch-border);
+  --play-legend-symbol-border: var(--play-color-legend-symbol-border);
+
+  /* ── chart colour primitives ── */
+  --play-color-chart-bar: var(--primary);
+  --play-color-chart-positive-delta: #2ca02c;
+  --play-color-chart-negative-delta: #d62728;
+  --play-color-chart-guide-line: var(--play-color-chart-positive-delta);
+  /* Tableau 10 — same ladder as d3 `schemeTableau10` (10 distinct parts). */
+  --play-color-chart-segment-1: #4e79a7;
+  --play-color-chart-segment-2: #f28e2c;
+  --play-color-chart-segment-3: #e15759;
+  --play-color-chart-segment-4: #76b7b2;
+  --play-color-chart-segment-5: #59a14f;
+  --play-color-chart-segment-6: #edc949;
+  --play-color-chart-segment-7: #af7aa1;
+  --play-color-chart-segment-8: #ff9da7;
+  --play-color-chart-segment-9: #9c755f;
+  --play-color-chart-segment-10: #bab0ab;
+
+  /* ── chart clients ── */
+  --play-chart-bar: var(--play-color-chart-bar);
+  --play-chart-positive-delta: var(--play-color-chart-positive-delta);
+  --play-chart-negative-delta: var(--play-color-chart-negative-delta);
+  --play-chart-guide-line: var(--play-color-chart-guide-line);
+  --play-chart-segment-1: var(--play-color-chart-segment-1);
+  --play-chart-segment-2: var(--play-color-chart-segment-2);
+  --play-chart-segment-3: var(--play-color-chart-segment-3);
+  --play-chart-segment-4: var(--play-color-chart-segment-4);
+  --play-chart-segment-5: var(--play-color-chart-segment-5);
+  --play-chart-segment-6: var(--play-color-chart-segment-6);
+  --play-chart-segment-7: var(--play-color-chart-segment-7);
+  --play-chart-segment-8: var(--play-color-chart-segment-8);
+  --play-chart-segment-9: var(--play-color-chart-segment-9);
+  --play-chart-segment-10: var(--play-color-chart-segment-10);
+  /* Value-axis ticks + continuous axis titles — same step as StatCell labels. */
+  --play-chart-axis-label-size: var(--muk-type-size-meta);
+  --play-chart-axis-label-family: var(--play-type-family-default);
+  --play-chart-figure-gap: var(--muk-size-space-xs);
+  /* Multi-plot figure body (`ChartSubplotStack`). Padding-top stacks on figure-gap under the legend. */
+  --play-chart-subplot-stack-gap: var(--muk-size-space-base);
+  --play-chart-subplot-stack-padding-top: var(--muk-size-space-sm);
+
+  /* ── figure clients (StatCell, StatBlockGrid, StatBlock, ValueDeltaStack, MetricTable) ── */
+  --play-stat-cell-min: 8rem;
+  --play-stat-grid-column-gap: var(--muk-size-space-sm);
+  --play-stat-grid-row-gap: var(--muk-size-space-xs);
+  --play-stat-value-delta-gap: var(--muk-size-space-xs);
+  /* Label → figure when `StatCell layout="inline"`. */
+  --play-stat-inline-gap: var(--muk-size-space-sm);
+  /* Clearer break before legend/plot so View+Selected+figures read as header. */
+  --play-stat-header-body-gap: var(--muk-size-space-base);
+  /* StatBlock copy column: tight within identity / captions; larger between groups. */
+  --play-stat-identity-gap: var(--muk-size-space-xs);
+  /* View ↔ Selected — same as ChartLegend wrap row gap (`gap-y-1`). */
+  --play-stat-caption-gap: 0.25rem;
+  --play-stat-identity-caption-gap: var(--muk-size-space-sm);
+}
+
+.dark {
+  --play-color-chart-positive-delta: #4ade80;
+  --play-color-chart-negative-delta: #f87171;
+  --play-color-chart-guide-line: var(--play-color-chart-positive-delta);
+}

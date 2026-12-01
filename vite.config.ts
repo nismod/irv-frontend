@@ -47,7 +47,9 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias: {
+      // Island libs resolve before the catch-all `@` → `src` mapping.
       '@/lib/mukhda': fileURLToPath(new URL('./src/lib/jadapt/mukhda', import.meta.url)),
+      '@/lib/playfair': fileURLToPath(new URL('./src/lib/jadapt/playfair', import.meta.url)),
       '@/lib/jadapt': fileURLToPath(new URL('./src/lib/jadapt', import.meta.url)),
       '@/.storybook': fileURLToPath(new URL('./.storybook', import.meta.url)),
       '@': fileURLToPath(new URL('./src', import.meta.url)),
