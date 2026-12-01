@@ -11,9 +11,16 @@ product routes when ready. Kept separate from the existing MUI shell until then.
 
 Mukhda here uses react-router (`AppLink`) and a Vite docs markdown loader.
 
+## Styles
+
+`jadapt.css` is the island stylesheet (Tailwind + shadcn + mukhda tokens + theme).
+Storybook loads it via `@/lib/jadapt/jadapt.css`. Do not import it from the
+global IRV shell (`src/index.css` / App) until a product surface needs it.
+
 ## Supporting paths
 
 - Repo-root `.storybook/` — Storybook config and shared story helpers
+- `@/lib/jadapt` — island root (CSS entry and future shared assets)
 
 ## Usage
 

@@ -5,7 +5,6 @@ import {
   mockSiteNavLinks,
   mockSiteThemeToggle,
   siteStoryPathnameControl,
-  siteStoryPathnameDecorator,
   type SiteStoryPathname,
 } from '@/.storybook/siteStoryFixtures';
 
@@ -31,7 +30,6 @@ const meta = {
   args: {
     pathname: '/',
   },
-  decorators: [siteStoryPathnameDecorator],
   render: () => (
     <SiteNavBar
       brand={mockSiteBrand}

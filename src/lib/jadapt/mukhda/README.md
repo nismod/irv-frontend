@@ -9,7 +9,8 @@ including full-bleed stage-dashboard chrome and the site docs kit.
 - Bespoke recipes (fields, panels, site chrome, stage-dashboard shell, docs UI)
 - Site docs content kit (`components/bespoke/site/docs/content/`) — hierarchy
   helpers, Vite markdown loading, trail/nav materialization
-- Design tokens under `--muk-*`
+- Design tokens under `--muk-*` (consumed via island `jadapt.css`, not a
+  separate app-wide stylesheet)
 
 ## Layout
 

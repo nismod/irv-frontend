@@ -1,4 +1,24 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import { mergeConfig } from 'vite';
+
+/** Mukhda Base UI subpath entries — prebundle so Storybook Vite resolves them. */
+const baseUiOptimizeDeps = [
+  '@base-ui/react/accordion',
+  '@base-ui/react/button',
+  '@base-ui/react/checkbox',
+  '@base-ui/react/dialog',
+  '@base-ui/react/input',
+  '@base-ui/react/merge-props',
+  '@base-ui/react/navigation-menu',
+  '@base-ui/react/popover',
+  '@base-ui/react/scroll-area',
+  '@base-ui/react/select',
+  '@base-ui/react/separator',
+  '@base-ui/react/slider',
+  '@base-ui/react/tabs',
+  '@base-ui/react/tooltip',
+  '@base-ui/react/use-render',
+] as const;
 
 /**
  * Storybook for UI libraries under `src/lib/jadapt`.
@@ -14,6 +34,13 @@ const config: StorybookConfig = {
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   framework: '@storybook/react-vite',
+  async viteFinal(viteConfig) {
+    return mergeConfig(viteConfig, {
+      optimizeDeps: {
+        include: [...baseUiOptimizeDeps],
+      },
+    });
+  },
   typescript: {
     reactDocgen: 'react-docgen-typescript',
     reactDocgenTypescriptOptions: {

@@ -11,5 +11,5 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Click the toggle, or use the Theme toolbar above the canvas. */
+/** Prefer the Storybook Theme toolbar for cross-story flips; this tests the control itself. */
 export const Default = {} satisfies Story;

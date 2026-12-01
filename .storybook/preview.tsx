@@ -1,7 +1,13 @@
 import type { Preview } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
 
-import { ThemeProvider } from '@/lib/mukhda/components/bespoke/site/theme/ThemeProvider';
+import '@/lib/jadapt/jadapt.css';
+
+import {
+  ThemeProvider,
+  type Theme,
+} from '@/lib/mukhda/components/bespoke/site/theme/ThemeProvider';
+import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
 function storyPathname(context: { args: unknown; parameters: unknown }): string {
   const fromArgs = (context.args as { pathname?: string } | undefined)?.pathname;
@@ -11,9 +17,30 @@ function storyPathname(context: { args: unknown; parameters: unknown }): string 
 
 /**
  * Shared Storybook preview for UI libraries under `src/lib/jadapt`.
- * One MemoryRouter (keyed by story pathname) and an in-memory theme for site chrome.
+ *
+ * Theme toolbar (`siteTheme`) remounts an in-memory ThemeProvider so light/dark
+ * applies across stories without fighting localStorage. MemoryRouter is keyed by
+ * story pathname for AppLink / useLocation chrome. Non-fullscreen stories get
+ * padded canvas chrome so semantic background/foreground show the active theme.
  */
 const preview: Preview = {
+  globalTypes: {
+    siteTheme: {
+      description: 'Site color scheme for stories',
+      toolbar: {
+        title: 'Theme',
+        icon: 'circlehollow',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: {
+    siteTheme: 'light',
+  },
   parameters: {
     controls: {
       matchers: {
@@ -24,12 +51,17 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
+      const theme: Theme = context.globals.siteTheme === 'dark' ? 'dark' : 'light';
+      const isFullscreen = context.parameters.layout === 'fullscreen';
       const pathname = storyPathname(context);
+
       return (
-        <ThemeProvider persist={false}>
-          <MemoryRouter key={pathname} initialEntries={[pathname]}>
-            <Story />
-          </MemoryRouter>
+        <ThemeProvider key={theme} defaultTheme={theme} persist={false}>
+          <div className={cn('bg-background text-foreground', !isFullscreen && 'p-6')}>
+            <MemoryRouter key={pathname} initialEntries={[pathname]}>
+              <Story />
+            </MemoryRouter>
+          </div>
         </ThemeProvider>
       );
     },

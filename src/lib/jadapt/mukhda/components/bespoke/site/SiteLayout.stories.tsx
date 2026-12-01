@@ -5,7 +5,6 @@ import {
   mockSiteNavLinks,
   mockSiteThemeToggle,
   siteStoryPathnameControl,
-  siteStoryPathnameDecorator,
   type SiteStoryPathname,
 } from '@/.storybook/siteStoryFixtures';
 
@@ -69,7 +68,6 @@ const meta = {
     showFooter: true,
     mainLabel: 'Page content',
   },
-  decorators: [siteStoryPathnameDecorator],
   render: (args: SiteLayoutStoryArgs) => <SiteLayoutStory {...args} />,
 } satisfies Omit<Meta<SiteLayoutStoryArgs>, 'component'> & {
   component: typeof SiteLayout;
