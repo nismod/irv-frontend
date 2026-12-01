@@ -18,9 +18,11 @@
     "noImplicitAny": false,
     "incremental": true,
     "paths": {
+      "@/lib/mukhda/*": ["./src/lib/jadapt/mukhda/*"],
+      "@/.storybook/*": ["./.storybook/*"],
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", ".storybook"],
   "references": [{ "path": "./tsconfig.vite.json" }]
 }

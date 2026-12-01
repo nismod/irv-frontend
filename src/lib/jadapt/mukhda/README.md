@@ -1,0 +1,36 @@
+# mukhda
+
+Independent UI toolkit — shadcn catalogue plus bespoke layout and controls,
+including full-bleed stage-dashboard chrome and the site docs kit.
+
+## Owns
+
+- Styled shadcn components and shared hooks/utils
+- Bespoke recipes (fields, panels, site chrome, stage-dashboard shell, docs UI)
+- Site docs content kit (`components/bespoke/site/docs/content/`) — hierarchy
+  helpers, Vite markdown loading, trail/nav materialization
+- Design tokens under `--muk-*`
+
+## Layout
+
+```
+mukhda/
+  components/
+    shadcn/       # CLI catalogue
+    bespoke/      # Thematic recipes (stage-dashboard, field, site/docs, …)
+  hooks/
+  utils/
+  styles/         # tokens.css
+```
+
+## Constraints
+
+- Controlled props only — no session store, URL sync, or product/API data fetching
+- Docs markdown loads via Vite (`import.meta.glob`) from `site/docs/content/markdown/` when that folder has `.md` files (optional until a product docs surface needs them)
+- Must not import application routes or other product libraries
+- Components consume `--muk-*` client tokens only
+- Product-agnostic: no product names or map/session jargon in public API
+
+## Develop
+
+Storybook from the repo root: `npm run storybook`

@@ -47,6 +47,7 @@ export function createEslintConfig({ typeAware = true } = {}) {
     // Keep library code independent of the application in both lint modes.
     {
       files: ['src/lib/**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}'],
+      ignores: ['src/lib/jadapt/**'],
       rules: {
         'no-restricted-imports': [
           'error',
@@ -59,6 +60,24 @@ export function createEslintConfig({ typeAware = true } = {}) {
               {
                 regex: '(^|/)\\.\\.(/|$)',
                 message: 'Use @/lib/... for imports between library directories.',
+              },
+            ],
+          },
+        ],
+      },
+    },
+
+    // jadapt island: allow `@/lib/*` and `@/.storybook/*`; block app `@/` imports.
+    {
+      files: ['src/lib/jadapt/**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}'],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              {
+                regex: '^@/(?!lib(?:/|$)|\\.storybook(?:/|$))',
+                message: 'jadapt island code cannot import application code.',
               },
             ],
           },

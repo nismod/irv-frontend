@@ -1,0 +1,75 @@
+import { navigationMenuTriggerStyle } from '@/lib/mukhda/components/shadcn/navigation-menu';
+import { cn } from '@/lib/mukhda/utils/shadcn/utils';
+import { typeClassName } from '@/lib/mukhda/utils/typography/typeClassName';
+
+export const siteDesktopNavMenuClassName = 'max-w-none flex-none';
+export const siteDesktopNavMenuContentClassName =
+  'min-w-[12rem] rounded-none p-1 shadow-none ring-0';
+
+/**
+ * Selected leaf treatment shared by desktop dropdown rows and mobile accordion
+ * children: muted navbar fill + primary text. Top-level chrome stays text-only.
+ */
+export const siteNavChildActiveClassName = 'bg-(--muk-navbar-active-bg) text-primary';
+
+/**
+ * Desktop dropdown leaf. Hover/focus use the same fill token; current page is
+ * driven by Base UI `active` → `data-active` (pass `active={childActive}`).
+ */
+export const siteDesktopNavMenuLinkClassName =
+  'rounded-none hover:bg-(--muk-navbar-active-bg) focus:bg-(--muk-navbar-active-bg) data-active:bg-(--muk-navbar-active-bg) data-active:text-primary';
+
+export const mobileNavSheetContentClassName =
+  'gap-0 rounded-none p-0 shadow-none w-[20rem] max-w-[85vw] border-border bg-(--muk-shell-navbar-bg) sm:max-w-[20rem] [&_[data-slot=sheet-close]]:rounded-none [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:bg-transparent [&_[data-slot=sheet-close]]:hover:text-foreground';
+
+export const mobileNavAccordionClassName = 'w-full gap-0';
+export const mobileNavAccordionItemClassName = 'border-b border-border';
+export const mobileNavAccordionTriggerClassName = `items-center rounded-none border-0 px-4 py-3 hover:no-underline focus-visible:ring-0 focus-visible:ring-offset-0 **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:self-center **:data-[slot=accordion-trigger-icon]:text-muted-foreground ${typeClassName({ step: 'label', presentation: 'comfortable' })}`;
+export const mobileNavAccordionContentClassName =
+  'pt-0 pb-3 [&_a]:no-underline [&_a:hover]:no-underline';
+
+export function siteDesktopNavTriggerStyle(className?: string) {
+  return cn(
+    navigationMenuTriggerStyle(),
+    'rounded-none bg-transparent hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent',
+    className,
+  );
+}
+
+/**
+ * Top-level desktop trigger/link: flat header — color only when selected.
+ * Do not pass Base UI `active` here; shadcn defaults add `data-active` fill
+ * that would fight the transparent trigger chrome.
+ */
+export function getDesktopNavLinkClassName(isActive: boolean) {
+  return cn(
+    siteDesktopNavTriggerStyle(),
+    isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+  );
+}
+
+/**
+ * Mobile sheet links. `top` matches desktop top-level (text only); `child`
+ * matches desktop dropdown leaves (fill + primary when selected).
+ */
+export function getMobileNavLinkClassName(isActive: boolean, variant: 'top' | 'child') {
+  const layout =
+    variant === 'top'
+      ? `flex w-full items-center gap-3 px-4 py-3 ${typeClassName({ step: 'label', presentation: 'comfortable' })}`
+      : `block py-1.5 pr-4 pl-11 ${typeClassName({ step: 'body' })}`;
+
+  let selected: string;
+  if (!isActive) {
+    selected = 'text-muted-foreground hover:text-foreground';
+  } else if (variant === 'child') {
+    selected = siteNavChildActiveClassName;
+  } else {
+    selected = 'text-primary';
+  }
+
+  return cn(
+    'rounded-none no-underline transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+    layout,
+    selected,
+  );
+}

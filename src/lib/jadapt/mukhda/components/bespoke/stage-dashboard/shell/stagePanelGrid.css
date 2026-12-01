@@ -1,0 +1,46 @@
+/* StagePanelGrid — flex wrap with stack-fill below STAGE_PANEL_PAIR_MIN. */
+.muk-stage-panel-grid {
+  container-type: inline-size;
+  container-name: muk-stage-panel-grid;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--muk-size-space-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.muk-stage-panel {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 1;
+  /*
+   * Role values: inline `--muk-stage-panel-*-role` / `--muk-stage-panel-cap`.
+   * Stack CQ sets `--muk-stage-panel-basis|min|max|grow` so overrides win
+   * without fighting the style attribute.
+   */
+  flex-grow: var(--muk-stage-panel-grow, var(--muk-stage-panel-grow-role, 1));
+  flex-basis: var(--muk-stage-panel-basis, var(--muk-stage-panel-basis-role, auto));
+  min-width: var(--muk-stage-panel-min, var(--muk-stage-panel-min-role, 0));
+  max-width: var(--muk-stage-panel-max, var(--muk-stage-panel-cap, 100%));
+}
+
+.muk-stage-panel > * {
+  min-height: 100%;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/*
+ * Hardcoded 50.999rem — stack below STAGE_PANEL_PAIR_MIN (51rem).
+ * Do not use var() in the condition; container queries often ignore it.
+ * Override vars must not be set inline — only here — or the style attribute wins.
+ */
+@container muk-stage-panel-grid (max-width: 50.999rem) {
+  .muk-stage-panel:not(.muk-stage-panel--full) {
+    --muk-stage-panel-grow: 1;
+    --muk-stage-panel-basis: 100%;
+    --muk-stage-panel-min: 100%;
+    --muk-stage-panel-max: 100%;
+  }
+}

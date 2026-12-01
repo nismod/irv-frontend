@@ -44,6 +44,8 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias: {
+      '@/lib/mukhda': fileURLToPath(new URL('./src/lib/jadapt/mukhda', import.meta.url)),
+      '@/.storybook': fileURLToPath(new URL('./.storybook', import.meta.url)),
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
