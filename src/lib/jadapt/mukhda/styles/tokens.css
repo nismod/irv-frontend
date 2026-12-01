@@ -6,8 +6,9 @@
 :root {
   /* ── primitives ── */
   --muk-size-header-height: 4rem;
-  --muk-color-shell-navbar-light: oklch(1 0 0);
-  --muk-color-navbar-active-light: oklch(0.96 0 0);
+  /* IRV house nav — deep green bar; white wash for active/hover leaves. */
+  --muk-color-shell-navbar-light: #172617;
+  --muk-color-navbar-active-light: rgb(255 255 255 / 0.12);
   --muk-color-foreground-panel-inset-light: oklch(0.96 0 0);
   --muk-size-space-xs: 0.5rem;
   --muk-size-space-sm: 0.75rem;
@@ -127,8 +128,8 @@
   --muk-navbar-active-bg: var(--muk-color-navbar-active-light);
   /*
    * Max width of the chrome inner row (nav brand/links, footer columns).
-   * Default `none` = flush full-bleed (map dashboards). Product apps may set
-   * a length (e.g. 72rem) for a centered site column without forking chrome.
+   * Default `none` = flush full-bleed (map dashboards). Set a length
+   * (e.g. 72rem) for a centered site column without forking chrome.
    */
   --muk-chrome-max-width: none;
 
