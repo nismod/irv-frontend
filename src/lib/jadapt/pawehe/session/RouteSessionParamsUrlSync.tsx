@@ -10,7 +10,8 @@
  * search content cannot wipe session before a mount restore lands.
  *
  * Requires a parent react-router (Storybook `MemoryRouter` or the app router).
- * Writes use replace-only history via `useRouteUrlReplace`.
+ * One shared `useRouteUrlReplace` per tree merges multi-param writes into a
+ * single replace-only history update.
  */
 
 import { useSearchParams } from 'react-router-dom';
@@ -30,7 +31,7 @@ import {
   shouldSyncRouteSessionParamToUrl,
   type RouteSessionParamListItem,
 } from '@/lib/pawehe/session/routeSessionParamSyncLogic';
-import { useRouteUrlReplace } from '@/lib/pawehe/session/useRouteUrlReplace';
+import { useRouteUrlReplace, type RouteUrlReplace } from '@/lib/pawehe/session/useRouteUrlReplace';
 import { useRouteUrlSyncEffects } from '@/lib/pawehe/session/useRouteUrlSyncEffects';
 
 type RouteSessionParamsUrlSyncProps = {
@@ -41,13 +42,14 @@ type RouteSessionParamsUrlSyncProps = {
 function RouteSessionParamUrlSync({
   scope,
   def,
+  replaceUrl,
 }: {
   scope: RouteSessionScope;
   def: RouteSessionParamListItem;
+  replaceUrl: RouteUrlReplace;
 }) {
   const store = usePaweheStore();
   const [searchParams] = useSearchParams();
-  const replaceUrl = useRouteUrlReplace();
   const [sessionValue, setSessionValue] = useRouteSessionParamValue(
     scope,
     def.key,
@@ -106,6 +108,9 @@ function RouteSessionParamUrlSync({
 
 /** Mirrors scalar route session params (`?drawer=`, …) while mounted. */
 export function RouteSessionParamsUrlSync({ scope, params }: RouteSessionParamsUrlSyncProps) {
+  // One writer for the whole param list — sibling restores must not race.
+  const replaceUrl = useRouteUrlReplace();
+
   return (
     <>
       {params.map((def) => (
@@ -113,6 +118,7 @@ export function RouteSessionParamsUrlSync({ scope, params }: RouteSessionParamsU
           key={routeSessionParamKey(scope, def.key)}
           scope={scope}
           def={def}
+          replaceUrl={replaceUrl}
         />
       ))}
     </>

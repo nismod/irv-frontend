@@ -21,6 +21,7 @@ type RouteSessionProps = {
  * Requires a parent `PaweheProvider` and a react-router ancestor (app router
  * or Storybook `MemoryRouter`). In Storybook, omit `params` or pass
  * `syncUrl={false}` on `PaweheStage` when URL mirroring is not under test.
+ * Multi-param lists share one batched URL writer (no per-key navigate races).
  */
 export function RouteSession({ scope, params = [], children }: RouteSessionProps) {
   return (

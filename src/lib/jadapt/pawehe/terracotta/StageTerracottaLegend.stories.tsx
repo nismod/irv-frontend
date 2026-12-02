@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ComponentType } from 'react';
 
 import { createNumberFormatter } from '@/lib/playfair/format/spec/createNumberFormatter';
 import { DEMO_TERRACOTTA_COLORMAP } from '@/lib/portolano/shared/storybook/demoTerracottaRaster';
@@ -8,16 +9,19 @@ import { StageTerracottaLegend } from './StageTerracottaLegend';
 const formatCount = createNumberFormatter({ kind: 'integer' });
 
 const meta = {
-  component: StageTerracottaLegend,
+  component: StageTerracottaLegend as ComponentType,
   title: 'terracotta/StageTerracottaLegend',
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
-} satisfies Meta<typeof StageTerracottaLegend>;
+} satisfies Meta<ComponentType>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Stretch ramp from the live colormap endpoint. */
+/**
+ * Stretch ramp from `/api/colormap`. Without a colormap proxy in Storybook the
+ * reserved encoding-status row shows Unavailable — that is expected here.
+ */
 export const Stretch = {
   render: () => (
     <div className="w-56">
@@ -30,7 +34,7 @@ export const Stretch = {
       />
     </div>
   ),
-} as unknown as Story;
+} satisfies Story;
 
 /** Explicit class rows — no colormap fetch. */
 export const Explicit = {
@@ -45,4 +49,4 @@ export const Explicit = {
       ]}
     />
   ),
-} as unknown as Story;
+} satisfies Story;

@@ -3,29 +3,35 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { replaceSearchParams } from '@/lib/pawehe/session/searchParamUrl';
 
-/** Skip URL writes after client navigation away from the hook's route. */
-function isStillOnPathname(pathname: string): boolean {
-  if (typeof window === 'undefined') {
-    return true;
-  }
-
-  return window.location.pathname === pathname;
-}
+/** Merged search-param updates; `null` deletes a key. */
+export type RouteUrlReplace = (updates: Record<string, string | null>) => void;
 
 /**
  * Batched search-param writer via `navigate(..., { replace: true })`.
  *
- * Multiple calls in the same React turn merge into one pending map; a layout
- * effect flushes once with the latest pathname/search. History is replace-only
- * so drawer/session toggles do not pollute the Back stack. Session remains the
- * source of truth; the URL is a mirror.
+ * Mount **one** instance per `RouteSessionParamsUrlSync` tree and pass the
+ * returned function to each param child so simultaneous restores (drawer +
+ * layers, …) merge into a single replace. Multiple calls in the same React
+ * turn coalesce via the pending map; a layout effect flushes once.
+ *
+ * Location is mirrored into a ref so flush does not re-run on every
+ * `searchParams` identity change — only when a write is scheduled.
+ * Writes are skipped if the **router** pathname changed since the batch was
+ * opened (do not use `window.location` — MemoryRouter in Storybook keeps the
+ * iframe path). History is replace-only so session toggles do not pollute Back.
  */
-export function useRouteUrlReplace() {
+export function useRouteUrlReplace(): RouteUrlReplace {
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const pendingUpdatesRef = useRef<Record<string, string | null>>({});
+  const pendingPathRef = useRef<string | null>(null);
+  const locationRef = useRef({ pathname, searchParams });
   const [flushEpoch, setFlushEpoch] = useState(0);
+
+  useLayoutEffect(() => {
+    locationRef.current = { pathname, searchParams };
+  }, [pathname, searchParams]);
 
   useLayoutEffect(() => {
     if (flushEpoch === 0) {
@@ -34,27 +40,31 @@ export function useRouteUrlReplace() {
 
     const pending = pendingUpdatesRef.current;
     pendingUpdatesRef.current = {};
+    const scheduledPath = pendingPathRef.current;
+    pendingPathRef.current = null;
 
-    if (Object.keys(pending).length === 0) {
+    if (Object.keys(pending).length === 0 || scheduledPath == null) {
       return;
     }
 
-    if (!isStillOnPathname(pathname)) {
+    const { pathname: path, searchParams: search } = locationRef.current;
+    if (path !== scheduledPath) {
       return;
     }
 
-    const url = replaceSearchParams(pathname, searchParams, pending);
+    const url = replaceSearchParams(path, search, pending);
 
     startTransition(() => {
       navigate(url, { replace: true });
     });
-  }, [flushEpoch, pathname, searchParams, navigate]);
+  }, [flushEpoch, navigate]);
 
   return useCallback((updates: Record<string, string | null>) => {
     pendingUpdatesRef.current = {
       ...pendingUpdatesRef.current,
       ...updates,
     };
+    pendingPathRef.current ??= locationRef.current.pathname;
     setFlushEpoch((epoch) => epoch + 1);
   }, []);
 }

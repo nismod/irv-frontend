@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentType, type ReactNode } from 'react';
 
 import { DetailCalloutFields } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/detail-callout/detailCalloutBodies';
 import { setDashboardSelectionAtom } from '@/lib/pawehe/session/dashboardSelectionAtoms';
@@ -11,7 +11,7 @@ import { StageFeatureCallout } from './StageFeatureCallout';
 
 const STORY_SCOPE = 'story-feature-callout';
 
-function SeedPin({ children }: { children: ReactNode }) {
+function SeededProvider({ children }: { children: ReactNode }) {
   const [store] = useState(() => {
     const next = createPaweheStore();
     next.set(setDashboardSelectionAtom, {
@@ -19,7 +19,11 @@ function SeedPin({ children }: { children: ReactNode }) {
       selection: {
         layerId: 'sites',
         featureId: 'nw-12',
-        attributes: { name: 'North site', code: 'NW-12', kind: 'Warehouse' },
+        attributes: {
+          name: 'North site',
+          code: 'NW-12',
+          kind: 'Warehouse',
+        },
       },
     });
     return next;
@@ -29,18 +33,18 @@ function SeedPin({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  component: StageFeatureCallout,
+  component: StageFeatureCallout as ComponentType,
   title: 'selection/StageFeatureCallout',
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
-      <SeedPin>
+      <SeededProvider>
         <Story />
-      </SeedPin>
+      </SeededProvider>
     ),
   ],
-} satisfies Meta<typeof StageFeatureCallout>;
+} satisfies Meta<ComponentType>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -65,7 +69,7 @@ export const Default = {
       body={pinFields}
     />
   ),
-} as unknown as Story;
+} satisfies Story;
 
 /** Footer mounts the details toggle (writes pane-open jotai; no opaque host here). */
 export const WithDetails = {
@@ -77,4 +81,4 @@ export const WithDetails = {
       footer={() => <StageDetailsToggle scope={STORY_SCOPE} />}
     />
   ),
-} as unknown as Story;
+} satisfies Story;

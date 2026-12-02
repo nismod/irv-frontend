@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
 
 import type { StageHoverModule } from '@/lib/pawehe/hover/stageHoverModule';
 import { setDashboardHoverAtom } from '@/lib/pawehe/session/dashboardHoverAtoms';
@@ -67,7 +67,7 @@ function HoverHost({
 }
 
 const meta = {
-  component: StageHoverTooltip,
+  component: StageHoverTooltip as ComponentType,
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -77,7 +77,7 @@ const meta = {
     title: { table: { disable: true } },
     modules: { control: false, table: { disable: true } },
   },
-} satisfies Meta<typeof StageHoverTooltip>;
+} satisfies Meta<ComponentType>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -85,22 +85,22 @@ type Story = StoryObj<typeof meta>;
 /** Place name plus one polygon readout. */
 export const FeatureOnly = {
   render: () => <HoverHost seedHover title="Nairobi" modules={[POPULATION]} />,
-} as unknown as Story;
+} satisfies Story;
 
 /** Place name, polygon readout, then a raster row. */
 export const FeatureAndRaster = {
   render: () => <HoverHost seedHover title="Nairobi" modules={[POPULATION, HDI]} />,
-} as unknown as Story;
+} satisfies Story;
 
 /** Raster-only — no primary title. */
 export const RasterOnly = {
   render: () => <HoverHost seedHover modules={[HDI]} />,
-} as unknown as Story;
+} satisfies Story;
 
 /** Layer title, circle, and a self-describing value — not a field under the title. */
 export const PointId = {
   render: () => <HoverHost seedHover modules={[HEALTHCARE]} />,
-} as unknown as Story;
+} satisfies Story;
 
 /** Extra facts stay in the same module. */
 export const PointIdAndName = {
@@ -115,7 +115,7 @@ export const PointIdAndName = {
       ]}
     />
   ),
-} as unknown as Story;
+} satisfies Story;
 
 /** All four glyph kinds. */
 export const GlyphKinds = {
@@ -151,14 +151,14 @@ export const GlyphKinds = {
       ]}
     />
   ),
-} as unknown as Story;
+} satisfies Story;
 
 /** Place name with no readout rows. */
 export const TitleOnly = {
   render: () => <HoverHost seedHover title="Nairobi" />,
-} as unknown as Story;
+} satisfies Story;
 
 /** No pointer on the snapshot — the card stays hidden. */
 export const Empty = {
   render: () => <HoverHost seedHover={false} title="Nairobi" modules={[POPULATION]} />,
-} as unknown as Story;
+} satisfies Story;
