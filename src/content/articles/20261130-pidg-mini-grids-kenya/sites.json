@@ -1,0 +1,145 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 1" },
+      "geometry": { "type": "Point", "coordinates": [35.41057167, 2.16335167] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 2" },
+      "geometry": { "type": "Point", "coordinates": [36.2716985, 2.5936195] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 3" },
+      "geometry": { "type": "Point", "coordinates": [35.65650667, 2.560755] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 4" },
+      "geometry": { "type": "Point", "coordinates": [34.8910241, 4.1083893] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 5" },
+      "geometry": { "type": "Point", "coordinates": [35.828553, 3.6751] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 6" },
+      "geometry": { "type": "Point", "coordinates": [35.23909, 3.342345] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 7" },
+      "geometry": { "type": "Point", "coordinates": [35.83783, 2.33111333] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 8" },
+      "geometry": { "type": "Point", "coordinates": [35.2224024, 3.5144396] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 9" },
+      "geometry": { "type": "Point", "coordinates": [35.636597, 2.704839] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 10" },
+      "geometry": { "type": "Point", "coordinates": [36.21892667, 2.53586667] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 11" },
+      "geometry": { "type": "Point", "coordinates": [34.54757167, 3.99128333] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 12" },
+      "geometry": { "type": "Point", "coordinates": [35.822594, 3.7211312] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 13" },
+      "geometry": { "type": "Point", "coordinates": [35.44375, 3.359194] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 14" },
+      "geometry": { "type": "Point", "coordinates": [35.717445, 4.11196] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 15" },
+      "geometry": { "type": "Point", "coordinates": [35.81747333, 3.62171] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 16" },
+      "geometry": { "type": "Point", "coordinates": [35.65834333, 3.42192333] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 17" },
+      "geometry": { "type": "Point", "coordinates": [34.56724333, 3.88349833] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 18" },
+      "geometry": { "type": "Point", "coordinates": [35.39449, 2.74231] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 19" },
+      "geometry": { "type": "Point", "coordinates": [35.33257167, 3.50063833] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 20" },
+      "geometry": { "type": "Point", "coordinates": [35.3666117, 3.5064533] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 21" },
+      "geometry": { "type": "Point", "coordinates": [35.85010833, 4.00114333] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 22" },
+      "geometry": { "type": "Point", "coordinates": [35.70301168, 4.052955] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 23" },
+      "geometry": { "type": "Point", "coordinates": [35.61909, 2.8039983] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 24" },
+      "geometry": { "type": "Point", "coordinates": [36.06337, 3.12784667] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 25" },
+      "geometry": { "type": "Point", "coordinates": [35.72366, 4.43938833] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 26" },
+      "geometry": { "type": "Point", "coordinates": [35.7430618, 4.5176849] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 27" },
+      "geometry": { "type": "Point", "coordinates": [35.36135, 1.93363667] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "Kudura Power East Africa - site 28" },
+      "geometry": { "type": "Point", "coordinates": [34.56089167, 4.214105] }
+    }
+  ]
+}

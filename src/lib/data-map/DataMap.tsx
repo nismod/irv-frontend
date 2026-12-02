@@ -1,7 +1,8 @@
 import type { MapLibreOverlay } from '@deck.gl/maplibre';
-import { FC, useCallback, useMemo, useRef } from 'react';
+import { FC, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useMap } from 'react-map-gl/maplibre';
 
+import { useTrigger } from '@/lib/hooks/use-trigger';
 import { useTriggerMemo } from '@/lib/hooks/use-trigger-memo';
 import { DeckGLOverlay } from '@/lib/map/DeckGLOverlay';
 
@@ -63,6 +64,24 @@ export const DataMap: FC<DataMapProps> = ({
   const mapInstance = map.getMap();
   const zoom = mapInstance.getZoom();
   const existingBeforeId = beforeId && mapInstance.getLayer(beforeId) ? beforeId : undefined;
+  const [styleLoadTrigger, triggerStyleLoad] = useTrigger();
+
+  // A map style can be replaced after this component mounts (article maps start
+  // with an empty style while the basemap is fetched). Rebuild the Deck layers
+  // once the replacement style is ready, since MapLibre may have cleared the
+  // interleaved Deck layers during that transition.
+  useEffect(() => {
+    const handleStyleLoad = () => triggerStyleLoad();
+
+    mapInstance.on('style.load', handleStyleLoad);
+    if (mapInstance.isStyleLoaded()) {
+      triggerStyleLoad();
+    }
+
+    return () => {
+      mapInstance.off('style.load', handleStyleLoad);
+    };
+  }, [mapInstance, triggerStyleLoad]);
 
   /** Function called every time the map zoom changes, to calculate new list of deck layers */
   const layersFunction = useCallback(
@@ -81,7 +100,7 @@ export const DataMap: FC<DataMapProps> = ({
   const layers = useTriggerMemo(
     () => layersFunction({ zoom }),
     [layersFunction, zoom],
-    dataLoadTrigger,
+    `${dataLoadTrigger}:${styleLoadTrigger}`,
   );
 
   return (

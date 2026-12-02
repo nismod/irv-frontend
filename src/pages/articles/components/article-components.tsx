@@ -9,6 +9,7 @@ import { ArticleParagraph } from '@/pages/ui/ArticleContainer';
 import type { ArticleChartProps } from './ArticleChart';
 import { ArticleFigure } from './ArticleFigure';
 import type { ArticleMapProps } from './ArticleMap';
+import { ArticleTable } from './ArticleTable';
 import { Callout } from './Callout';
 
 const ArticleChart = lazy(() =>
@@ -81,6 +82,7 @@ export const articleMdxComponents = {
     </Suspense>
   ),
   ArticleFigure,
+  ArticleTable,
   ArticleMap: (props: ArticleMapProps) => (
     <Suspense
       fallback={

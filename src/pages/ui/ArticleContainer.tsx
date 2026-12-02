@@ -70,7 +70,7 @@ export const NarrowContainer = ({ children }) => {
 export const ArticleParagraph = ({ children }) => {
   return (
     <NarrowContainer>
-      <ParagraphTypography sx={{ margin: 0 }}>{children}</ParagraphTypography>
+      <ParagraphTypography>{children}</ParagraphTypography>
     </NarrowContainer>
   );
 };
