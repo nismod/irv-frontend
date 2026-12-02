@@ -34,8 +34,6 @@ import type { ContinuousColorScale } from '@/lib/playfair/scales/channels/color/
 import { colorStopsToSvgStops } from '@/lib/playfair/scales/channels/color/colorStopsToSvgStops';
 import { formatLegendDomainFromContext } from '@/lib/playfair/scales/channels/color/legendBoundLabels';
 import type { MapChroma } from '@/lib/portolano/base/styles/bundledStyle';
-import { useDeckHoverSlot } from '@/lib/portolano/deck/DeckLayers';
-import { createFeatureIdResolver } from '@/lib/portolano/interaction/createFeatureIdResolver';
 import { ChoroplethLayer } from '@/lib/portolano/layers/choropleth/ChoroplethLayer';
 import { CHOROPLETH_SELECTION_OUTLINE_ON_LIGHT } from '@/lib/portolano/layers/choropleth/choroplethOutlineStyles';
 import type {
@@ -249,22 +247,16 @@ export type StageChoroplethLayerProps<T> = {
   order?: number;
 };
 
-/** Polygon fill slot. Mount under `PaweheStage` `mapChildren` next to any other layer slots. */
+/**
+ * Polygon fill slot. Mount under `PaweheStage` `mapChildren` next to any other
+ * layer slots. Exclusive collected hover is registered by `ChoroplethLayer`.
+ */
 export function StageChoroplethLayer<T>({ model, mapChroma, order }: StageChoroplethLayerProps<T>) {
   const { resolvedTheme } = useTheme();
   // Selection follows UI theme (chart `--foreground`); map chroma only for
   // outline-only resting borders where basemap tiles show through.
   const outlineOnLightMap =
     model.scale == null && !hasRenderableContent(model.noDataLabel) && mapChroma === 'light';
-  const resolver = useMemo(
-    () => createFeatureIdResolver(model.layerId, model.getFeatureId),
-    [model.getFeatureId, model.layerId],
-  );
-  const participation = useMemo(
-    () => (model.visible ? { exclusive: resolver } : null),
-    [model.visible, resolver],
-  );
-  useDeckHoverSlot(model.layerId, participation);
 
   return (
     <ChoroplethLayer

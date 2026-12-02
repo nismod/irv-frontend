@@ -3,6 +3,8 @@
  * Apps supply these maps; the kit owns hrefs, loaders, trail, and nav tree.
  */
 
+import type { DocSource } from '@/lib/mukhda/components/bespoke/site/docs/content/parseDocMarkdown';
+
 /** One leaf article under a section. */
 export type DocsPageDef = {
   /** URL segment and markdown basename (`{page}.md`). */
@@ -38,6 +40,13 @@ export type DocsScopeDef = {
   sections: readonly DocsSectionDef[];
 };
 
+/**
+ * Loads a docs markdown file by relative kit path
+ * (`{section}/{page}.md` or `{scope}/{section}/{page}.md`).
+ * Apps inject this — typically via `createDocsMarkdownLoaderFromGlob`.
+ */
+export type DocsMarkdownLoader = (relativePath: string) => Promise<DocSource>;
+
 /** Shared hub fields for every kit. */
 export type DocsKitHubConfig = {
   /** Docs root path, e.g. `/docs`. */
@@ -46,6 +55,11 @@ export type DocsKitHubConfig = {
   hubLabel: string;
   /** Rail label for the Overview leaf (default `"Overview"`). */
   overviewLabel?: string;
+  /**
+   * How the kit reads markdown. Required so the island does not claim a
+   * bundled `content/markdown/` tree that product apps own.
+   */
+  loadMarkdown: DocsMarkdownLoader;
 };
 
 /** Unscoped tree: `/docs/{section}/{page}`. */

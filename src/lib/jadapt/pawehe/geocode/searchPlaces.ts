@@ -19,6 +19,9 @@ export type PlaceSearchHit = {
   bounds: [west: number, south: number, east: number, north: number];
 };
 
+/** Injectable place search used by `StagePlaceSearchControl`. */
+export type PlaceSearchFn = (query: string, signal?: AbortSignal) => Promise<PlaceSearchHit[]>;
+
 function nominatimBoundsToWestSouthEastNorth(
   boundingbox: string[],
 ): PlaceSearchHit['bounds'] | null {
@@ -51,10 +54,13 @@ function toPlaceSearchHit(entry: NominatimSearchResult): PlaceSearchHit | null {
 }
 
 /**
- * Nominatim place search. A blank query returns `[]` and does not fetch.
+ * Nominatim adapter for `PlaceSearchFn`.
  *
- * Uses the public endpoint from the browser, which cannot set a User-Agent.
- * Nominatim asks for at most one request per second — callers should debounce.
+ * A blank query returns `[]` and does not fetch. Uses the public OSM endpoint
+ * from the browser, which cannot set a proper User-Agent — Nominatim’s usage
+ * policy expects an identifying UA and about one request per second. Prefer a
+ * product proxy or mock in apps; pass this explicitly when stories need live
+ * search. Callers should debounce.
  */
 export async function searchPlaces(query: string, signal?: AbortSignal): Promise<PlaceSearchHit[]> {
   const trimmed = query.trim();

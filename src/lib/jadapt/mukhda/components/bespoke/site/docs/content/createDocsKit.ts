@@ -7,7 +7,6 @@ import type {
   LoadedDocScope,
   LoadedDocSection,
 } from '@/lib/mukhda/components/bespoke/site/docs/content/docsContentTypes';
-import { docsLoadMarkdown } from '@/lib/mukhda/components/bespoke/site/docs/content/docsLoadMarkdown';
 import type { DocSource } from '@/lib/mukhda/components/bespoke/site/docs/content/parseDocMarkdown';
 import type { DocsNavNode } from '@/lib/mukhda/components/bespoke/site/docs/docsNavNode';
 import type { DocsTrailItem } from '@/lib/mukhda/components/bespoke/site/docs/DocsTrail';
@@ -20,12 +19,11 @@ function joinPosix(...parts: string[]): string {
 /**
  * Builds a product docs content kit from a hierarchy map.
  *
- * Apps supply sections (or scopes + sections) and relative markdown paths that
- * mirror the URL after `hubHref`:
+ * Apps supply sections (or scopes + sections), relative markdown paths that
+ * mirror the URL after `hubHref`, and a {@link DocsKitConfig.loadMarkdown}
+ * loader (use {@link createDocsMarkdownLoaderFromGlob} when bundling with Vite):
  * - unscoped: `{section}/{page}.md`
  * - scoped: `{scope}/{section}/{page}.md`
- *
- * Markdown is loaded from `site/docs/content/markdown/` (see `docsLoadMarkdown`).
  *
  * The kit owns href helpers, catalogue materialization, nav tree, trail, and
  * async markdown loading. Article display titles come from the markdown `#`
@@ -219,7 +217,7 @@ export function createDocsKit(config: DocsKitConfig) {
     if (found.page.hasMarkdown === false) {
       throw new Error(`Documentation page ${pageRefKey(ref)} has no markdown file.`);
     }
-    return docsLoadMarkdown(relativeMarkdownPath(ref));
+    return config.loadMarkdown(relativeMarkdownPath(ref));
   }
 
   /**

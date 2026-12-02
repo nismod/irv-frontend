@@ -1,5 +1,5 @@
-import { atom, useAtom } from 'jotai';
-import { useCallback } from 'react';
+import { atom, useAtom, useAtomValue, useStore } from 'jotai';
+import { useCallback, useLayoutEffect } from 'react';
 
 import {
   DEFAULT_OPAQUE_HEIGHT_PX,
@@ -26,6 +26,12 @@ const DEFAULT_OPAQUE_PANE_CHROME: OpaquePaneChromeState = {
 /** Opaque-pane chrome only — not URL-synced; keyed by route scope. */
 const opaquePaneChromeAtom = atom<Record<string, OpaquePaneChromeState>>({});
 
+/**
+ * Per-scope fallback chrome before the first write.
+ * Lives on the jotai store so Storybook providers do not share module state.
+ */
+const opaquePaneChromeDefaultsAtom = atom<Record<string, OpaquePaneChromeState>>({});
+
 /** Storybook / tests: seed pane chrome on an isolated store before mount. */
 export function seedOpaquePaneChrome(
   store: PaweheStore,
@@ -39,27 +45,45 @@ export function seedOpaquePaneChrome(
 
 export type OpaquePaneChromeDefaults = Partial<OpaquePaneChromeState>;
 
-const scopePaneDefaults = new Map<string, OpaquePaneChromeState>();
+function opaquePaneChromeEqual(
+  left: OpaquePaneChromeState | undefined,
+  right: OpaquePaneChromeState,
+): boolean {
+  return (
+    left != null &&
+    left.open === right.open &&
+    left.placement === right.placement &&
+    left.widthPx === right.widthPx &&
+    left.heightPx === right.heightPx
+  );
+}
 
 /**
  * Fallback chrome for a scope before the first write.
- * `PaweheStage` registers this so pane readers share the same seed.
+ * `PaweheStage` / `usePaweheStage` register this on the active store so pane
+ * readers share the same seed without a module-level Map.
+ * No-ops when the scope already holds an equal snapshot.
  */
 export function registerOpaquePaneChromeDefaults(
+  store: PaweheStore,
   scope: RouteSessionScope,
   defaults?: OpaquePaneChromeDefaults,
 ) {
   if (!defaults) {
     return;
   }
-  scopePaneDefaults.set(scope, {
+  const next: OpaquePaneChromeState = {
     ...DEFAULT_OPAQUE_PANE_CHROME,
     ...defaults,
+  };
+  const current = store.get(opaquePaneChromeDefaultsAtom);
+  if (opaquePaneChromeEqual(current[scope], next)) {
+    return;
+  }
+  store.set(opaquePaneChromeDefaultsAtom, {
+    ...current,
+    [scope]: next,
   });
-}
-
-function fallbackPaneChrome(scope: RouteSessionScope): OpaquePaneChromeState {
-  return scopePaneDefaults.get(scope) ?? DEFAULT_OPAQUE_PANE_CHROME;
 }
 
 export type OpaquePaneChrome = OpaquePaneChromeState & {
@@ -75,16 +99,22 @@ export type OpaquePaneChrome = OpaquePaneChromeState & {
  *
  * Prefer `PaweheStage` for product routes. Open, edge, and size stay
  * chrome-only (not URL-synced) and survive drawer changes for this scope.
- * A resize writes only the active edge.
+ * A resize writes only the active edge. Defaults are store-scoped — not a
+ * module Map — so isolated Storybook providers do not bleed.
  */
 export function useOpaquePaneChrome(scope: RouteSessionScope): OpaquePaneChrome {
   const [state, setState] = useAtom(opaquePaneChromeAtom);
-  const chrome = state[scope] ?? fallbackPaneChrome(scope);
+  const defaults = useAtomValue(opaquePaneChromeDefaultsAtom);
+  const chrome = state[scope] ?? defaults[scope] ?? DEFAULT_OPAQUE_PANE_CHROME;
+
+  const fallbackPaneChrome = useCallback((): OpaquePaneChromeState => {
+    return defaults[scope] ?? DEFAULT_OPAQUE_PANE_CHROME;
+  }, [defaults, scope]);
 
   const updateChrome = useCallback(
     (next: (previous: OpaquePaneChromeState) => OpaquePaneChromeState) => {
       setState((current) => {
-        const previous = current[scope] ?? fallbackPaneChrome(scope);
+        const previous = current[scope] ?? fallbackPaneChrome();
         const resolved = next(previous);
         if (resolved === previous) {
           return current;
@@ -92,7 +122,7 @@ export function useOpaquePaneChrome(scope: RouteSessionScope): OpaquePaneChrome 
         return { ...current, [scope]: resolved };
       });
     },
-    [scope, setState],
+    [fallbackPaneChrome, scope, setState],
   );
 
   const toggleOpen = useCallback(() => {
@@ -139,4 +169,19 @@ export function useOpaquePaneChrome(scope: RouteSessionScope): OpaquePaneChrome 
     setWidthPx,
     setHeightPx,
   };
+}
+
+/**
+ * Registers `opaquePaneDefaults` on the nearest jotai store after paint.
+ * Call from `usePaweheStage` so sibling chrome shares the same fallback.
+ * Equality-guarded so re-renders do not loop when readers subscribe.
+ */
+export function useRegisterOpaquePaneChromeDefaults(
+  scope: RouteSessionScope,
+  defaults?: OpaquePaneChromeDefaults,
+): void {
+  const store = useStore();
+  useLayoutEffect(() => {
+    registerOpaquePaneChromeDefaults(store, scope, defaults);
+  }, [defaults, scope, store]);
 }

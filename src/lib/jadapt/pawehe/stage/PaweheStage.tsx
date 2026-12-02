@@ -14,6 +14,7 @@ import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 import { stageCameraFraming } from '@/lib/pawehe/controls/stageCameraFraming';
 import type { StageFitBoundsTarget } from '@/lib/pawehe/controls/StageFitBoundsControl';
 import { StageMapControlPanel } from '@/lib/pawehe/controls/StageMapControlPanel';
+import type { PlaceSearchFn } from '@/lib/pawehe/geocode/searchPlaces';
 import { RouteSession } from '@/lib/pawehe/session/RouteSession';
 import type { RouteSessionScope } from '@/lib/pawehe/session/routeSessionParamAtoms';
 import type {
@@ -107,6 +108,12 @@ type PaweheStageBaseProps<T extends string> = SlotFrameSlots & {
    * `topLeft` replaces the stack.
    */
   fitBounds?: StageFitBoundsTarget;
+  /**
+   * Injected place search for the default control stack. Pass `searchPlaces`
+   * (Nominatim adapter) or a product proxy. Omit to hide place search.
+   * Ignored when `topLeft` replaces the stack.
+   */
+  searchPlaces?: PlaceSearchFn;
   /**
    * Deck layer slots (e.g. `StageChoroplethLayer`). The stage mounts
    * `DeckLayers` for the life of the map — do not wrap these in another overlay.
@@ -210,6 +217,7 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
     maxZoom,
     doubleClickZoom = true,
     fitBounds,
+    searchPlaces,
     cameraLayout = 'layout-aware',
     topLeft,
     topRight,
@@ -349,6 +357,7 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
             drawerOpen={dashboard.drawerOpen}
             onDrawerChange={dashboard.onDrawerChange}
             fitBounds={fitBounds}
+            searchPlaces={searchPlaces}
             {...cameraFraming}
           />
         )

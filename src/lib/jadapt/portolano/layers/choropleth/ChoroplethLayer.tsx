@@ -1,9 +1,11 @@
 import type { Color } from '@deck.gl/core';
 import type { Feature } from 'geojson';
+import { useMemo } from 'react';
 
-import { useDeckLayerSlot } from '@/lib/portolano/deck/DeckLayers';
+import { useDeckHoverSlot, useDeckLayerSlot } from '@/lib/portolano/deck/DeckLayers';
 import { EMPTY_DECK_LAYERS } from '@/lib/portolano/deck/stableDeckLayers';
 import { useStableDeckLayers } from '@/lib/portolano/deck/useStableDeckLayers';
+import { createFeatureIdResolver } from '@/lib/portolano/interaction/createFeatureIdResolver';
 import {
   choroplethOutlineStylesForUiChroma,
   type ChoroplethOutlineStyle,
@@ -34,7 +36,7 @@ export type ChoroplethLayerProps<T> = {
   getLineColor?: Color;
   getLineWidth?: number;
   opacity?: number;
-  /** When false, clears the slot. Default `true`. */
+  /** When false, clears the slot and exclusive hover. Default `true`. */
   visible?: boolean;
   /** Controlled hover outline — cleared when the pointer leaves. */
   highlightFeatureId?: string | null;
@@ -49,9 +51,16 @@ export type ChoroplethLayerProps<T> = {
   hoverOutline?: ChoroplethOutlineStyle;
   /**
    * When omitted, defaults to `true` if `onHover` or `onClick` is set,
-   * otherwise `false`.
+   * otherwise `false`. Collected hover still requires `pickable` (or an
+   * explicit `true`) so the fill can be queried.
    */
   pickable?: boolean;
+  /**
+   * Per-layer pick callback. Prefer stage collected hover
+   * (`DeckLayers` `onHoverHits` + this layer's `useDeckHoverSlot`) for
+   * product tooltips; keep `onHover` for isolated demos that skip the
+   * collected path.
+   */
   onHover?: ChoroplethPickHandler;
   onClick?: ChoroplethPickHandler;
   /** Slot order among sibling deck registrations. Default `0`. */
@@ -64,6 +73,11 @@ export type ChoroplethLayerProps<T> = {
  * Mount under `BaseMap` → `DeckLayers`. Pass `beforeId` on `DeckLayers` from
  * `resolveBundledStyle`. Hover/click emit `FeaturePick`s — the caller owns
  * highlight/selection ids, outline chroma, and tooltip chrome.
+ *
+ * When visible and pickable, registers as an exclusive hover participant
+ * (same pattern as MVT) so stage collected hover can resolve feature ids.
+ * Per-layer `onHover` / `onClick` remain optional for demos that do not use
+ * collected hits.
  *
  * Selection stroke follows UI theme chroma (near-black on light, near-white
  * on dark) so it matches chart selection (`var(--foreground)`). Hover stays
@@ -194,6 +208,15 @@ export function ChoroplethLayer<T>({
     return hover ? [hover] : EMPTY_DECK_LAYERS;
   });
 
+  const resolver = useMemo(() => createFeatureIdResolver(id, getFeatureId), [getFeatureId, id]);
+
+  // Resolver identity must stay stable — useDeckHoverSlot unregisters when
+  // participation changes by reference.
+  const participation = useMemo(
+    () => (visible && resolvedPickable ? { exclusive: resolver } : null),
+    [resolvedPickable, resolver, visible],
+  );
+
   // Re-registering the fill puts it last in the slot Map. stackIndex is the
   // paint order, so selection and hover stay above that rebuilt fill.
   useDeckLayerSlot(id, fillLayers, { order, stackIndex: 0 });
@@ -202,5 +225,6 @@ export function ChoroplethLayer<T>({
     stackIndex: 1,
   });
   useDeckLayerSlot(`${id}-hover`, hoverLayers, { order, stackIndex: 2 });
+  useDeckHoverSlot(id, participation);
   return null;
 }

@@ -12,9 +12,10 @@ Import as `@/lib/pawehe/...` (resolves to this island folder).
 - Map padding production and dashboard map controls
 - Choropleth and terracotta product recipes
 - Hold-while-pending recipes (`loading/`) for same-domain fetch frames
-- Layer-card paint chrome (`useLayerCardChrome`) and encoding status copy (`legend/`)
-- Supporting flows (geocode, hover, selection, download)
+- Encoding status copy (`legend/`)
+- Supporting flows (injectable geocode, hover, selection)
 - Design tokens under `--paw-*` where product shell tuning diverges
+- Opaque pane chrome defaults are store-scoped (isolated Storybook providers)
 
 ## Layout
 
@@ -24,13 +25,12 @@ pawehe/
   stage/
   controls/
   choropleth/     # includes readiness + paint hold
-  loading/        # useHeldWhilePending + useLayerCardChrome
+  loading/        # useHeldWhilePending
   legend/         # encoding status copy + LegendEncodingStatus
   terracotta/
   geocode/
   hover/
   selection/
-  download/
   styles/         # tokens.css
 ```
 
@@ -42,6 +42,8 @@ pawehe/
 - Components consume `--paw-*` (and boundary maps into `--muk-*` where composition requires it)
 - Requires a parent react-router and a TanStack `QueryClient` (app root or Storybook preview)
 - `PaweheProvider` is jotai-only; pass `createPaweheStore()` in stories for isolation
+- Place search requires an injected `search` / `searchPlaces` fn — pass the
+  Nominatim `searchPlaces` adapter, a product proxy, or a story mock
 
 ## Stack
 

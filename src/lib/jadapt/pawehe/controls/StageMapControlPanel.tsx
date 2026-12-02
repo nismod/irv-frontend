@@ -9,6 +9,7 @@ import {
 } from '@/lib/pawehe/controls/StageFitBoundsControl';
 import { StagePlaceSearchControl } from '@/lib/pawehe/controls/StagePlaceSearchControl';
 import { StageZoomInControl, StageZoomOutControl } from '@/lib/pawehe/controls/StageZoomControls';
+import type { PlaceSearchFn } from '@/lib/pawehe/geocode/searchPlaces';
 import type { RouteSessionScope } from '@/lib/pawehe/session/routeSessionParamAtoms';
 import { useOpaquePaneChrome } from '@/lib/pawehe/session/useOpaquePaneChrome';
 import { useStageViewportChrome } from '@/lib/pawehe/stage/stageViewportChrome';
@@ -32,6 +33,11 @@ type StageMapControlPanelProps<T extends string> = {
    * place search. Omit when the route has no home geography.
    */
   fitBounds?: StageFitBoundsTarget;
+  /**
+   * Injected place search for the leading control. Pass `searchPlaces` or a
+   * product proxy / mock — omitted when the stack should hide place search.
+   */
+  searchPlaces?: PlaceSearchFn;
 } & StageCameraFramingProps;
 
 /**
@@ -53,6 +59,7 @@ export function StageMapControlPanel<T extends string>({
   drawerOpen,
   onDrawerChange,
   fitBounds,
+  searchPlaces,
   ...cameraFraming
 }: StageMapControlPanelProps<T>) {
   const pane = useOpaquePaneChrome(scope);
@@ -60,7 +67,11 @@ export function StageMapControlPanel<T extends string>({
 
   return (
     <DashboardMapControlPanel
-      leadingControls={<StagePlaceSearchControl mapRef={mapRef} {...cameraFraming} />}
+      leadingControls={
+        searchPlaces ? (
+          <StagePlaceSearchControl mapRef={mapRef} search={searchPlaces} {...cameraFraming} />
+        ) : undefined
+      }
       baseMapControl={<StageBasemapControl scope={scope} />}
       zoomInControl={<StageZoomInControl mapRef={mapRef} />}
       zoomOutControl={<StageZoomOutControl mapRef={mapRef} />}

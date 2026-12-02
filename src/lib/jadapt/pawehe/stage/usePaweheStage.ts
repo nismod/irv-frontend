@@ -4,8 +4,8 @@ import type { StagePresentation } from '@/lib/mukhda/components/bespoke/stage-da
 import type { RouteSessionScope } from '@/lib/pawehe/session/routeSessionParamAtoms';
 import type { RouteSessionParamDef } from '@/lib/pawehe/session/routeSessionParamSyncLogic';
 import {
-  registerOpaquePaneChromeDefaults,
   useOpaquePaneChrome,
+  useRegisterOpaquePaneChromeDefaults,
   type OpaquePaneChrome,
   type OpaquePaneChromeDefaults,
 } from '@/lib/pawehe/session/useOpaquePaneChrome';
@@ -86,7 +86,7 @@ export function usePaweheStage<T extends string>({
   initialDrawerOpen = true,
   cameraLayout = 'layout-aware',
 }: UsePaweheStageOptions<T>): UsePaweheStageResult<T> {
-  registerOpaquePaneChromeDefaults(scope, opaquePaneDefaults);
+  useRegisterOpaquePaneChromeDefaults(scope, opaquePaneDefaults);
   const slotViewportRef = useRef<HTMLDivElement | null>(null);
   const pane = useOpaquePaneChrome(scope);
   const viewport = useStageViewportChrome(pane.placement);

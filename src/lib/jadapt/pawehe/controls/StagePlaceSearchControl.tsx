@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { PlaceSearchControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/PlaceSearchControlButton';
 import type { StageCameraFramingProps } from '@/lib/pawehe/controls/stageCameraFraming';
-import { searchPlaces, type PlaceSearchHit } from '@/lib/pawehe/geocode/searchPlaces';
+import type { PlaceSearchFn, PlaceSearchHit } from '@/lib/pawehe/geocode/searchPlaces';
 import { resolveBoundsCameraCommand } from '@/lib/portolano/camera/boundsCameraPolicy';
 import type { CameraFraming } from '@/lib/portolano/camera/cameraCommandTypes';
 import { executeCameraCommand } from '@/lib/portolano/camera/executeCameraCommand';
@@ -17,6 +17,11 @@ const PLACE_SEARCH_DURATION_MS = 800;
 
 type StagePlaceSearchControlProps = {
   mapRef: BaseMapRef;
+  /**
+   * Place lookup — inject `searchPlaces` (Nominatim adapter) or a product
+   * proxy / mock. The control does not default to a public geocoder.
+   */
+  search: PlaceSearchFn;
 } & StageCameraFramingProps;
 
 function useDebouncedQuery(query: string) {
@@ -73,15 +78,15 @@ function flyToPlace(
 /**
  * Place search for the stage control stack.
  *
- * Queries Nominatim and, on select, fits the place with the caller's
- * `StageCameraFramingProps`. Pass framing from `stageCameraFraming` (or the
- * same object `PaweheStage` spreads onto the default control panel).
- * Requires a parent `PaweheProvider`.
- * The public Nominatim endpoint expects about one request per second;
- * typing is debounced before a search runs.
+ * Requires an injected `search` fn (pass `searchPlaces` or a mock). On select,
+ * fits the place with the caller's `StageCameraFramingProps`. Pass framing from
+ * `stageCameraFraming` (or the same object `PaweheStage` spreads onto the
+ * default control panel). Requires a parent `PaweheProvider`. Typing is
+ * debounced before a search runs.
  */
 export function StagePlaceSearchControl({
   mapRef,
+  search,
   framing,
   viewportPadding,
 }: StagePlaceSearchControlProps) {
@@ -93,7 +98,7 @@ export function StagePlaceSearchControl({
 
   const { data, error, isFetching } = useQuery({
     queryKey: ['pawehe', 'places', debouncedQuery],
-    queryFn: ({ signal }) => searchPlaces(debouncedQuery, signal),
+    queryFn: ({ signal }) => search(debouncedQuery, signal),
     enabled: debouncedQuery.length >= PLACE_SEARCH_MIN_QUERY_LENGTH,
   });
 
