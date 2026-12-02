@@ -1,0 +1,17 @@
+/*
+ * Chrome and Safari paint the native search clear glyph with the OS accent.
+ * color-scheme does not override it. Keep the control's clear behaviour and draw a neutral X.
+ */
+.place-search-input::-webkit-search-cancel-button {
+  --place-search-clear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='black' d='M4.22 4.22a.75.75 0 0 1 1.06 0L8 6.94l2.72-2.72a.75.75 0 1 1 1.06 1.06L9.06 8l2.72 2.72a.75.75 0 1 1-1.06 1.06L8 9.06l-2.72 2.72a.75.75 0 0 1-1.06-1.06L6.94 8 4.22 5.28a.75.75 0 0 1 0-1.06z'/%3E%3C/svg%3E");
+
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.875rem;
+  width: 0.875rem;
+  margin-inline-start: 0.25rem;
+  background-color: var(--muted-foreground);
+  cursor: pointer;
+  -webkit-mask: var(--place-search-clear) center / contain no-repeat;
+  mask: var(--place-search-clear) center / contain no-repeat;
+}

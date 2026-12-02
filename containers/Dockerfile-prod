@@ -11,7 +11,7 @@ COPY package.json package-lock.json .npmrc ./
 RUN --mount=type=secret,id=GH_TOKEN GH_NPM_AUTH=$(cat /run/secrets/GH_TOKEN) npm ci
 COPY public public
 COPY src src
-COPY index.html tsconfig.json tsconfig.vite.json vite.config.ts ./
+COPY index.html tsconfig.json tsconfig.build.json tsconfig.vite.json vite.config.ts ./
 RUN mkdir -p ./dev-proxy; echo "export const devProxy = {};" > ./dev-proxy/proxy-table.ts
 # build to static site
 RUN npm run build

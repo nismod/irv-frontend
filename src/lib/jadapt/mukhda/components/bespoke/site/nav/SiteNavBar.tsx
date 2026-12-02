@@ -1,0 +1,301 @@
+import { Menu, type LucideIcon } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
+
+import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
+import {
+  siteChromeInnerClassName,
+  siteChromePadXClassName,
+} from '@/lib/mukhda/components/bespoke/site/chrome/siteChromePad';
+import { siteHeaderIconButtonClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteHeaderIconButtonClassName';
+import {
+  getDesktopNavLinkClassName,
+  getMobileNavLinkClassName,
+  mobileNavAccordionClassName,
+  mobileNavAccordionContentClassName,
+  mobileNavAccordionItemClassName,
+  mobileNavAccordionTriggerClassName,
+  mobileNavSheetContentClassName,
+  siteDesktopNavMenuClassName,
+  siteDesktopNavMenuContentClassName,
+  siteDesktopNavMenuLinkClassName,
+} from '@/lib/mukhda/components/bespoke/site/nav/siteNavChrome';
+import { resolveSiteNavIcon } from '@/lib/mukhda/components/bespoke/site/nav/siteNavIcons';
+import type { SiteNavLink } from '@/lib/mukhda/components/bespoke/site/nav/siteNavLink';
+import {
+  getActiveBranchPathnames,
+  getLinkAriaLabel,
+  getLinkProps,
+  isActiveNavLink,
+  isExactNavLink,
+  isNavBranchActive,
+} from '@/lib/mukhda/components/bespoke/site/nav/siteNavUtils';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/lib/mukhda/components/shadcn/accordion';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/lib/mukhda/components/shadcn/navigation-menu';
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from '@/lib/mukhda/components/shadcn/sheet';
+import { cn } from '@/lib/mukhda/utils/shadcn/utils';
+
+type SiteNavBarProps = {
+  brand: ReactNode;
+  navLinks: SiteNavLink[];
+  themeToggle?: ReactNode;
+  /**
+   * Wordmark / brand link target. Defaults to `/`.
+   * Product apps should pass the shared home href (e.g. `SITE_HOME_HREF`).
+   */
+  brandHref?: string;
+};
+
+function MobileNavIcon({ icon: Icon }: { icon?: LucideIcon }) {
+  if (!Icon) {
+    return null;
+  }
+
+  return <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />;
+}
+
+type SiteDesktopNavItemProps = {
+  link: SiteNavLink;
+  pathname: string;
+};
+
+function SiteDesktopNavItem({ link, pathname }: SiteDesktopNavItemProps) {
+  if (link.children?.length) {
+    const isActive = isNavBranchActive(pathname, link);
+
+    return (
+      <NavigationMenuItem value={link.pathname}>
+        <NavigationMenuTrigger className={getDesktopNavLinkClassName(isActive)}>
+          {link.name}
+        </NavigationMenuTrigger>
+        <NavigationMenuContent className={siteDesktopNavMenuContentClassName}>
+          <ul className="flex flex-col gap-0.5">
+            {link.children.map((child) => {
+              const childActive = isExactNavLink(pathname, child.pathname);
+
+              return (
+                <li key={child.pathname}>
+                  <NavigationMenuLink
+                    render={<Link href={child.pathname} {...getLinkProps(child)} />}
+                    active={childActive}
+                    className={siteDesktopNavMenuLinkClassName}
+                    aria-label={getLinkAriaLabel(child)}
+                  >
+                    {child.name}
+                  </NavigationMenuLink>
+                </li>
+              );
+            })}
+          </ul>
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+    );
+  }
+
+  const isActive = isActiveNavLink(pathname, link.pathname);
+
+  return (
+    <NavigationMenuItem>
+      <NavigationMenuLink
+        render={<Link href={link.pathname} {...getLinkProps(link)} />}
+        className={getDesktopNavLinkClassName(isActive)}
+        aria-current={isActive ? 'page' : undefined}
+        aria-label={getLinkAriaLabel(link)}
+      >
+        {link.name}
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  );
+}
+
+type SiteDesktopNavProps = {
+  navLinks: SiteNavLink[];
+  pathname: string;
+};
+
+function SiteDesktopNav({ navLinks, pathname }: SiteDesktopNavProps) {
+  const [openValue, setOpenValue] = useState<string | null>(null);
+
+  return (
+    <NavigationMenu
+      className={siteDesktopNavMenuClassName}
+      value={openValue}
+      onValueChange={setOpenValue}
+    >
+      <NavigationMenuList>
+        {navLinks.map((link) => (
+          <SiteDesktopNavItem key={link.pathname} link={link} pathname={pathname} />
+        ))}
+      </NavigationMenuList>
+    </NavigationMenu>
+  );
+}
+
+type SiteMobileNavProps = {
+  navLinks: SiteNavLink[];
+  pathname: string;
+  onNavigate?: () => void;
+};
+
+function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
+  const [openBranches, setOpenBranches] = useState<string[]>(() =>
+    getActiveBranchPathnames(navLinks, pathname),
+  );
+
+  return (
+    <nav aria-label="Mobile" className="flex flex-col pt-2">
+      {navLinks.map((link) => {
+        if (link.children?.length) {
+          const branchActive = isNavBranchActive(pathname, link);
+          const isOpen = openBranches.includes(link.pathname);
+
+          return (
+            <Accordion
+              key={link.pathname}
+              className={mobileNavAccordionClassName}
+              value={isOpen ? [link.pathname] : []}
+              onValueChange={(value) => {
+                const open = value.includes(link.pathname);
+                setOpenBranches((current) =>
+                  open
+                    ? current.includes(link.pathname)
+                      ? current
+                      : [...current, link.pathname]
+                    : current.filter((item) => item !== link.pathname),
+                );
+              }}
+            >
+              <AccordionItem value={link.pathname} className={mobileNavAccordionItemClassName}>
+                <AccordionTrigger
+                  className={cn(
+                    mobileNavAccordionTriggerClassName,
+                    branchActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  <span className="flex min-w-0 flex-1 items-center gap-3">
+                    <MobileNavIcon icon={resolveSiteNavIcon(link.icon)} />
+                    <span className="truncate">{link.name}</span>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className={mobileNavAccordionContentClassName}>
+                  {link.children.map((child) => {
+                    const childActive = isExactNavLink(pathname, child.pathname);
+
+                    return (
+                      <Link
+                        key={child.pathname}
+                        href={child.pathname}
+                        className={getMobileNavLinkClassName(childActive, 'child')}
+                        aria-current={childActive ? 'page' : undefined}
+                        onClick={() => onNavigate?.()}
+                        {...getLinkProps(child)}
+                      >
+                        {child.name}
+                      </Link>
+                    );
+                  })}
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          );
+        }
+
+        const isActive = isActiveNavLink(pathname, link.pathname);
+
+        return (
+          <Link
+            key={link.pathname}
+            href={link.pathname}
+            className={cn(getMobileNavLinkClassName(isActive, 'top'), 'border-b border-border')}
+            aria-current={isActive ? 'page' : undefined}
+            aria-label={getLinkAriaLabel(link)}
+            onClick={() => onNavigate?.()}
+            {...getLinkProps(link)}
+          >
+            <MobileNavIcon icon={resolveSiteNavIcon(link.icon)} />
+            <span className="truncate">{link.name}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+/** Site header with brand slot, nav links, mobile sheet menu, and theme toggle slot. */
+export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: SiteNavBarProps) {
+  const pathname = useLocation().pathname;
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMobileNavOpen(false);
+  }
+
+  return (
+    <header
+      data-site-header
+      className="sticky top-0 z-50 flex h-(--muk-header-height) w-full shrink-0 items-center border-b border-border bg-(--muk-shell-navbar-bg)"
+    >
+      <div
+        className={cn(
+          siteChromeInnerClassName,
+          siteChromePadXClassName,
+          'flex min-h-(--muk-header-height) items-center gap-4',
+        )}
+      >
+        <Link href={brandHref} className="flex items-center transition-opacity hover:opacity-80">
+          {brand}
+        </Link>
+
+        <div className="ml-auto flex items-center gap-2 md:gap-3">
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            <SiteDesktopNav key={pathname} navLinks={navLinks} pathname={pathname} />
+          </nav>
+
+          {themeToggle}
+
+          <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+            <SheetTrigger
+              className={cn(siteHeaderIconButtonClassName, 'md:hidden')}
+              render={<button type="button" />}
+            >
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Open site navigation</span>
+            </SheetTrigger>
+            <SheetContent
+              side="right"
+              data-site-nav-sheet
+              className={mobileNavSheetContentClassName}
+            >
+              <SheetTitle className="sr-only">Site navigation</SheetTitle>
+              <SiteMobileNav
+                key={pathname}
+                navLinks={navLinks}
+                pathname={pathname}
+                onNavigate={() => setMobileNavOpen(false)}
+              />
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}

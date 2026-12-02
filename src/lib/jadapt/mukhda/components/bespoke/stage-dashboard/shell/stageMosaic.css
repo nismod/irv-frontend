@@ -1,0 +1,69 @@
+/* StageMosaic — container-driven stack → unit grid. */
+.muk-stage-mosaic {
+  container-type: inline-size;
+  container-name: muk-stage-mosaic;
+  width: 100%;
+  min-width: 0;
+}
+
+.muk-stage-mosaic__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--muk-size-space-base);
+  width: 100%;
+  min-width: 0;
+  /* Content-height tiles — peers do not stretch to the tallest neighbour. */
+  align-items: start;
+}
+
+.muk-stage-mosaic__tile {
+  display: flex;
+  flex-direction: column;
+  /* Narrow: force full row so span-N never creates implicit tracks. */
+  grid-column: 1 / -1;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.muk-stage-mosaic__tile > * {
+  /* Do not inflate into leftover cell height when a peer is taller. */
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+/*
+ * Hardcoded 48rem — must match STAGE_MOSAIC_WIDE_MIN.
+ * Do not use var() in the condition; container queries often ignore it.
+ */
+@container muk-stage-mosaic (min-width: 48rem) {
+  .muk-stage-mosaic__grid {
+    /* Hardcoded 6 — must match STAGE_MOSAIC_COLUMNS. */
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .muk-stage-mosaic__tile--span-1 {
+    grid-column: span 1;
+  }
+
+  .muk-stage-mosaic__tile--span-2 {
+    grid-column: span 2;
+  }
+
+  .muk-stage-mosaic__tile--span-3 {
+    grid-column: span 3;
+  }
+
+  .muk-stage-mosaic__tile--span-4 {
+    grid-column: span 4;
+  }
+
+  .muk-stage-mosaic__tile--span-5 {
+    grid-column: span 5;
+  }
+
+  .muk-stage-mosaic__tile--full {
+    grid-column: 1 / -1;
+  }
+}

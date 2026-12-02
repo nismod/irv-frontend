@@ -1,0 +1,32 @@
+/*
+ * StageMasonry — height-aware absolute stacks under one host.
+ *
+ * JS measures host width + tile heights, packs tallest-first into the shortest
+ * column, then sets each tile’s left/top/width. Tiles stay authored-order
+ * siblings (stable React identity). Not CSS `columns` (balance leaves an empty
+ * track beside one tall tile). Not StageMosaic (authored spans, does not
+ * densify). No virtualization by design.
+ *
+ * `gap` is declared on the host so JS can read the computed px for packing
+ * geometry; absolute children do not participate in flex/grid gap flow.
+ */
+
+.muk-stage-masonry {
+  /* flex so `gap` computes to px for JS; children are absolute (out of flow). */
+  display: flex;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  gap: var(--muk-size-space-sm);
+}
+
+/* First commit before host width is measured — keep in flow for measure, hide paint. */
+.muk-stage-masonry--measuring {
+  visibility: hidden;
+}
+
+.muk-stage-masonry__item {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 0;
+}
