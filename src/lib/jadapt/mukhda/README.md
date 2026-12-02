@@ -8,9 +8,12 @@ including full-bleed stage-dashboard chrome and the site docs kit.
 - Styled shadcn components and shared hooks/utils
 - Bespoke recipes (fields, panels, site chrome, stage-dashboard shell, docs UI)
 - Site docs content kit (`components/bespoke/site/docs/content/`) — hierarchy
-  helpers, Vite markdown loading, trail/nav materialization
+  helpers, trail/nav materialization; `createDocsKit` requires injected
+  `loadMarkdown` (optional `createDocsMarkdownLoaderFromGlob` for apps that
+  ship markdown)
 - Design tokens under `--muk-*` (consumed via island `jadapt.css`, not a
-  separate app-wide stylesheet)
+  separate app-wide stylesheet). Semantic shadcn vars live in `jadapt.css`.
+- Stage-toolbar catalog buttons are presentational chrome (pawehe wires them)
 
 ## Layout
 
@@ -27,9 +30,9 @@ mukhda/
 ## Constraints
 
 - Controlled props only — no session store, URL sync, or product/API data fetching
-- Docs markdown loads via Vite (`import.meta.glob`) from `site/docs/content/markdown/` when that folder has `.md` files (optional until a product docs surface needs them)
+- Docs kits do not bundle a markdown tree; the app injects `loadMarkdown`
 - Must not import application routes or other product libraries
-- Components consume `--muk-*` client tokens only
+- Components consume `--muk-*` client tokens; shadcn utilities use semantic vars from `jadapt.css`
 - Product-agnostic: no product names or map/session jargon in public API
 
 ## Develop

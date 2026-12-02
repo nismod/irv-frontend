@@ -27,7 +27,7 @@ export const Default: Story = {
   },
 };
 
-/** Columns only — jadapt-style docs footer (no sponsors). */
+/** Columns only — docs footer without sponsors. */
 export const WithColumns: Story = {
   args: {
     ...storyFooterChrome,

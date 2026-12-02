@@ -100,8 +100,8 @@ export const Default = {} satisfies Story;
 
 export const WithInfoInline = {
   args: {
-    label: 'Mean annual cooling degree days by census tract',
-    info: 'People per square kilometre in the selected area.',
+    label: 'Mean annual value by region',
+    info: 'Average of the selected measure across features in the region.',
     infoLayout: 'inline',
   },
   decorators: [

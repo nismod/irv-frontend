@@ -35,7 +35,11 @@ export type BaseMapControlButtonProps<T extends string> = {
   defaultOpen?: boolean;
 };
 
-/** Presentational style popover for stage control stacks — segmented background + optional labels row. Popover open is internal. */
+/**
+ * Presentational stage-toolbar chrome for basemap style + labels.
+ * Not a map engine — callers own values; pawehe wraps this for product stages.
+ * Popover open is internal.
+ */
 export function BaseMapControlButton<T extends string>({
   options,
   value,

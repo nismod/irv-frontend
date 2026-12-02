@@ -72,6 +72,12 @@
   src: url('/fonts/InterDisplay-SemiBold.woff2') format('woff2');
 }
 
+/*
+ * Semantic theme layer for shadcn / Tailwind utilities (`bg-primary`,
+ * `border-border`, `text-muted-foreground`, …). Component-specific chrome
+ * uses `--muk-*` from `mukhda/styles/tokens.css` (and play/paw aliases).
+ * Keep neutrals here in sync with muk field/chip borders when branding shifts.
+ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -145,8 +151,9 @@
   --destructive: oklch(0.577 0.245 27.325);
   --warning: oklch(0.55 0.14 75);
   --warning-foreground: oklch(0.35 0.08 75);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  /* Align with mukhda chip/field primitives (tokens.css). */
+  --border: var(--muk-color-chip-border-light);
+  --input: var(--muk-color-field-border-light);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -182,8 +189,8 @@
   --destructive: oklch(0.704 0.191 22.216);
   --warning: oklch(0.78 0.12 75);
   --warning-foreground: oklch(0.9 0.06 75);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: var(--muk-color-chip-border-dark);
+  --input: var(--muk-color-field-border-dark);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);

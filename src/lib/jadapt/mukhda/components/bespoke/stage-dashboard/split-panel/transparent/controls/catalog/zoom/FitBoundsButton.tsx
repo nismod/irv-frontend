@@ -8,7 +8,10 @@ type FitBoundsButtonProps = Omit<
   'ariaLabel' | 'children' | 'tooltipLabel'
 >;
 
-/** Presentational fit-to-bounds control for stage control stacks. */
+/**
+ * Presentational stage-toolbar fit-to-bounds control.
+ * Not a camera API — callers own the click handler; pawehe wraps this for product stages.
+ */
 export function FitBoundsButton(props: FitBoundsButtonProps) {
   return (
     <ControlButton ariaLabel="Fit to bounds" {...props}>

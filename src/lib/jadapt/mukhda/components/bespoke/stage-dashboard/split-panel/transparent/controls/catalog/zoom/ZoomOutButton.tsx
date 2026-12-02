@@ -8,7 +8,10 @@ type ZoomOutButtonProps = Omit<
   'ariaLabel' | 'children' | 'tooltipLabel'
 >;
 
-/** Presentational zoom-out control for stage control stacks. */
+/**
+ * Presentational stage-toolbar zoom-out control.
+ * Not a camera API — callers own the click handler; pawehe wraps this for product stages.
+ */
 export function ZoomOutButton(props: ZoomOutButtonProps) {
   return (
     <ControlButton ariaLabel="Zoom out" {...props}>

@@ -16,7 +16,10 @@ export type MapStyleControlButtonProps = {
   defaultOpen?: boolean;
 };
 
-/** Map or satellite preset, plus a show-labels row. The caller owns the value. */
+/**
+ * Presentational stage-toolbar preset (map / satellite + labels).
+ * Not a map engine — callers own values; pawehe wraps this for product stages.
+ */
 export function MapStyleControlButton({
   value,
   onValueChange,

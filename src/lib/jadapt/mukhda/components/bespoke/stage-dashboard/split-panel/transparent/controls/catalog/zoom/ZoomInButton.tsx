@@ -8,7 +8,10 @@ type ZoomInButtonProps = Omit<
   'ariaLabel' | 'children' | 'tooltipLabel'
 >;
 
-/** Presentational zoom-in control for stage control stacks. */
+/**
+ * Presentational stage-toolbar zoom-in control.
+ * Not a camera API — callers own the click handler; pawehe wraps this for product stages.
+ */
 export function ZoomInButton(props: ZoomInButtonProps) {
   return (
     <ControlButton ariaLabel="Zoom in" {...props}>

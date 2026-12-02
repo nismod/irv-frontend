@@ -33,7 +33,11 @@ export type PlaceSearchControlButtonProps = {
   defaultOpen?: boolean;
 };
 
-/** Presentational place-search popover for stage control stacks. Popover open is internal; focuses input on open. */
+/**
+ * Presentational stage-toolbar place-search popover.
+ * Not a geocoder — callers supply query/results; pawehe wraps this for product stages.
+ * Popover open is internal; focuses the input on open.
+ */
 export function PlaceSearchControlButton({
   query,
   onQueryChange,

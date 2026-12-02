@@ -110,7 +110,7 @@ export const InlineOpticalMeta = {
 
 export const LongWrappingTitle = {
   args: {
-    label: 'Mean annual cooling degree days by census tract',
+    label: 'Mean annual value by region',
     infoLayout: 'inline',
   },
   render: (args: LabelWithInfoStoryArgs) => (
