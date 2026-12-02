@@ -11,7 +11,11 @@ type QualitativeLegendProps = {
   swatchClassName?: string;
 };
 
-/** Swatch-row legend for categorical, threshold-bin, and linear-step color encodings. */
+/**
+ * Map / stage swatch-row legend for categorical, threshold-bin, and linear-step
+ * encodings. Lives under `playfair/legend`. Chart-panel Mix/doughnut keys
+ * belong in `playfair/charts/legend` (`ChartLegend`).
+ */
 export function QualitativeLegend({
   items,
   layout = 'column',

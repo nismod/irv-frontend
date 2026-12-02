@@ -2,7 +2,8 @@ import type { NumberFormatter } from '@/lib/playfair/format/spec/numberFormatSpe
 
 /**
  * Compact glyphs that trail a non-fill chart tooltip figure.
- * Choropleth map/rank units use `mapInlineUnit` instead (count nouns included).
+ * Count nouns, `%`, and currency codes are not compact glyphs — pass those
+ * through `tooltipValueWithUnit` only when they should appear literally.
  */
 const COMPACT_TOOLTIP_UNITS = new Set(['km²', 'm', 'km', 'min']);
 
@@ -26,8 +27,7 @@ export function tooltipValueWithUnit(format: NumberFormatter, unit: string): Num
 /**
  * Composition / curve chart tooltips — compact measure glyphs only
  * (`km²`, `m`, `km`, `min`). Count nouns such as `people` are stripped;
- * charts that should trail them use `tooltipValueWithUnit` with
- * `mapInlineUnit(sizeLegendLabel)` instead (same path as map/rank).
+ * charts that should trail a custom unit use {@link tooltipValueWithUnit}.
  */
 export function tooltipValueWithCompactUnit(
   format: NumberFormatter,

@@ -54,8 +54,8 @@ function formatCompactScaled(
  * - `100 ≤ |v| < 1000` → whole number (`505`)
  * - `|v| ≥ 1000` → K/M/B using `options.decimals` / `trimZeros`
  *
- * `decimals` / `trimZeros` apply only to scaled K/M/B tiers. Absolute USD uses
- * the same magnitude cutoffs with two places under 100 — see `absoluteUsd`.
+ * `decimals` / `trimZeros` apply only to scaled K/M/B tiers. Under 1000 the
+ * small-value ladder always uses one trimmed place below 100.
  */
 export function formatCompact(value: number, options: CompactFormatOptions = {}): string {
   const decimals = options.decimals ?? 1;

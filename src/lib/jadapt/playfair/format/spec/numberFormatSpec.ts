@@ -1,6 +1,6 @@
 /**
  * Declarative rules for turning numbers into display strings.
- * Compile with createNumberFormatter; routes should prefer resolveFormatter.
+ * Compile with {@link createNumberFormatter} — the canonical formatting entry.
  */
 
 /** Compiled formatter: finite number in, display string out. Assumes finite input. */

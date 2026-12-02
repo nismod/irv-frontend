@@ -91,7 +91,11 @@ function AdornmentSwatchGroup({
   );
 }
 
-/** SVG gradient-bar legend for sequential or diverging color encodings. */
+/**
+ * Map / stage continuous color ramp (choropleth, raster, and similar paint).
+ * Lives under `playfair/legend`. Chart-panel keys belong in
+ * `playfair/charts/legend` (`ChartLegend`).
+ */
 export function ContinuousColorLegend({
   stops,
   minLabel,

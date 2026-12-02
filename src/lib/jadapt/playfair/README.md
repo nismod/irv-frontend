@@ -7,18 +7,31 @@ graphics (visx). Lives under `src/lib/jadapt/playfair`; import as `@/lib/playfai
 
 - Chart primitives and shared chart chrome
 - Scale specs, domains, ramps, and ticks
-- Legend layouts (continuous and qualitative)
-- Number/format helpers and figure surfaces
+- Two legend kinds (see below)
+- Number formatting via `createNumberFormatter`
+- Figure surfaces
 - Design tokens under `--play-*`
+
+## Formatting
+
+Use `format/spec/createNumberFormatter` as the single public formatting entry.
+Chart-local helpers under `charts/shared/format/` wrap that for axes/bars.
+
+## Legends
+
+| Path             | Use                                                                       |
+| ---------------- | ------------------------------------------------------------------------- |
+| `legend/`        | Map / stage encoding (continuous ramp, qualitative swatches)              |
+| `charts/legend/` | Chart-panel keys (Mix, doughnut, stacked, size) — mount via `ChartFigure` |
 
 ## Layout
 
 ```
 playfair/
-  charts/         # band, line, tooltip, theme, …
+  charts/         # band, line, tooltip, charts/legend, …
   scales/         # domain, engine, ramps, ticks, …
-  legend/         # continuous, qualitative
-  format/
+  legend/         # continuous, qualitative (map/stage)
+  format/         # createNumberFormatter + engines
   figure/
   styles/         # tokens.css (imported via jadapt.css)
 ```
@@ -32,8 +45,8 @@ playfair/
 
 ## Stack
 
-Depends on mukhda for shared UI language. Consumed later by product routes when
-charts move off Vega. Tokens load through the island stylesheet `jadapt.css`.
+Depends on mukhda for shared UI language. Consumed by pawehe recipes and later
+by product routes. Tokens load through the island stylesheet `jadapt.css`.
 
 ## Develop
 
