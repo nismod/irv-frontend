@@ -2,7 +2,8 @@ import type { Color } from '@deck.gl/core';
 
 /**
  * Story-only fixture — not a portolano default.
- * Same-origin `/vector/data` is rewritten / proxied by the app and Storybook.
+ * Same-origin `/vector/data` path. Storybook proxies via `.storybook/main.ts`;
+ * the product app uses optional local `dev-proxy/proxy-table.ts`.
  */
 export const DEMO_MVT_CIRCLE_TILE_JSON_URL = '/vector/data/healthsites.json';
 

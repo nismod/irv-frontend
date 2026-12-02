@@ -31,12 +31,23 @@ portolano/
 - Product-agnostic: no session or route coupling
 - Consumes viewport padding; does not produce chrome/session padding
 - Must not import app routes or product map/session code
+- Prefer product `BaseMap` + `DeckLayers` for new work; a legacy `DeckGLOverlay`
+  path remains for older demos
+
+## Layers
+
+Choropleth, MVT, and raster slots register collected hover via `useDeckHoverSlot`
+when visible and pickable. Per-layer `onHover` / `onClick` stay available for
+isolated demos that skip stage collected hits.
 
 ## Stack
 
 Independent map runtime on MapLibre + modular `@deck.gl/*`. Light mukhda use for
-cursor tooltips. Consumed later by product routes when maps move onto the island.
+cursor tooltips. Consumed by pawehe recipes and later by product routes.
 
 ## Develop
 
 Storybook from the repo root (`npm run storybook`) — sidebar group `portolano`.
+Storybook proxies `/api/tiles`, `/api/colormap`, and `/vector/data` to Global for
+MVT/raster demos (`.storybook/main.ts` only). Product Vite uses a separate
+optional `dev-proxy/proxy-table.ts` and is not wired from Storybook.

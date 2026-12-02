@@ -2,6 +2,14 @@ import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 
 /**
+ * Storybook Vite does not use `vite.config.ts` `server.proxy`.
+ * These entries are Storybook-only and intentionally separate from the
+ * product `dev-proxy/proxy-table.ts` (blank Storybook beats a broken app).
+ * Island demos keep same-origin `/api/tiles`, `/api/colormap`, `/vector/data`.
+ */
+const STORYBOOK_UPSTREAM_ORIGIN = 'https://global.infrastructureresilience.org';
+
+/**
  * Prebundle packages that Storybook Vite otherwise resolves inconsistently
  * (Base UI subpaths; visx for playfair; deck/maplibre for portolano).
  */
@@ -41,8 +49,7 @@ const storybookOptimizeDeps = [
 
 /**
  * Storybook for UI libraries under `src/lib/jadapt`.
- * One entry per lib (same shape as jadapt_mono) so the sidebar splits mukhda /
- * playfair / portolano / pawehe.
+ * One entry per lib so the sidebar splits mukhda / playfair / portolano / pawehe.
  */
 const config: StorybookConfig = {
   stories: [
@@ -75,6 +82,22 @@ const config: StorybookConfig = {
     return mergeConfig(viteConfig, {
       optimizeDeps: {
         include: [...storybookOptimizeDeps],
+      },
+      server: {
+        proxy: {
+          '/api/tiles': {
+            target: STORYBOOK_UPSTREAM_ORIGIN,
+            changeOrigin: true,
+          },
+          '/api/colormap': {
+            target: STORYBOOK_UPSTREAM_ORIGIN,
+            changeOrigin: true,
+          },
+          '/vector/data': {
+            target: STORYBOOK_UPSTREAM_ORIGIN,
+            changeOrigin: true,
+          },
+        },
       },
     });
   },

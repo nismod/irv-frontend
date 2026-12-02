@@ -19,8 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Stretch ramp from `/api/colormap`. Without a colormap proxy in Storybook the
- * reserved encoding-status row shows Unavailable — that is expected here.
+ * Stretch ramp from `/api/colormap` (Storybook proxies Global in `.storybook/main.ts`).
  */
 export const Stretch = {
   render: () => (
