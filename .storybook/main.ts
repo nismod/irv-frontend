@@ -1,13 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 
-/**
- * Storybook Vite does not use `vite.config.ts` `server.proxy`.
- * These entries are Storybook-only and intentionally separate from the
- * product `dev-proxy/proxy-table.ts` (blank Storybook beats a broken app).
- * Island demos keep same-origin `/api/tiles`, `/api/colormap`, `/vector/data`.
- */
-const STORYBOOK_UPSTREAM_ORIGIN = 'https://global.infrastructureresilience.org';
+import { devProxy } from '../dev-proxy/proxy-table.ts';
 
 /**
  * Prebundle packages that Storybook Vite otherwise resolves inconsistently
@@ -83,21 +77,11 @@ const config: StorybookConfig = {
       optimizeDeps: {
         include: [...storybookOptimizeDeps],
       },
+      // Storybook Vite does not use `vite.config.ts` `server.proxy`.
+      // Reuse the product proxy table so island demos keep the same development
+      // upstream for `/api/tiles`, `/api/colormap`, and `/vector/data`.
       server: {
-        proxy: {
-          '/api/tiles': {
-            target: STORYBOOK_UPSTREAM_ORIGIN,
-            changeOrigin: true,
-          },
-          '/api/colormap': {
-            target: STORYBOOK_UPSTREAM_ORIGIN,
-            changeOrigin: true,
-          },
-          '/vector/data': {
-            target: STORYBOOK_UPSTREAM_ORIGIN,
-            changeOrigin: true,
-          },
-        },
+        proxy: devProxy,
       },
     });
   },
