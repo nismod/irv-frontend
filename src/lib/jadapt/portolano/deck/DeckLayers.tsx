@@ -1,5 +1,5 @@
 import type { Layer, PickingInfo } from '@deck.gl/core';
-import type { MapboxOverlay } from '@deck.gl/mapbox';
+import type { MapLibreOverlay } from '@deck.gl/maplibre';
 import {
   createContext,
   useCallback,
@@ -106,7 +106,7 @@ export function DeckLayers({
   onHoverHits,
   onClickHits,
 }: DeckLayersProps) {
-  const overlayRef = useRef<MapboxOverlay | null>(null);
+  const overlayRef = useRef<MapLibreOverlay | null>(null);
   const hoverHitsRef = useRef(EMPTY_DECK_HOVER_HITS);
   const [slots, setSlots] = useState<Map<string, DeckLayerSlot>>(() => new Map());
   const [hoverSlots, setHoverSlots] = useState<Map<string, DeckHoverParticipation>>(

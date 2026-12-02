@@ -61,7 +61,7 @@ export function createRasterTileLayer({
         return null;
       }
 
-      // Interleaved MapboxOverlay only draws layers whose beforeId matches
+      // Interleaved MapLibreOverlay only draws layers whose beforeId matches
       // the group. TileLayer's clone gets beforeId from DeckLayers; bitmaps
       // must copy it or they never paint.
       const beforeId = (subLayerProps as { beforeId?: string }).beforeId;

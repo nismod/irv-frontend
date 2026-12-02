@@ -35,7 +35,7 @@ const storybookOptimizeDeps = [
   '@deck.gl/extensions',
   '@deck.gl/geo-layers',
   '@deck.gl/layers',
-  '@deck.gl/mapbox',
+  '@deck.gl/maplibre',
   'maplibre-gl',
 ] as const;
 

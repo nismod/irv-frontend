@@ -1,5 +1,5 @@
 import type { Layer, PickingInfo } from '@deck.gl/core';
-import { MapboxOverlay } from '@deck.gl/mapbox';
+import { MapLibreOverlay } from '@deck.gl/maplibre';
 import { useEffect, type RefObject } from 'react';
 import { useControl } from 'react-map-gl/maplibre';
 
@@ -37,8 +37,8 @@ export type DeckOverlayPickProps = {
 
 type DeckOverlayProps = {
   layers: Layer[];
-  /** Ref to the live MapboxOverlay instance. */
-  overlayRef?: RefObject<MapboxOverlay | null>;
+  /** Ref to the live MapLibreOverlay instance. */
+  overlayRef?: RefObject<MapLibreOverlay | null>;
 } & DeckOverlayPickProps;
 
 type OverlaySetProps = {
@@ -52,7 +52,7 @@ type OverlaySetProps = {
 };
 
 /**
- * Build MapboxOverlay props without writing `undefined` over Deck defaults.
+ * Build MapLibreOverlay props without writing `undefined` over Deck defaults.
  *
  * Deck unconditionally calls `props.getCursor(cursorState)` in `_updateCursor`.
  * `Object.assign` of `getCursor: undefined` replaces Deck's default grab cursor
@@ -100,8 +100,8 @@ type InterleavedDeck = {
   setProps: (props: { viewState: DeckMapViewState }) => void;
 };
 
-/** `_map` and `_deck` are private on MapboxOverlay. Read them through this cast. */
-function interleavedInternals(overlay: MapboxOverlay): {
+/** `_map` and `_deck` are private on MapLibreOverlay. Read them through this cast. */
+function interleavedInternals(overlay: MapLibreOverlay): {
   _map?: InterleavedMap;
   _deck?: InterleavedDeck;
 } {
@@ -112,11 +112,11 @@ function interleavedInternals(overlay: MapboxOverlay): {
 }
 
 /**
- * Interleaved picking uses deck's own viewState, which @deck.gl/mapbox only
+ * Interleaved picking uses deck's own viewState, which @deck.gl/maplibre only
  * copies on map `move`. Opening fit and the first layer mount can finish
  * without a later move, so clicks stay wrong until the user zooms.
  */
-function syncInterleavedPickCamera(overlay: MapboxOverlay) {
+function syncInterleavedPickCamera(overlay: MapLibreOverlay) {
   const { _map: map, _deck: deck } = interleavedInternals(overlay);
   if (!map || !deck) {
     return;
@@ -135,8 +135,8 @@ function syncInterleavedPickCamera(overlay: MapboxOverlay) {
   });
 }
 
-function createInterleavedOverlay(props: OverlaySetProps): MapboxOverlay {
-  const overlay = new MapboxOverlay({
+function createInterleavedOverlay(props: OverlaySetProps): MapLibreOverlay {
+  const overlay = new MapLibreOverlay({
     ...props,
     // luma attach() reuses a Device when this is set; onAdd still constructs Deck.
     deviceProps: { _reuseDevices: true },
@@ -184,7 +184,7 @@ export function DeckOverlay({
   pickingRadius = DEFAULT_DECK_PICKING_RADIUS,
   layerFilter,
 }: DeckOverlayProps) {
-  const overlay = useControl<MapboxOverlay>(() =>
+  const overlay = useControl<MapLibreOverlay>(() =>
     createInterleavedOverlay(
       buildDeckOverlayProps({
         layers,

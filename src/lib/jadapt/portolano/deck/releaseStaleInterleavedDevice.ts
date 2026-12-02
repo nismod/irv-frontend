@@ -8,7 +8,7 @@ type MapWithInterleavedDeck = {
 };
 
 /**
- * Interleaved `MapboxOverlay.onAdd` always constructs `new Deck({ gl })`.
+ * Interleaved `MapLibreOverlay.onAdd` always constructs `new Deck({ gl })`.
  * luma 9.4 throws if that WebGL context already has a Device (React remount
  * of the control on a live map, leftover after finalize). Drop the stale
  * deck and Device so the next attach can succeed.

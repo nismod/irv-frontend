@@ -10,7 +10,7 @@ export type DeckMapViewState = {
 };
 
 /**
- * Same view state `@deck.gl/mapbox` copies on map `move`.
+ * Same view state `@deck.gl/maplibre` copies on map `move`.
  * Longitude is wrapped into [-180, 180] — deck does this because MapLibre
  * can report values outside that range near the antimeridian.
  */

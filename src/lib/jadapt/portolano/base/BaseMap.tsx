@@ -1,8 +1,8 @@
+import './configureMapLibreWorker';
+
 import type { StyleSpecification } from 'maplibre-gl';
 import type { ComponentProps, ReactNode } from 'react';
 import Map from 'react-map-gl/maplibre';
-
-import 'maplibre-gl/dist/maplibre-gl.css';
 
 import type { BaseMapRef } from '@/lib/portolano/shared/mapRefTypes';
 import {
