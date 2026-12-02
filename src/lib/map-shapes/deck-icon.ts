@@ -1,6 +1,3 @@
-import { load, Loader, LoaderOptions } from '@loaders.gl/core';
-import { ImageLoader } from '@loaders.gl/images';
-
 import { MAP_SHAPE_TYPES, MapShapeType, shapeUrls } from './shapes';
 
 const iconHeight = 20,
@@ -16,14 +13,19 @@ const iconWidthAtlas = 21;
 const iconAtlas = (async function () {
   const n = MAP_SHAPE_TYPES.length;
   const canvasWidth = iconWidthAtlas * n;
-  const options: LoaderOptions = {};
-  const loader: Loader = ImageLoader as unknown as Loader; // HACK type to satisfy load
-  const images = await Promise.all(MAP_SHAPE_TYPES.map((x) => load(shapeUrls[x], loader, options)));
+  const images = await Promise.all(
+    MAP_SHAPE_TYPES.map(async (shapeType) => {
+      const image = new Image();
+      image.src = shapeUrls[shapeType];
+      await image.decode();
+      return image;
+    }),
+  );
 
   const offscreen = new OffscreenCanvas(canvasWidth, iconHeight);
   const ctx = offscreen.getContext('2d');
 
-  images.map((img, i) => ctx.drawImage(img as ImageBitmap, i * iconWidthAtlas, 0));
+  images.forEach((image, i) => ctx.drawImage(image, i * iconWidthAtlas, 0));
 
   return ctx.getImageData(0, 0, canvasWidth, iconHeight);
 })();

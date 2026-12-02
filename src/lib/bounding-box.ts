@@ -1,5 +1,5 @@
 import { parseSync } from '@loaders.gl/core';
-import { WKTLoader } from '@loaders.gl/wkt';
+import { WKTLoader } from '@loaders.gl/geospatial/wkt/bundled';
 import bbox from '@turf/bbox';
 import bboxPolygon from '@turf/bbox-polygon';
 import { GeoJSON } from 'geojson';

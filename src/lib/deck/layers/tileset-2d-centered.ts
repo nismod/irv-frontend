@@ -1,10 +1,7 @@
-import { Matrix4 } from '@math.gl/core';
-import { _Tileset2D, Viewport } from 'deck.gl';
+import { _Tileset2D } from 'deck.gl';
 import _ from 'lodash';
 
-// extract types, as they are not exported directly by deck.gl
-type ZRange = Parameters<_Tileset2D['getTileIndices']>[0]['zRange'];
-type TileIndex = ReturnType<_Tileset2D['getTileIndices']>[0];
+type TileIndexOptions = Parameters<_Tileset2D['getTileIndices']>[0];
 
 /**
  * Simple extension of Tileset2D that returns tiles in a changed order:
@@ -12,16 +9,7 @@ type TileIndex = ReturnType<_Tileset2D['getTileIndices']>[0];
  * This assumes the base OSM indexing system.
  */
 export class Tileset2DCentered extends _Tileset2D {
-  override getTileIndices(props: {
-    viewport: Viewport;
-    maxZoom?: number;
-    minZoom?: number;
-    zRange: ZRange;
-    tileSize?: number;
-    modelMatrix?: Matrix4;
-    modelMatrixInverse?: Matrix4;
-    zoomOffset?: number;
-  }): TileIndex[] {
+  override getTileIndices(props: TileIndexOptions) {
     const indices = super.getTileIndices(props);
     let minY = +Infinity,
       maxY = -Infinity,

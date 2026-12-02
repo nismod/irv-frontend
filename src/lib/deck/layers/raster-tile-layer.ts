@@ -1,12 +1,11 @@
-import type { TileLayerProps } from '@deck.gl/geo-layers';
-import type { BitmapBoundingBox, BitmapLayerProps } from '@deck.gl/layers';
+import type { BitmapLayerProps, TileLayerProps } from 'deck.gl';
 
 import { ConfigTree } from '@/lib/nested-config/config-tree';
 
 import { bitmapLayer, tileLayer } from './base';
 import { Tileset2DCentered } from './tileset-2d-centered';
 
-function getBoundsForTile(tileProps): BitmapBoundingBox {
+function getBoundsForTile(tileProps): BitmapLayerProps['bounds'] {
   const {
     bbox: { west, south, east, north },
   } = tileProps;
