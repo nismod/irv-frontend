@@ -8,6 +8,6 @@ import 'maplibre-gl/dist/maplibre-gl.css';
  *
  * MapLibre 6 ships the worker as a separate module; under Vite it must be
  * registered via `setWorkerUrl` with `?worker&url` or vector tiles never
- * paint. Import once as a side effect from BaseMap and product Map entrypoints.
+ * paint. Import once as a side effect from portolano BaseMap only.
  */
 setWorkerUrl(workerUrl);
