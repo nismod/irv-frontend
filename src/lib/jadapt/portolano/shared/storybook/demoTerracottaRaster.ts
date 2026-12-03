@@ -3,8 +3,8 @@ import type { TerracottaColormapSpec } from '@/lib/portolano/layers/terracotta/t
 
 /**
  * Story-only fixture — not a portolano default.
- * Same-origin `/api/tiles` path. Storybook proxies via `.storybook/main.ts`;
- * the product app uses optional local `dev-proxy/proxy-table.ts`.
+ * Same-origin `/api/tiles` path. Storybook and product Vite proxy via
+ * `dev-proxy/proxy-table.ts` (copy a `*.example.ts` when the table is empty).
  */
 export const DEMO_TERRACOTTA_BASE_URL = '/api/tiles';
 

@@ -48,6 +48,9 @@ cursor tooltips. Consumed by pawehe recipes and later by product routes.
 ## Develop
 
 Storybook from the repo root (`npm run storybook`) — sidebar group `portolano`.
-Storybook proxies `/api/tiles`, `/api/colormap`, and `/vector/data` to Global for
-MVT/raster demos (`.storybook/main.ts` only). Product Vite uses a separate
-optional `dev-proxy/proxy-table.ts` and is not wired from Storybook.
+
+Storybook and product Vite both read `dev-proxy/proxy-table.ts`. MVT / raster /
+terracotta demos need `/api` and `/vector` proxied; with an empty table those
+stories stay blank. Copy an example into `dev-proxy/proxy-table.ts` (e.g.
+`dev-proxy/proxy-table.cloud.example.ts` for Global, or local/hybrid as needed)
+and restart Storybook. That file is local config — do not commit a filled copy.
