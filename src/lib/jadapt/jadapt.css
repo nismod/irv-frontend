@@ -1,0 +1,245 @@
+/*
+ * Island stylesheet for IRV jadapt UI libs
+ * (mukhda + playfair + portolano + pawehe).
+ *
+ * IRV house style: Inter / InterDisplay from `/fonts`, mukhda tokens, playfair
+ * `--play-*` tokens, pawehe `--paw-*` tokens, semantic theme, and site-header
+ * chrome. Portolano has no token sheet — MapLibre CSS loads from BaseMap.
+ * Loaded by Storybook now; product routes may import the same file later. Do
+ * not import from the global MUI shell (`src/index.css` / App) until a jadapt
+ * surface needs it.
+ */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import './mukhda/styles/tokens.css';
+/* Playfair roles alias mukhda scales; keep after mukhda tokens. */
+@import './playfair/styles/tokens.css';
+/* Pawehe aliases mukhda type; keep after mukhda tokens. */
+@import './pawehe/styles/tokens.css';
+
+/* Generate utilities only for the island and Storybook helpers. */
+@source "./mukhda/**/*.{ts,tsx,css}";
+@source "./playfair/**/*.{ts,tsx,css}";
+@source "./portolano/**/*.{ts,tsx,css}";
+@source "./pawehe/**/*.{ts,tsx,css}";
+@source "../../../.storybook/**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+/* IRV house faces (`public/fonts`). */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Inter-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'InterDisplay';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/InterDisplay-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'InterDisplay';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/InterDisplay-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'InterDisplay';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/InterDisplay-SemiBold.woff2') format('woff2');
+}
+
+/*
+ * Semantic theme layer for shadcn / Tailwind utilities (`bg-primary`,
+ * `border-border`, `text-muted-foreground`, …). Component-specific chrome
+ * uses `--muk-*` from `mukhda/styles/tokens.css` (and play/paw aliases).
+ * Keep neutrals here in sync with muk field/chip borders when branding shifts.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-ui: var(--font-ui-sans);
+  --font-data: var(--font-ui-sans);
+  --font-code: var(--font-ui-mono);
+  --font-brand: var(--font-ui-display);
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --font-heading: var(--font-ui-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --font-ui-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui-display: 'InterDisplay', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-ui-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --warning: oklch(0.55 0.14 75);
+  --warning-foreground: oklch(0.35 0.08 75);
+  /* Align with mukhda chip/field primitives (tokens.css). */
+  --border: var(--muk-color-chip-border-light);
+  --input: var(--muk-color-field-border-light);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --warning: oklch(0.78 0.12 75);
+  --warning-foreground: oklch(0.9 0.06 75);
+  --border: var(--muk-color-chip-border-dark);
+  --input: var(--muk-color-field-border-dark);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/*
+ * Site header / nav sheet: white chrome on the green (or dark) bar.
+ * Scoped remaps keep mukhda `text-primary` / `text-muted-foreground` classes.
+ */
+[data-site-header],
+[data-site-nav-sheet] {
+  --foreground: #ffffff;
+  --primary: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.72);
+  --popover-foreground: #ffffff;
+  --muk-type-size-label: var(--muk-type-size-label-comfortable);
+  color: #ffffff;
+}
+
+:root:not(.dark) [data-site-header],
+:root:not(.dark) [data-site-nav-sheet] {
+  --border: var(--muk-shell-navbar-bg);
+}
+
+[data-site-header] [aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 2px;
+}

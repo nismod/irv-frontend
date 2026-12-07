@@ -1,8 +1,8 @@
 import { parseSync } from '@loaders.gl/core';
-import { WKTLoader } from '@loaders.gl/geospatial/wkt/bundled';
+import { WKTLoader } from '@loaders.gl/wkt';
 import bbox from '@turf/bbox';
 import bboxPolygon from '@turf/bbox-polygon';
-import { GeoJSON } from 'geojson';
+import type { GeoJSON } from 'geojson';
 
 /**
  * 2D bbox format as defined in GeoJSON, turf etc:

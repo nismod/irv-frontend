@@ -3,6 +3,7 @@
 import { fileURLToPath, URL } from 'node:url';
 
 import mdx from '@mdx-js/rollup';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { defineConfig } from 'vite';
@@ -29,6 +30,8 @@ export default defineConfig({
       ...mdx({}),
     },
     react(),
+    // Processes island CSS (`jadapt.css`) when something imports it.
+    tailwindcss(),
     svgrPlugin(),
     qrcode({
       filter: (url) => url.startsWith('http://192'),
@@ -44,6 +47,13 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias: {
+      // Island libs resolve before the catch-all `@` → `src` mapping.
+      '@/lib/mukhda': fileURLToPath(new URL('./src/lib/jadapt/mukhda', import.meta.url)),
+      '@/lib/playfair': fileURLToPath(new URL('./src/lib/jadapt/playfair', import.meta.url)),
+      '@/lib/portolano': fileURLToPath(new URL('./src/lib/jadapt/portolano', import.meta.url)),
+      '@/lib/pawehe': fileURLToPath(new URL('./src/lib/jadapt/pawehe', import.meta.url)),
+      '@/lib/jadapt': fileURLToPath(new URL('./src/lib/jadapt', import.meta.url)),
+      '@/.storybook': fileURLToPath(new URL('./.storybook', import.meta.url)),
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },

@@ -1,0 +1,6 @@
+{
+  // Production `tsc` must not require `.storybook` (absent in Dockerfile-prod).
+  "extends": "./tsconfig.json",
+  "include": ["src"],
+  "exclude": ["src/**/*.stories.ts", "src/**/*.stories.tsx"]
+}

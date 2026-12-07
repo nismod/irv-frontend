@@ -1,0 +1,293 @@
+/*
+ * mukhda design tokens (primitives → roles → clients).
+ * Components consume client tokens only (--muk-header-height, --muk-shell-navbar-bg, …).
+ */
+
+:root {
+  /* ── primitives ── */
+  --muk-size-header-height: 4rem;
+  /* IRV house nav — deep green bar; white wash for active/hover leaves. */
+  --muk-color-shell-navbar-light: #172617;
+  --muk-color-navbar-active-light: rgb(255 255 255 / 0.12);
+  --muk-color-foreground-panel-inset-light: oklch(0.96 0 0);
+  --muk-size-space-xs: 0.5rem;
+  --muk-size-space-sm: 0.75rem;
+  --muk-size-space-base: 1rem;
+  --muk-size-space-md: 1.5rem;
+  --muk-size-space-lg: 2rem;
+  --muk-size-space-xl: 3rem;
+  --muk-size-text-link-icon: 0.875rem;
+  --muk-size-link-row-gap-x: 1rem;
+  --muk-size-link-row-gap-y: 0.5rem;
+  --muk-size-link-row-padding-top: 0.25rem;
+  --muk-size-chip-leading-icon: 0.875rem;
+  --muk-size-dismiss-button: 1rem;
+  --muk-color-chip-border-light: oklch(0.922 0 0);
+  --muk-color-chip-bg-light: oklch(0.97 0 0 / 0.3);
+  --muk-color-chip-dismiss-bg-light: oklch(0.97 0 0 / 0.4);
+  --muk-color-field-border-light: oklch(0.9 0 0);
+  --muk-color-field-surface-light: oklch(1 0 0);
+  --muk-color-field-surface-hover-light: oklch(0.955 0 0);
+  --muk-size-slider-thumb: 1rem;
+  --muk-size-slider-thumb-compact: 0.75rem;
+  --muk-size-slider-track-height: 0.5rem;
+  --muk-size-slider-track-height-compact: 0.375rem;
+  --muk-size-slider-tick: 0.25rem;
+  --muk-size-slider-track-border-width: 1px;
+  --muk-size-card-radius: 0.75rem;
+  --muk-color-card-border-light: oklch(0.9 0 0);
+  --muk-color-card-hover-bg-light: oklch(0.985 0 0);
+  --muk-color-card-selected-border-light: color-mix(in oklch, var(--foreground) 25%, transparent);
+  --muk-color-card-selected-bg-light: var(--background);
+  --muk-stage-size-rail-width: 3rem;
+  --muk-stage-size-sidebar-width: 32rem;
+  --muk-stage-size-chrome-transition-ms: 200;
+  --muk-stage-size-split-opaque-min-width: 490px;
+  --muk-stage-size-split-opaque-default-width: 490px;
+  --muk-stage-size-split-opaque-min-height: 120px;
+  --muk-stage-size-split-opaque-default-height: 320px;
+
+  /* ── stage-dashboard colour primitives ── */
+  --muk-stage-color-rail-surface-light: oklch(0.92 0 0);
+  --muk-stage-color-drawer-surface-light: oklch(0.985 0 0);
+  --muk-stage-color-rail-separator-light: oklch(0.82 0 0);
+  --muk-stage-color-control-panel-light: oklch(0.995 0 0);
+  --muk-stage-color-control-panel-hover-light: oklch(0.97 0 0);
+  --muk-stage-color-control-popover-separator-light: oklch(0.9 0 0);
+
+  /* ── typography primitives ── */
+  --muk-size-type-display: 2.25rem;
+  --muk-size-type-primary: 1.25rem;
+  --muk-size-type-secondary: 1rem;
+  --muk-size-type-label: 0.875rem;
+  --muk-size-type-body: 0.875rem;
+  --muk-size-type-meta: 0.75rem;
+  --muk-size-type-micro: 0.6875rem;
+  --muk-size-type-data: 0.625rem;
+  --muk-size-type-label-comfortable: 1rem;
+  --muk-weight-type-medium: 500;
+  --muk-weight-type-semibold: 600;
+  --muk-tracking-type-tight: -0.025em;
+  --muk-tracking-type-eyebrow: 0.12em;
+  --muk-color-delta-positive-light: oklch(0.55 0.15 145);
+  --muk-color-delta-negative-light: oklch(0.55 0.2 25);
+  --muk-color-delta-neutral-light: var(--muted-foreground);
+  --muk-color-delta-positive-dark: oklch(0.65 0.15 145);
+  --muk-color-delta-negative-dark: oklch(0.65 0.18 25);
+  --muk-color-delta-neutral-dark: var(--muted-foreground);
+
+  /* ── role — spacing (symmetric padding densities) ── */
+  --muk-padding-compact: var(--muk-size-space-sm);
+  --muk-padding-default: var(--muk-size-space-base);
+  --muk-padding-comfortable: var(--muk-size-space-md);
+
+  /* ── role — field labels ── */
+  --muk-field-label-fg: var(--foreground);
+
+  /* ── role — type scale ── */
+  --muk-type-family-data: var(--font-data);
+  --muk-type-fg-muted: var(--muted-foreground);
+  --muk-type-size-display: var(--muk-size-type-display);
+  --muk-type-size-primary: var(--muk-size-type-primary);
+  --muk-type-size-secondary: var(--muk-size-type-secondary);
+  --muk-type-size-label: var(--muk-size-type-label);
+  --muk-type-size-label-comfortable: var(--muk-size-type-label-comfortable);
+  --muk-type-size-body: var(--muk-size-type-body);
+  --muk-type-size-meta: var(--muk-size-type-meta);
+  --muk-type-size-micro: var(--muk-size-type-micro);
+  --muk-type-size-data: var(--muk-size-type-data);
+  --muk-type-weight-medium: var(--muk-weight-type-medium);
+  --muk-type-weight-semibold: var(--muk-weight-type-semibold);
+  --muk-type-tracking-tight: var(--muk-tracking-type-tight);
+  --muk-type-tracking-eyebrow: var(--muk-tracking-type-eyebrow);
+  --muk-surface-title-size: var(--muk-type-size-primary);
+  --muk-surface-title-weight: var(--muk-type-weight-semibold);
+  --muk-surface-title-tracking: var(--muk-type-tracking-tight);
+  --muk-field-label-size: var(--muk-type-size-label);
+  --muk-field-label-weight: var(--muk-type-weight-medium);
+  --muk-field-legend-size: var(--muk-type-size-secondary);
+  --muk-field-legend-weight: var(--muk-type-weight-medium);
+  --muk-field-description-size: var(--muk-type-size-body);
+  --muk-field-description-fg: var(--muk-type-fg-muted);
+  --muk-color-delta-positive: var(--muk-color-delta-positive-light);
+  --muk-color-delta-negative: var(--muk-color-delta-negative-light);
+  --muk-color-delta-neutral: var(--muk-color-delta-neutral-light);
+
+  /* ── role — inline text links ── */
+  --muk-text-link-fg: var(--muted-foreground);
+  --muk-text-link-hover-fg: var(--foreground);
+
+  /* ── role — metadata chips ── */
+  --muk-chip-fg: var(--muted-foreground);
+  --muk-dismiss-button-fg: var(--muted-foreground);
+  --muk-dismiss-button-hover-fg: var(--foreground);
+
+  /* ── clients (SiteNavBar, SiteLayout, SiteFooter) ── */
+  --muk-header-height: var(--muk-size-header-height);
+  --muk-shell-navbar-bg: var(--muk-color-shell-navbar-light);
+  --muk-navbar-active-bg: var(--muk-color-navbar-active-light);
+  /*
+   * Max width of the chrome inner row (nav brand/links, footer columns).
+   * Default `none` = flush full-bleed (map dashboards). Set a length
+   * (e.g. 72rem) for a centered site column without forking chrome.
+   */
+  --muk-chrome-max-width: none;
+
+  /* ── clients (ForegroundPanel) ── */
+  --muk-foreground-panel-inset-bg: var(--muk-color-foreground-panel-inset-light);
+  --muk-foreground-panel-inset-padding: var(--muk-padding-comfortable);
+  --muk-foreground-panel-track-bg: transparent;
+  --muk-tab-trigger-padding: var(--muk-padding-compact);
+
+  /* ── clients (TextLink, LinkRow) ── */
+  --muk-text-link-icon-size: var(--muk-size-text-link-icon);
+  --muk-link-row-gap-x: var(--muk-size-link-row-gap-x);
+  --muk-link-row-gap-y: var(--muk-size-link-row-gap-y);
+  --muk-link-row-padding-top: var(--muk-size-link-row-padding-top);
+
+  /* ── clients (DismissButton; chip surface tokens for badge kit) ── */
+  --muk-chip-border: var(--muk-color-chip-border-light);
+  --muk-chip-bg: var(--muk-color-chip-bg-light);
+  --muk-chip-dismiss-bg: var(--muk-color-chip-dismiss-bg-light);
+  --muk-chip-leading-icon-size: var(--muk-size-chip-leading-icon);
+  --muk-dismiss-button-size: var(--muk-size-dismiss-button);
+
+  /* ── clients (LabeledField, InputField, SelectField, …) ── */
+  --muk-field-border: var(--muk-color-field-border-light);
+  --muk-field-surface-bg: var(--muk-color-field-surface-light);
+  --muk-field-surface-hover-bg: var(--muk-color-field-surface-hover-light);
+  --muk-field-columns-gap: var(--muk-size-space-sm);
+
+  /* ── clients (Card catalogue, LinkCard, ExpandableCard) ── */
+  --muk-card-border: var(--muk-color-card-border-light);
+  --muk-card-radius: var(--muk-size-card-radius);
+  --muk-card-surface-bg: transparent;
+  --muk-card-hover-bg: var(--muk-color-card-hover-bg-light);
+  --muk-card-selected-border: var(--muk-color-card-selected-border-light);
+  --muk-card-selected-bg: var(--muk-color-card-selected-bg-light);
+  --muk-card-padding: var(--muk-padding-default);
+  --muk-card-body-section-gap: var(--muk-size-space-base);
+  --muk-tooltip-padding: var(--muk-padding-compact);
+
+  /* ── clients (Slider, MarkedSlider) ── */
+  --muk-slider-thumb-size: var(--muk-size-slider-thumb);
+  --muk-slider-track-h: var(--muk-size-slider-track-height);
+  --muk-slider-tick-size: var(--muk-size-slider-tick);
+  --muk-slider-track-border-width: var(--muk-size-slider-track-border-width);
+
+  /* ── role — stage-dashboard rail chrome ── */
+  --muk-stage-shell-rail-surface-bg: var(--muk-stage-color-rail-surface-light);
+  --muk-stage-shell-rail-active-bg: var(--muk-stage-color-drawer-surface-light);
+  --muk-stage-shell-rail-separator: var(--muk-stage-color-rail-separator-light);
+
+  /* ── clients (stage-dashboard: NavRail, StageDashboard, …) ── */
+  --muk-stage-rail-width: var(--muk-stage-size-rail-width);
+  --muk-stage-sidebar-width: var(--muk-stage-size-sidebar-width);
+  --muk-stage-chrome-transition-duration: calc(var(--muk-stage-size-chrome-transition-ms) * 1ms);
+  --muk-stage-rail-surface-bg: var(--muk-stage-shell-rail-surface-bg);
+  --muk-stage-rail-active-bg: var(--muk-stage-shell-rail-active-bg);
+  --muk-stage-rail-separator: var(--muk-stage-shell-rail-separator);
+
+  /* ── clients (drawer column + slide surface) ── */
+  --muk-stage-drawer-surface-bg: var(--muk-color-foreground-panel-inset-light);
+
+  /* ── clients (PrimaryScrollPanel) — unpainted by default; hosts may remap ── */
+  --muk-stage-scroll-panel-bg: transparent;
+
+  /* ── clients (DrawerHeader fill + padding; DrawerPanel / DrawerSection) ── */
+  --muk-drawer-header-bg: var(--muk-stage-color-drawer-surface-light);
+  --muk-drawer-header-padding: var(--muk-padding-comfortable);
+  --muk-drawer-panel-padding: var(--muk-padding-comfortable);
+  /* Extra end pad so the last card clears the fold and chart hovers have room. */
+  --muk-drawer-panel-padding-bottom: var(--muk-size-space-xl);
+  --muk-drawer-header-controls-gap: var(--muk-size-space-md);
+  --muk-drawer-title-description-gap: var(--muk-size-space-xs);
+  --muk-drawer-panel-stack-gap: var(--muk-size-space-lg);
+  --muk-drawer-card-stack-gap: var(--muk-size-space-base);
+  --muk-drawer-section-header-body-gap: var(--muk-size-space-md);
+
+  /* ── clients (SplitPanel opaque pane) ── */
+  --muk-stage-split-opaque-min-width: var(--muk-stage-size-split-opaque-min-width);
+  --muk-stage-split-opaque-min-height: var(--muk-stage-size-split-opaque-min-height);
+  --muk-stage-opaque-pane-surface-bg: var(--muk-stage-control-panel-bg);
+  --muk-stage-opaque-pane-padding: var(--muk-padding-comfortable);
+  /* Extra end pad so the last chart clears the fold and Mix hovers have room. */
+  --muk-stage-opaque-pane-padding-bottom: var(--muk-size-space-xl);
+  --muk-stage-opaque-pane-title-subtitle-gap: var(--muk-size-space-xs);
+  --muk-stage-opaque-pane-header-body-gap: var(--muk-size-space-base);
+
+  /* ── clients (ControlPanel, ControlButton, ControlPopover) ── */
+  --muk-stage-control-panel-bg: var(--muk-stage-color-control-panel-light);
+  --muk-stage-control-button-bg: var(--muk-stage-control-panel-bg);
+  --muk-stage-control-button-hover-bg: var(--muk-stage-color-control-panel-hover-light);
+  --muk-stage-control-panel-separator-bg: var(--muk-stage-control-button-hover-bg);
+  --muk-stage-control-popover-separator: var(--muk-stage-color-control-popover-separator-light);
+
+  /* ── role — compact floating readout panel ── */
+  --muk-overlay-readout-bg: var(--muk-stage-control-panel-bg);
+
+  /* ── clients (stage-dashboard overlay: callout, attribution) ── */
+  --muk-stage-overlay-panel-bg: var(--muk-overlay-readout-bg);
+  --muk-stage-overlay-header-bg: var(--muk-foreground-panel-inset-bg);
+  --muk-attribution-surface-bg: var(--muk-overlay-readout-bg);
+  --muk-attribution-toggle-bg: var(--muk-attribution-surface-bg);
+  --muk-attribution-toggle-hover-bg: var(--muk-stage-control-button-hover-bg);
+  --muk-stage-callout-padding: var(--muk-padding-compact);
+  --muk-attribution-bar-padding: var(--muk-size-space-xs);
+
+  /* ── clients (cursor tooltip: CursorTooltipShell, CursorTooltipSections) ── */
+  --muk-cursor-tooltip-shell-bg: var(--muk-overlay-readout-bg);
+  --muk-cursor-tooltip-section-padding-x: var(--muk-size-space-xs);
+  --muk-cursor-tooltip-section-padding-y: var(--muk-size-space-xs);
+}
+
+.dark {
+  /* ── primitives (dark) ── */
+  --muk-color-shell-navbar-dark: oklch(0.145 0 0);
+  --muk-color-navbar-active-dark: oklch(0.17764 0 0);
+  --muk-color-foreground-panel-inset-dark: oklch(0.17764 0 0);
+  --muk-color-chip-border-dark: oklch(0.269 0 0);
+  --muk-color-chip-bg-dark: oklch(0.269 0 0 / 0.3);
+  --muk-color-chip-dismiss-bg-dark: oklch(0.269 0 0 / 0.4);
+  --muk-color-field-border-dark: oklch(0.32 0 0);
+  --muk-color-field-surface-dark: oklch(0.24 0 0);
+  --muk-color-field-surface-hover-dark: oklch(0.285 0 0);
+  --muk-color-card-border-dark: oklch(0.32 0 0);
+  --muk-color-card-hover-bg-dark: oklch(0.156 0 0);
+  --muk-color-card-selected-border-dark: color-mix(in oklch, var(--foreground) 25%, transparent);
+  --muk-color-card-selected-bg-dark: var(--background);
+  --muk-stage-color-rail-surface-dark: oklch(0.205 0 0);
+  --muk-stage-color-drawer-surface-dark: oklch(0.156 0 0);
+  --muk-stage-color-rail-separator-dark: oklch(0.32 0 0);
+  --muk-stage-color-control-panel-dark: oklch(0.14 0 0);
+  --muk-stage-color-control-panel-hover-dark: oklch(0.2 0 0);
+  --muk-stage-color-control-popover-separator-dark: oklch(0.24 0 0);
+
+  /* ── clients (dark) ── */
+  --muk-shell-navbar-bg: var(--muk-color-shell-navbar-dark);
+  --muk-navbar-active-bg: var(--muk-color-navbar-active-dark);
+  --muk-foreground-panel-inset-bg: var(--muk-color-foreground-panel-inset-dark);
+  --muk-chip-border: var(--muk-color-chip-border-dark);
+  --muk-chip-bg: var(--muk-color-chip-bg-dark);
+  --muk-chip-dismiss-bg: var(--muk-color-chip-dismiss-bg-dark);
+  --muk-field-border: var(--muk-color-field-border-dark);
+  --muk-field-surface-bg: var(--muk-color-field-surface-dark);
+  --muk-field-surface-hover-bg: var(--muk-color-field-surface-hover-dark);
+  --muk-card-border: var(--muk-color-card-border-dark);
+  --muk-card-hover-bg: var(--muk-color-card-hover-bg-dark);
+  --muk-card-selected-border: var(--muk-color-card-selected-border-dark);
+  --muk-card-selected-bg: var(--muk-color-card-selected-bg-dark);
+  --muk-stage-shell-rail-surface-bg: var(--muk-stage-color-rail-surface-dark);
+  --muk-stage-shell-rail-active-bg: var(--muk-stage-color-drawer-surface-dark);
+  --muk-stage-shell-rail-separator: var(--muk-stage-color-rail-separator-dark);
+  --muk-stage-drawer-surface-bg: var(--muk-color-foreground-panel-inset-dark);
+  --muk-drawer-header-bg: var(--muk-stage-color-drawer-surface-dark);
+  --muk-stage-control-panel-bg: var(--muk-stage-color-control-panel-dark);
+  --muk-stage-control-button-bg: var(--muk-stage-control-panel-bg);
+  --muk-stage-control-button-hover-bg: var(--muk-stage-color-control-panel-hover-dark);
+  --muk-stage-control-panel-separator-bg: var(--muk-stage-control-button-hover-bg);
+  --muk-stage-control-popover-separator: var(--muk-stage-color-control-popover-separator-dark);
+  --muk-color-delta-positive: var(--muk-color-delta-positive-dark);
+  --muk-color-delta-negative: var(--muk-color-delta-negative-dark);
+  --muk-color-delta-neutral: var(--muk-color-delta-neutral-dark);
+}
