@@ -28,15 +28,20 @@ legacy `DeckGLOverlay` path used by older demos — prefer `BaseMap` +
 component tokens + playfair `--play-*` + pawehe `--paw-*` + the semantic
 theme layer (`--primary`, `--background`, … for shadcn utilities) + IRV house
 fonts (`Inter` / `InterDisplay` from `/fonts`) and site-header chrome.
-Storybook loads it via `@/lib/jadapt/jadapt.css`. Do not import it from the
-global MUI shell (`src/index.css` / App) until a product surface needs it.
+Storybook loads it via `@/lib/jadapt/jadapt.css`. The first product mount is
+`/national` (`src/pages/national/`), which imports the same file from its
+route providers — not from the global MUI shell (`src/index.css` / App).
+Tailwind `@source` in `jadapt.css` includes `pages/national` so utilities used
+only there are generated; add further `pages/…` trees the same way when they
+mount.
 
 ## Supporting paths
 
 - Repo-root `.storybook/` — Storybook config and shared story helpers
-- `@/lib/jadapt` — island root (CSS entry and future shared assets)
+- `@/lib/jadapt` — island root (CSS entry and shared assets)
+- `src/pages/national/` — National product surface (sibling of the MUI shell)
 
 ## Usage
 
-- Review with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`, `pawehe`)
-- Do not import into product routes until that integration is intentional
+- Review kits with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`, `pawehe`)
+- Product: open `/national` for the mukhda National shell (Map and Home stay on the MUI routes)

@@ -9,6 +9,7 @@ import { loader as articleSlugLoader, ArticleSlugPage } from './pages/articles/A
 import { DataSourcesPage } from './pages/DataSourcesPage';
 import { GuidePage } from './pages/GuidePage';
 import { IntroPage } from './pages/IntroPage';
+import { nationalRoute } from './pages/national/national-routes';
 import { RootErrorRoute, RootRoute } from './pages/root';
 import { TermsPage } from './pages/TermsPage';
 
@@ -62,6 +63,7 @@ export const router = createBrowserRouter(
         metricsRoute,
       ],
     },
+    nationalRoute,
   ],
   {
     // see https://reactrouter.com/6.30.0/upgrading/future

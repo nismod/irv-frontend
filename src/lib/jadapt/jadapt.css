@@ -19,12 +19,14 @@
 /* Pawehe aliases mukhda type; keep after mukhda tokens. */
 @import './pawehe/styles/tokens.css';
 
-/* Generate utilities only for the island and Storybook helpers. */
+/* Generate utilities for the island, Storybook helpers, and product surfaces
+ * that import this sheet (list each `pages/…` tree that uses Tailwind here). */
 @source "./mukhda/**/*.{ts,tsx,css}";
 @source "./playfair/**/*.{ts,tsx,css}";
 @source "./portolano/**/*.{ts,tsx,css}";
 @source "./pawehe/**/*.{ts,tsx,css}";
 @source "../../../.storybook/**/*.{ts,tsx}";
+@source "../../pages/national/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
