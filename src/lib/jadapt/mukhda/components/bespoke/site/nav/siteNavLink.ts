@@ -4,7 +4,17 @@ export type SiteNavIconId =
 /** Primary nav config entry; optional `children` renders as a desktop dropdown and mobile accordion branch. */
 export type SiteNavLink = {
   name: string;
+  /**
+   * Path used to mark the current item. `/` matches only itself. Any other
+   * path also matches its descendants. The current path never includes a
+   * hash, so a hash here stays inactive.
+   */
   pathname: string;
+  /**
+   * Click destination when it differs from `pathname`, such as a hash on a
+   * page another item already marks current.
+   */
+  href?: string;
   openInNewTab?: boolean;
   /** String id resolved to a Lucide icon in `SiteNavBar` (keeps nav config serializable). */
   icon?: SiteNavIconId;

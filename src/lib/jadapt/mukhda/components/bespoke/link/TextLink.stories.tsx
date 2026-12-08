@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Download } from 'lucide-react';
 
+import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
+
 import { TextLink } from './TextLink';
 
 const meta = {
@@ -19,7 +21,14 @@ const meta = {
       control: 'select',
       options: ['default', 'reading'],
     },
+    flow: {
+      control: 'select',
+      options: ['row', 'inline'],
+    },
     openInNewTab: {
+      control: 'boolean',
+    },
+    underline: {
       control: 'boolean',
     },
     children: {
@@ -34,7 +43,9 @@ const meta = {
   args: {
     variant: 'internal',
     presentation: 'default',
+    flow: 'row',
     openInNewTab: false,
+    underline: false,
     children: 'View documentation',
     href: '/reference/ui',
   },
@@ -62,7 +73,7 @@ export const OpenInNewTab = {
   },
 } satisfies Story;
 
-/** Reading prose density — matches `readingProseBodyType`. */
+/** Article / docs prose density — matches `readingProseBodyType`. */
 export const Reading = {
   args: {
     presentation: 'reading',
@@ -71,7 +82,30 @@ export const Reading = {
   },
 } satisfies Story;
 
-/** Reading density with new-tab mark (Process stage Documentation row). */
+/**
+ * A sentence. Underline is opt-in. The internal link uses it because it has
+ * no icon. The external link keeps the boxed mark and no line.
+ */
+export const Inline = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => (
+    <TypeText as="p" step="body" emphasis="muted">
+      Read the{' '}
+      <TextLink href="/guides" flow="inline" openInNewTab underline>
+        documentation
+      </TextLink>{' '}
+      or the{' '}
+      <TextLink href="https://example.com/dataset" variant="external" flow="inline">
+        dataset notes
+      </TextLink>
+      .
+    </TypeText>
+  ),
+} satisfies Story;
+
+/** Reading density with new-tab mark. */
 export const ReadingOpenInNewTab = {
   args: {
     presentation: 'reading',

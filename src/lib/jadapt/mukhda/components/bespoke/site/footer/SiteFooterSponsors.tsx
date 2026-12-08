@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
+import { siteBrandLinkClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteBrandLinkClassName';
 import { siteFocusRingClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteFocusRing';
-import { siteSponsorMarkLinkClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteSponsorMarkLinkClassName';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
 /**
@@ -93,7 +93,7 @@ export function SiteFooterSponsors({ sponsors, withColumns = false }: SiteFooter
     <ul
       ref={listRef}
       className={cn(
-        'flex max-w-full flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-2.5 md:gap-x-3',
+        'flex max-w-full flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-4 md:gap-x-5',
         aloneOnRow ? 'mx-auto justify-center' : 'ms-auto justify-end',
       )}
     >
@@ -109,7 +109,7 @@ export function SiteFooterSponsors({ sponsors, withColumns = false }: SiteFooter
 /** Linked institution mark — native img so Storybook and apps stay simple. */
 function SponsorMark({ sponsor }: { sponsor: SiteFooterSponsor }) {
   const external = sponsor.external !== false;
-  const className = cn(siteFocusRingClassName, siteSponsorMarkLinkClassName);
+  const className = cn(siteFocusRingClassName, siteBrandLinkClassName);
 
   if (external) {
     return (

@@ -92,7 +92,7 @@ export function SiteFooter({ columns = [], sponsors = [], legal, className }: Si
                     <p className={typeClassName(siteChromeLabelType)}>{column.title}</p>
                     <ul className="flex flex-col gap-(--muk-size-space-xs)">
                       {column.links.map((link) => (
-                        <li key={`${column.title}-${link.href}`}>
+                        <li key={`${column.title}-${link.label}-${link.href}`}>
                           <FooterLink link={link} />
                         </li>
                       ))}

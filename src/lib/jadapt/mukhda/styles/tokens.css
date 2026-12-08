@@ -290,4 +290,13 @@
   --muk-color-delta-positive: var(--muk-color-delta-positive-dark);
   --muk-color-delta-negative: var(--muk-color-delta-negative-dark);
   --muk-color-delta-neutral: var(--muk-color-delta-neutral-dark);
+
+  /*
+   * Link colours alias the theme foreground. A var() inside a custom
+   * property is resolved where that property is declared, so a nested
+   * .dark island keeps the light-theme hover colour unless these are
+   * declared again here.
+   */
+  --muk-text-link-fg: var(--muted-foreground);
+  --muk-text-link-hover-fg: var(--foreground);
 }

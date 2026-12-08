@@ -32,6 +32,11 @@ export function getActiveBranchPathnames(navLinks: SiteNavLink[], pathname: stri
     .map((link) => link.pathname);
 }
 
+/** Anchor destination. `href` overrides `pathname` when the click target is not the active path. */
+export function getNavHref(link: SiteNavLink) {
+  return link.href ?? link.pathname;
+}
+
 export function getLinkProps(link: SiteNavLink) {
   return link.openInNewTab ? { target: '_blank', rel: 'noreferrer noopener' } : undefined;
 }

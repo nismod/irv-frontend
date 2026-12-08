@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
+import { siteBrandLinkClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteBrandLinkClassName';
 import {
   siteChromeInnerClassName,
   siteChromePadXClassName,
@@ -26,6 +27,7 @@ import {
   getActiveBranchPathnames,
   getLinkAriaLabel,
   getLinkProps,
+  getNavHref,
   isActiveNavLink,
   isExactNavLink,
   isNavBranchActive,
@@ -93,7 +95,7 @@ function SiteDesktopNavItem({ link, pathname }: SiteDesktopNavItemProps) {
               return (
                 <li key={child.pathname}>
                   <NavigationMenuLink
-                    render={<Link href={child.pathname} {...getLinkProps(child)} />}
+                    render={<Link href={getNavHref(child)} {...getLinkProps(child)} />}
                     active={childActive}
                     className={siteDesktopNavMenuLinkClassName}
                     aria-label={getLinkAriaLabel(child)}
@@ -114,7 +116,7 @@ function SiteDesktopNavItem({ link, pathname }: SiteDesktopNavItemProps) {
   return (
     <NavigationMenuItem>
       <NavigationMenuLink
-        render={<Link href={link.pathname} {...getLinkProps(link)} />}
+        render={<Link href={getNavHref(link)} {...getLinkProps(link)} />}
         className={getDesktopNavLinkClassName(isActive)}
         aria-current={isActive ? 'page' : undefined}
         aria-label={getLinkAriaLabel(link)}
@@ -201,7 +203,7 @@ function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
                     return (
                       <Link
                         key={child.pathname}
-                        href={child.pathname}
+                        href={getNavHref(child)}
                         className={getMobileNavLinkClassName(childActive, 'child')}
                         aria-current={childActive ? 'page' : undefined}
                         onClick={() => onNavigate?.()}
@@ -222,7 +224,7 @@ function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
         return (
           <Link
             key={link.pathname}
-            href={link.pathname}
+            href={getNavHref(link)}
             className={cn(getMobileNavLinkClassName(isActive, 'top'), 'border-b border-border')}
             aria-current={isActive ? 'page' : undefined}
             aria-label={getLinkAriaLabel(link)}
@@ -261,7 +263,7 @@ export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: Si
           'flex min-h-(--muk-header-height) items-center gap-4',
         )}
       >
-        <Link href={brandHref} className="flex items-center transition-opacity hover:opacity-80">
+        <Link href={brandHref} className={siteBrandLinkClassName}>
           {brand}
         </Link>
 
