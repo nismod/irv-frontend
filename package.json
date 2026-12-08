@@ -116,7 +116,7 @@
     "prettier": "^3.10.2",
     "rollup-plugin-visualizer": "^7.3.0",
     "shadcn": "^4.24.1",
-    "storybook": "^10.5.7",
+    "storybook": "^11.0.2",
     "tailwindcss": "^4",
     "type-fest": "^6.0.3",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
