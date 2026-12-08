@@ -6,6 +6,11 @@ import { replaceSearchParams } from '@/lib/pawehe/session/searchParamUrl';
 /** Merged search-param updates; `null` deletes a key. */
 export type RouteUrlReplace = (updates: Record<string, string | null>) => void;
 
+function searchParamsFromUrl(url: string): URLSearchParams {
+  const queryIndex = url.indexOf('?');
+  return new URLSearchParams(queryIndex === -1 ? '' : url.slice(queryIndex + 1));
+}
+
 /**
  * Batched search-param writer via `navigate(..., { replace: true })`.
  *
@@ -14,8 +19,10 @@ export type RouteUrlReplace = (updates: Record<string, string | null>) => void;
  * layers, …) merge into a single replace. Multiple calls in the same React
  * turn coalesce via the pending map; a layout effect flushes once.
  *
- * Location is mirrored into a ref so flush does not re-run on every
- * `searchParams` identity change — only when a write is scheduled.
+ * After each flush the location ref is seeded from the pending URL so a later
+ * write before react-router re-renders builds on those keys instead of a stale
+ * query. Location is also mirrored from the router so flush does not re-run on
+ * every `searchParams` identity change — only when a write is scheduled.
  * Writes are skipped if the **router** pathname changed since the batch was
  * opened (do not use `window.location` — MemoryRouter in Storybook keeps the
  * iframe path). History is replace-only so session toggles do not pollute Back.
@@ -53,6 +60,7 @@ export function useRouteUrlReplace(): RouteUrlReplace {
     }
 
     const url = replaceSearchParams(path, search, pending);
+    locationRef.current = { pathname: path, searchParams: searchParamsFromUrl(url) };
 
     startTransition(() => {
       navigate(url, { replace: true });

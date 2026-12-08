@@ -30,4 +30,15 @@ describe('replaceSearchParams', () => {
       }),
     ).toBe('/national?drawer=layers&layers=roads');
   });
+
+  it('chains sequential replaces so a later write keeps earlier keys', () => {
+    const first = replaceSearchParams('/national', new URLSearchParams(), {
+      drawer: 'layers',
+    });
+    const afterFirst = new URLSearchParams(first.split('?')[1] ?? '');
+
+    expect(replaceSearchParams('/national', afterFirst, { layers: 'roads' })).toBe(
+      '/national?drawer=layers&layers=roads',
+    );
+  });
 });
