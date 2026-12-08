@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { useDrawerRailSelection } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/useDrawerRailSelection';
+
 import { DashboardMapControlPanel } from './DashboardMapControlPanel';
 import { MapStyleControlButton } from './MapStyleControlButton';
 import {
@@ -193,11 +195,17 @@ export const WithoutPaneToggles = {
     }),
 } satisfies Story;
 
+const storyScrollDrawers = new Set(['demo'] as const);
+
 function ControlledStory(args: DashboardMapControlPanelStoryArgs) {
   const [labelsVisible, setLabelsVisible] = useState(args.showLabels);
   const [style, setStyle] = useState(args.styleValue);
   const [searchQuery, setSearchQuery] = useState(args.searchQuery);
-  const [drawerOpen, setDrawerOpen] = useState(args.drawerOpen);
+  const { drawerOpen, toggleDrawer } = useDrawerRailSelection({
+    initialDrawer: 'demo',
+    initialDrawerOpen: args.drawerOpen,
+    scrollDrawers: storyScrollDrawers,
+  });
   const [panelOpen, setPanelOpen] = useState(args.panelOpen);
   const [placement, setPlacement] = useState(args.placement);
 
@@ -212,7 +220,7 @@ function ControlledStory(args: DashboardMapControlPanelStoryArgs) {
     onShowLabelsChange: setLabelsVisible,
     onStyleChange: setStyle,
     onSearchQueryChange: setSearchQuery,
-    onDrawerToggle: () => setDrawerOpen((open) => !open),
+    onDrawerToggle: toggleDrawer,
     onPanelVisibilityToggle: () => setPanelOpen((open) => !open),
     onPanelPlacementToggle: () =>
       setPlacement((current) => (current === 'right' ? 'bottom' : 'right')),

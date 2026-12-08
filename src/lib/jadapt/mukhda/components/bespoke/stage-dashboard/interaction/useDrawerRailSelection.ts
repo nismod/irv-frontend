@@ -1,5 +1,6 @@
-import { useCallback, useState, type Dispatch, type SetStateAction } from 'react';
+import { useCallback, useState } from 'react';
 
+import { toggleOverlayDrawer } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/drawerRailActions';
 import { resolveDrawerRailSelect } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/resolveDrawerRailSelect';
 import { useDrawerChromeTransition } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/useDrawerChromeTransition';
 import {
@@ -15,18 +16,25 @@ type UseDrawerRailSelectionOptions<T extends string> = {
 
 type UseDrawerRailSelectionResult<T extends string> = {
   activeDrawer: T;
-  setActiveDrawer: Dispatch<SetStateAction<T>>;
   drawerOpen: boolean;
-  setDrawerOpen: Dispatch<SetStateAction<boolean>>;
   animate: boolean;
+  /** Rail / sheet selection — runs presentation rules and arms chrome transition. */
   onDrawerChange: (drawer: T) => void;
+  /**
+   * Overlay expand/collapse for control-stack toggles — same policy as
+   * re-selecting the active rail item (`toggleOverlayDrawer`).
+   */
+  toggleDrawer: () => void;
   presentation: StagePresentation;
 };
 
 /**
- * Local drawer chrome — drawer key, open state, presentation, rail handler, animate flag.
- * For stories and one-off demos. A dashboard session owns this state in product routes.
- * Do not import from presentational components.
+ * Local drawer chrome for stories and one-off demos: active drawer, open
+ * state, presentation, rail handler, and short-lived `animate` flag.
+ * User-driven open/close must go through `onDrawerChange` or `toggleDrawer`
+ * so width/slide transitions arm; raw open flips skip chrome animation.
+ * App routes typically own this state themselves. Do not import from
+ * presentational components.
  */
 export function useDrawerRailSelection<T extends string>({
   initialDrawer,
@@ -73,13 +81,16 @@ export function useDrawerRailSelection<T extends string>({
     [activeDrawer, armTransition, drawerOpen, presentationFor],
   );
 
+  const toggleDrawer = useCallback(() => {
+    toggleOverlayDrawer(activeDrawer, onDrawerChange);
+  }, [activeDrawer, onDrawerChange]);
+
   return {
     activeDrawer,
-    setActiveDrawer,
     drawerOpen,
-    setDrawerOpen,
     animate,
     onDrawerChange,
+    toggleDrawer,
     presentation,
   };
 }

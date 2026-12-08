@@ -23,7 +23,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'shadcn-legacy'],
+      options: ['default', 'stock'],
     },
     value: { control: { type: 'number', min: 0, max: 100, step: 1 } },
   },
@@ -48,9 +48,9 @@ type Story = StoryObj<Meta<SliderStoryArgs>>;
 
 export const Default = {} satisfies Story;
 
-export const ShadcnLegacy = {
+export const Stock = {
   args: {
-    variant: 'shadcn-legacy',
+    variant: 'stock',
   },
 } satisfies Story;
 

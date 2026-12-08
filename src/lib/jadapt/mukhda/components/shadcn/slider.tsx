@@ -26,8 +26,8 @@ type SliderProps = SliderPrimitive.Root.Props & {
 
 /**
  * Range slider control.
- * Mukhda: `default` variant uses branded track/fill/thumb; `shadcn-legacy`
- * preserves upstream shadcn styling. Adds cursor-pointer on thumb.
+ * Mukhda: `default` uses branded track/fill/thumb; `stock` uses upstream catalogue
+ * styling. Adds cursor-pointer on thumb.
  */
 function Slider({
   className,

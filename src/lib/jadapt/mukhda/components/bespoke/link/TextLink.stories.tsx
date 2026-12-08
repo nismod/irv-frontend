@@ -62,7 +62,7 @@ export const OpenInNewTab = {
   },
 } satisfies Story;
 
-/** Docs / Process prose density — matches `siteProseBodyType`. */
+/** Reading prose density — matches `readingProseBodyType`. */
 export const Reading = {
   args: {
     presentation: 'reading',

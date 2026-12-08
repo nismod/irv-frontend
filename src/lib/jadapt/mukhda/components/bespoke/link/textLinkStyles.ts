@@ -1,19 +1,19 @@
-import { siteFocusRingClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteFocusRing';
-import { siteProseBodyType } from '@/lib/mukhda/components/bespoke/site/siteReadingType';
+import { focusRingClassName } from '@/lib/mukhda/utils/focusRingClassName';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
+import { readingProseBodyType } from '@/lib/mukhda/utils/typography/readingProseBodyType';
 import { typeClassName } from '@/lib/mukhda/utils/typography/typeClassName';
 
 /**
  * Type density for `TextLink`.
- * - `default` — dense UI (stage cards, toolbars): label / medium.
- * - `reading` — docs / Process intro prose: `siteProseBodyType` (matches
+ * - `default` — dense UI (cards, toolbars): label / medium.
+ * - `reading` — article / docs prose: `readingProseBodyType` (matches
  *   surrounding reading copy). Prefer this over ad-hoc size/weight classes.
  */
 export type TextLinkPresentation = 'default' | 'reading';
 
 const textLinkChromeClassName = cn(
   'flex cursor-pointer items-center gap-1.5 text-(--muk-text-link-fg) transition-colors hover:text-(--muk-text-link-hover-fg) disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-(--muk-text-link-fg)',
-  siteFocusRingClassName,
+  focusRingClassName,
 );
 
 /**
@@ -26,7 +26,7 @@ export function textLinkClassName(
 ): string {
   const type =
     presentation === 'reading'
-      ? typeClassName(siteProseBodyType)
+      ? typeClassName(readingProseBodyType)
       : typeClassName({ step: 'label' });
 
   return cn(type, textLinkChromeClassName, className);

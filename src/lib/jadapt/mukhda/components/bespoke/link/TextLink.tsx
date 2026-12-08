@@ -13,8 +13,8 @@ type TextLinkShared = {
   /** Replaces the default mark for this mode. */
   icon?: LucideIcon;
   /**
-   * Type density. `default` = dense UI; `reading` = docs / Process prose
-   * (`siteProseBodyType`). Prefer `presentation` over type overrides in
+   * Type density. `default` = dense UI; `reading` = article / docs prose
+   * (`readingProseBodyType`). Prefer `presentation` over type overrides in
    * `className`.
    */
   presentation?: TextLinkPresentation;
@@ -86,7 +86,7 @@ function resolveIcon(
  * Pass `href` for a route or URL, `onClick` for a button, or `disabled` with no `href`.
  * Same-tab routes use a right arrow; same-app new tabs use a diagonal arrow;
  * off-site `external` uses the boxed external mark.
- * Mukhda: disabled uses cursor-not-allowed; focus uses `siteFocusRingClassName`.
+ * Mukhda: disabled uses cursor-not-allowed; focus uses `focusRingClassName`.
  */
 export function TextLink(props: TextLinkProps) {
   const presentation = props.presentation ?? 'default';

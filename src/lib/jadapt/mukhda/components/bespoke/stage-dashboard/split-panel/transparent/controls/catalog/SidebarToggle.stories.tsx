@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+
+import { useDrawerRailSelection } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/useDrawerRailSelection';
 
 import { ControlPanel } from '../generic/ControlPanel';
 import { SidebarToggle } from './SidebarToggle';
+
+const storyScrollDrawers = new Set(['demo'] as const);
 
 type SidebarToggleStoryArgs = {
   drawerOpen: boolean;
@@ -63,7 +66,10 @@ export const Disabled = {
 } satisfies Story;
 
 function ControlledStory({ ariaLabel, disabled }: SidebarToggleStoryArgs) {
-  const [drawerOpen, setDrawerOpen] = useState(true);
+  const { drawerOpen, toggleDrawer } = useDrawerRailSelection({
+    initialDrawer: 'demo',
+    scrollDrawers: storyScrollDrawers,
+  });
 
   return (
     <ControlPanel>
@@ -71,7 +77,7 @@ function ControlledStory({ ariaLabel, disabled }: SidebarToggleStoryArgs) {
         drawerOpen={drawerOpen}
         ariaLabel={ariaLabel}
         disabled={disabled}
-        onClick={() => setDrawerOpen((open) => !open)}
+        onClick={toggleDrawer}
       />
     </ControlPanel>
   );

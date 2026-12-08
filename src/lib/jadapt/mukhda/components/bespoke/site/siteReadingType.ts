@@ -2,25 +2,16 @@ import type { SurfaceTitleLevel } from '@/lib/mukhda/utils/typography/surfaceTit
 import type { TypeClassNameOptions } from '@/lib/mukhda/utils/typography/typeScale';
 
 /**
- * Site **reading surface** typography — docs article body, docs section-hub
- * intros, docs page lists (`DocsPageList`), Process stage lede/facts, and
- * future home/about prose. Aliases existing muk type steps; does not bump
- * global `--muk-size-type-body`. Site chrome uses `siteChromeType`. Dense UI
- * / tables keep `body` / `meta` / default label; reading links use
- * `TextLink` `presentation="reading"` (not the dense default). Spread into
- * `TypeText` or pass `siteProseH2SurfaceLevel` to `SurfaceTitle`.
+ * Site **reading surface** typography — docs article body, section-hub intros,
+ * page lists, and other reading pages. Aliases existing muk type steps; does
+ * not bump global `--muk-size-type-body`. Site chrome uses `siteChromeType`.
+ * Dense UI / tables keep `body` / `meta` / default label; reading links use
+ * `TextLink` `presentation="reading"`. Spread into `TypeText` or pass
+ * `siteProseH2SurfaceLevel` to `SurfaceTitle`.
  */
 
-/**
- * Comfortable prose body (~1rem via label-comfortable).
- * `weight: "normal"` overrides label’s default medium so copy reads as body,
- * not UI chrome.
- */
-export const siteProseBodyType = {
-  step: 'label',
-  presentation: 'comfortable',
-  weight: 'normal',
-} as const satisfies TypeClassNameOptions;
+/** Comfortable prose body — same recipe as `readingProseBodyType`. */
+export { readingProseBodyType as siteProseBodyType } from '@/lib/mukhda/utils/typography/readingProseBodyType';
 
 /** Emphasized inline prose at the same reading size. */
 export const siteProseStrongType = {

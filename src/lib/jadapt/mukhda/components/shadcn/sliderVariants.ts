@@ -12,7 +12,7 @@ export const sliderTrackVariants = cva(
     variants: {
       variant: {
         default: `overflow-hidden rounded-full bg-background data-horizontal:[height:var(--muk-slider-track-h)] ${sliderBrandedTrackBorderClassName}`,
-        'shadcn-legacy': 'overflow-hidden rounded-full bg-muted data-horizontal:h-1',
+        stock: 'overflow-hidden rounded-full bg-muted data-horizontal:h-1',
       },
     },
     defaultVariants: {
@@ -27,7 +27,7 @@ export const sliderIndicatorVariants = cva(
     variants: {
       variant: {
         default: 'bg-[color-mix(in_oklab,var(--foreground)_15%,transparent)]',
-        'shadcn-legacy': 'bg-primary',
+        stock: 'bg-primary',
       },
     },
     defaultVariants: {
@@ -43,7 +43,7 @@ export const sliderThumbVariants = cva(
       variant: {
         default:
           'rounded-sm border-0 bg-muted-foreground shadow-none transition-none focus-visible:ring-1 focus-visible:ring-ring [width:var(--muk-slider-thumb-size)] [height:var(--muk-slider-thumb-size)]',
-        'shadcn-legacy':
+        stock:
           'size-3 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3',
       },
     },
