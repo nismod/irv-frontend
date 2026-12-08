@@ -2,15 +2,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useMemo, type ComponentType, type ReactNode } from 'react';
 
 import { rankedBarPercentAxis } from '@/lib/playfair/charts/band/bar/rankedBarPercentScale';
-import { ChartLegend } from '@/lib/playfair/charts/legend/ChartLegend';
-import { chartSegmentColor } from '@/lib/playfair/charts/legend/chartLegendColors';
-import { ChartLegendSegmentItems } from '@/lib/playfair/charts/legend/ChartLegendSegmentItems';
 import {
   defaultBarValueFormatter,
   defaultPercentFormatter,
 } from '@/lib/playfair/charts/shared/format/chartFormatters';
 import type { StackedBarItem } from '@/lib/playfair/charts/shared/interaction/chartTypes';
 import { stackedBarTooltipPreset } from '@/lib/playfair/charts/tooltip/presets/stackedBarTooltipPreset';
+import { ChartLegend } from '@/lib/playfair/legend/panel/ChartLegend';
+import { chartSegmentColor } from '@/lib/playfair/legend/panel/chartLegendColors';
+import { ChartLegendSegmentItems } from '@/lib/playfair/legend/panel/ChartLegendSegmentItems';
 
 import {
   ChartStoryHost,

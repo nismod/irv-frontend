@@ -2,7 +2,7 @@ import {
   CHART_BAR_COLOR,
   CHART_COLORED_BAR_OPACITY,
   CHART_NEUTRAL_BAR_OPACITY,
-} from '@/lib/playfair/charts/legend/chartLegendColors';
+} from '@/lib/playfair/legend/panel/chartLegendColors';
 
 /**
  * Horizontal line mark for an encoding legend.

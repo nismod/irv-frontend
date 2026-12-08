@@ -1,11 +1,12 @@
-import { ChartLegendItem } from '@/lib/playfair/charts/legend/ChartLegendItem';
-import { ChartLegendLineSwatch } from '@/lib/playfair/charts/legend/chartLegendSwatches';
 import { lorenzEqualityLineStyle } from '@/lib/playfair/charts/line/lorenz/lorenzEqualityLine';
 import { resolveContinuousSeriesStroke } from '@/lib/playfair/charts/line/shared/normalizeContinuousSeries';
 import type {
   ChartItemId,
   ContinuousSeries,
 } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { ChartLegendItem } from '@/lib/playfair/legend/panel/ChartLegendItem';
+import { ChartLegendSeriesItems } from '@/lib/playfair/legend/panel/ChartLegendSeriesItems';
+import { ChartLegendLineSwatch } from '@/lib/playfair/legend/panel/chartLegendSwatches';
 
 type ContinuousLineChartLegendProps = {
   series: Pick<ContinuousSeries, 'id' | 'label' | 'stroke' | 'strokeDasharray'>[];
@@ -16,12 +17,17 @@ type ContinuousLineChartLegendProps = {
   showEqualityLine?: boolean;
   /**
    * Session / pin series — semibold + underline on that row (same cue as
-   * doughnut legend and category bars). Peer dual curves pass facility id.
+   * doughnut legend and category bars). Dual-series curves pass the series id.
    */
   selectedId?: ChartItemId | null;
 };
 
-/** Legend rows for continuous-line recipes (series strokes + optional equality guide). */
+/**
+ * Continuous-line adapter — resolves series strokes into
+ * `ChartLegendSeriesItems`, plus an optional Lorenz equality guide row.
+ * Equality composition stays here; the generic series-key list lives under
+ * `legend/panel`.
+ */
 export function ContinuousLineChartLegend({
   series,
   showEqualityLine = false,
@@ -43,19 +49,15 @@ export function ContinuousLineChartLegend({
           label="Line of equality"
         />
       ) : null}
-      {series.map((entry) => (
-        <ChartLegendItem
-          key={entry.id}
-          swatch={
-            <ChartLegendLineSwatch
-              stroke={resolveContinuousSeriesStroke(entry)}
-              strokeDasharray={entry.strokeDasharray}
-            />
-          }
-          label={entry.label}
-          emphasized={selectedId != null && entry.id === selectedId}
-        />
-      ))}
+      <ChartLegendSeriesItems
+        series={series.map((entry) => ({
+          id: entry.id,
+          label: entry.label,
+          stroke: resolveContinuousSeriesStroke(entry),
+          strokeDasharray: entry.strokeDasharray,
+        }))}
+        selectedId={selectedId}
+      />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { ChartLegendKeyedItem } from '@/lib/playfair/charts/legend/ChartLegendKeyedItem';
+import { ChartLegendKeyedItem } from '@/lib/playfair/legend/panel/ChartLegendKeyedItem';
 
 type ChartLegendEndLabelItemProps = {
   /**

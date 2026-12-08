@@ -1,8 +1,8 @@
-import { CHART_BASELINE_COLOR } from '@/lib/playfair/charts/legend/chartLegendColors';
 import type {
   ContinuousPoint,
   ContinuousSeries,
 } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { CHART_BASELINE_COLOR } from '@/lib/playfair/legend/panel/chartLegendColors';
 
 /** Series after finite-point filter and ascending-x sort. */
 export type NormalizedContinuousSeries = ContinuousSeries & {

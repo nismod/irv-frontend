@@ -93,8 +93,8 @@ function AdornmentSwatchGroup({
 
 /**
  * Map / stage continuous color ramp (choropleth, raster, and similar paint).
- * Lives under `playfair/legend`. Chart-panel keys belong in
- * `playfair/charts/legend` (`ChartLegend`).
+ * Lives under `playfair/legend`. Figure-panel keys belong in
+ * `playfair/legend/panel` (`ChartLegend`).
  */
 export function ContinuousColorLegend({
   stops,

@@ -7,31 +7,43 @@ graphics (visx). Lives under `src/lib/jadapt/playfair`; import as `@/lib/playfai
 
 - Chart primitives and shared chart chrome
 - Scale specs, domains, ramps, and ticks
-- Two legend kinds (see below)
-- Number formatting via `createNumberFormatter`
+- Legends: encoding ramps/swatches and figure-panel keys (`legend/`)
+- Number formatting (`createNumberFormatter`, `resolveFormatter` surface)
 - Figure surfaces
 - Design tokens under `--play-*`
 
 ## Formatting
 
-Use `format/spec/createNumberFormatter` as the single public formatting entry.
-Chart-local helpers under `charts/shared/format/` wrap that for axes/bars.
+Prefer `format/surface/resolveFormatter` when a display surface (legend,
+tooltip, stat, …) should pick policy. `format/spec/createNumberFormatter`
+builds a formatter from an explicit `NumberFormatSpec`. Chart-local helpers
+under `charts/shared/format/` wrap that for axes and marks.
 
 ## Legends
 
-| Path             | Use                                                                       |
-| ---------------- | ------------------------------------------------------------------------- |
-| `legend/`        | Map / stage encoding (continuous ramp, qualitative swatches)              |
-| `charts/legend/` | Chart-panel keys (Mix, doughnut, stacked, size) — mount via `ChartFigure` |
+Playfair is one charts / figures / **legends** toolkit. Encoding legends and
+figure-panel keys both live under `legend/`.
+
+| Path                  | Use                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `legend/continuous/`  | Continuous encoding ramp (choropleth, etc.)                                                                                                  |
+| `legend/qualitative/` | Qualitative encoding swatches                                                                                                                |
+| `legend/shared/`      | Frame, title, status row                                                                                                                     |
+| `legend/panel/`       | Figure-panel keys (Size, Mix, series, segments) — mount via `ChartSection` (body is `ChartFigure`, which owns the single `ChartLegend` wrap) |
+
+Thin chart adapters (`DoughnutChartLegend`, `ContinuousLineChartLegend`) live
+beside their chart families and project domain types onto `legend/panel`
+generics. They are not catalogued alone in Storybook — demo them on the
+chart's stories.
 
 ## Layout
 
 ```
 playfair/
-  charts/         # band, line, tooltip, charts/legend, …
+  charts/         # band, line, doughnut, brush, shared, theme, tooltip
   scales/         # domain, engine, ramps, ticks, …
-  legend/         # continuous, qualitative (map/stage)
-  format/         # createNumberFormatter + engines
+  legend/         # continuous, qualitative, shared, panel
+  format/         # createNumberFormatter + engines + resolveFormatter
   figure/
   styles/         # tokens.css (imported via jadapt.css)
 ```

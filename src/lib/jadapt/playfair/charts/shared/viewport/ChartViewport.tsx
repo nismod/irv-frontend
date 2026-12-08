@@ -16,10 +16,10 @@ type ChartViewportProps = {
  * Width-measuring chart shell. The plot lives in normal document flow so an
  * ancestor pane can be the only scroller — this wrapper does not clip height.
  *
- * Width source of truth is `useParentSize` (ResizeObserver). While that report
- * is still unusable (common when an ancestor such as StageMasonry gains real
- * width one commit after mount), a second ResizeObserver on the measure node
- * fills in via `getBoundingClientRect` — same pattern as mukhda StageMasonry.
+ * Width source of truth is `useParentSize` (ResizeObserver). A sync
+ * `getBoundingClientRect` fallback runs on **every** layout pass until RO
+ * reports a usable width — needed when an ancestor gains real width one commit
+ * after this shell first mounted against a 0-wide parent.
  */
 export function ChartViewport({ className = 'w-full', children }: ChartViewportProps) {
   const { parentRef, width } = useParentSize({
@@ -40,6 +40,9 @@ export function ChartViewport({ className = 'w-full', children }: ChartViewportP
   const measuredWidth = Math.round(width);
   const hasMeasuredWidth = measuredWidth >= CHART_MIN_WIDTH;
 
+  // Re-probe each layout until ResizeObserver reports a width. No dependency
+  // list: a 0-wide first measure must not stick when the parent expands.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- see above
   useLayoutEffect(() => {
     if (hasMeasuredWidth) {
       return;
@@ -50,20 +53,11 @@ export function ChartViewport({ className = 'w-full', children }: ChartViewportP
       return;
     }
 
-    const updateLayoutWidth = () => {
-      const nextWidth = Math.round(element.getBoundingClientRect().width);
-      if (nextWidth >= CHART_MIN_WIDTH) {
-        setLayoutWidth((prev) => (prev === nextWidth ? prev : nextWidth));
-      }
-    };
-
-    updateLayoutWidth();
-    const observer = new ResizeObserver(updateLayoutWidth);
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-    };
-  }, [hasMeasuredWidth]);
+    const nextWidth = Math.round(element.getBoundingClientRect().width);
+    if (nextWidth >= CHART_MIN_WIDTH) {
+      setLayoutWidth((prev) => (prev === nextWidth ? prev : nextWidth));
+    }
+  });
 
   const effectiveWidth = hasMeasuredWidth
     ? measuredWidth

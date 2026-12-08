@@ -61,7 +61,8 @@ type StatBlockProps = {
 };
 
 /**
- * Titled figure section. Body is usually StatBlockGrid or ChartFigure.
+ * Titled figure section. Scoreboards use `StatBlockGrid` as the body; chart
+ * panels use `ChartSection` (StatBlock chrome wrapping `ChartFigure`).
  * Optional `busy` / `error` marks sit in the title-row end cluster. Status is
  * not reserved when absent — long titles wrap only beside a present end mark
  * or `action`.

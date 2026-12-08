@@ -1,5 +1,5 @@
-import { ChartLegendKeyedItem } from '@/lib/playfair/charts/legend/ChartLegendKeyedItem';
-import { ChartLegendBarSwatch } from '@/lib/playfair/charts/legend/chartLegendSwatches';
+import { ChartLegendKeyedItem } from '@/lib/playfair/legend/panel/ChartLegendKeyedItem';
+import { ChartLegendBarSwatch } from '@/lib/playfair/legend/panel/chartLegendSwatches';
 
 type ChartLegendSizeItemProps = {
   /**

@@ -1,6 +1,6 @@
 import { resolveDoughnutSegmentColor } from '@/lib/playfair/charts/doughnut/resolveDoughnutSegmentColor';
-import { ChartLegendSegmentItems } from '@/lib/playfair/charts/legend/ChartLegendSegmentItems';
 import type { DoughnutSegment } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { ChartLegendSegmentItems } from '@/lib/playfair/legend/panel/ChartLegendSegmentItems';
 
 type DoughnutChartLegendProps = {
   segments: readonly DoughnutSegment[];
@@ -23,7 +23,7 @@ type DoughnutChartLegendProps = {
  * Doughnut adapter — resolves segment colours, then
  * `ChartLegendSegmentItems` (spacing stays on `ChartLegend` /
  * `ChartLegendItem`). No row dismiss (composition pin clear is on
- * `ChartSelectedCaption`). Ranking Mix legends are read-only color keys.
+ * `ChartSelectedCaption`). Mix / composition legends are read-only color keys.
  */
 export function DoughnutChartLegend({
   segments,

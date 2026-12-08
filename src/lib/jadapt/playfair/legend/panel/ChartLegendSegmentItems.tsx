@@ -1,7 +1,7 @@
 import { DismissButton } from '@/lib/mukhda/components/bespoke/button/DismissButton';
-import { ChartLegendItem } from '@/lib/playfair/charts/legend/ChartLegendItem';
-import { ChartLegendColorSquareSwatch } from '@/lib/playfair/charts/legend/chartLegendSwatches';
 import { chartInteractiveLabelResetClassName } from '@/lib/playfair/charts/theme/chartStyleRecipes';
+import { ChartLegendItem } from '@/lib/playfair/legend/panel/ChartLegendItem';
+import { ChartLegendColorSquareSwatch } from '@/lib/playfair/legend/panel/chartLegendSwatches';
 
 export type ChartLegendSegment = {
   id: string;
@@ -34,8 +34,9 @@ type ChartLegendSegmentItemsProps = {
 };
 
 /**
- * Sole categorical color-key list for chart panels (stacked, doughnut, Mix).
- * Row line-box lives on `ChartLegendItem`; wrap gap lives on `ChartLegend`.
+ * Sole categorical color-key list for figure panels (stacked, doughnut, Mix).
+ * Row line-box lives on `ChartLegendItem`; wrap gap lives on `ChartLegend`
+ * (mounted only by `ChartFigure`).
  * Optional select is a height-neutral button around the same item (shared
  * reset recipe) so selectable and read-only paths cannot diverge on wrap.
  * Optional dismiss sits beside the emphasized row only when a whole exists.

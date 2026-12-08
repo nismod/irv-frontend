@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { ChartLegendItem } from '@/lib/playfair/charts/legend/ChartLegendItem';
+import { ChartLegendItem } from '@/lib/playfair/legend/panel/ChartLegendItem';
 
 type ChartLegendKeyedItemProps = {
   /** Encoding mark. Omit for text-only keys (e.g. Mix End label). */

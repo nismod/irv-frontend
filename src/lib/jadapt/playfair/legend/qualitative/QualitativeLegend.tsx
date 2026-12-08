@@ -13,8 +13,8 @@ type QualitativeLegendProps = {
 
 /**
  * Map / stage swatch-row legend for categorical, threshold-bin, and linear-step
- * encodings. Lives under `playfair/legend`. Chart-panel Mix/doughnut keys
- * belong in `playfair/charts/legend` (`ChartLegend`).
+ * encodings. Lives under `playfair/legend`. Figure-panel Mix/doughnut keys
+ * belong in `playfair/legend/panel` (`ChartLegend`).
  */
 export function QualitativeLegend({
   items,

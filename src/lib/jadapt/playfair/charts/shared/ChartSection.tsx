@@ -58,8 +58,9 @@ type ChartSectionProps = {
 };
 
 /**
- * Slotted chart panel: StatBlock chrome around ChartFigure.
- * Mount inside `ForegroundPanel` (or a tabbed panel body that supplies that frame).
+ * Chart-panel entry: StatBlock chrome around `ChartFigure`.
+ * Mount inside `ForegroundPanel` (or a tabbed panel body that supplies that
+ * frame). Prefer this over mounting `ChartFigure` directly.
  *
  * Panel taxonomy (top → bottom):
  * - `title` (+ `info` / busy / error / `action`) — identity

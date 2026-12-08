@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentType } from 'react';
 import { useState } from 'react';
 
-import { CHART_SEGMENT_COLORS } from '@/lib/playfair/charts/legend/chartLegendColors';
-import { ContinuousLineChartLegend } from '@/lib/playfair/charts/legend/ContinuousLineChartLegend';
+import { ContinuousLineChartLegend } from '@/lib/playfair/charts/line/shared/ContinuousLineChartLegend';
 import { ChartFigure } from '@/lib/playfair/charts/shared/ChartFigure';
 import type { ContinuousSeries } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { CHART_SEGMENT_COLORS } from '@/lib/playfair/legend/panel/chartLegendColors';
 
 import { ChartStoryHost } from '@/.storybook/chartStoryFixtures';
 

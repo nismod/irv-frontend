@@ -1,8 +1,12 @@
-import { formatLabelValue } from '../brushHandle';
 import {
   BRUSH_HANDLE_LABEL_CLOSE_THRESHOLD_PX,
   BRUSH_HANDLE_LABEL_COLLAPSE_THRESHOLD_PX,
 } from '../layout';
+
+/** Round then format — shared by handle label layout (keeps brushLabels free of TSX). */
+export function formatLabelValue(value: number, formatValue: (value: number) => string) {
+  return formatValue(Math.round(value));
+}
 
 export type BrushLabelPixels = {
   startX: number;
