@@ -92,7 +92,7 @@ function findNearestSiteByPixelX(sites: readonly PixelSite[], px: number): Pixel
  * Single series snaps by pixel X only (vertical position ignored). Multiple
  * series use 2D voronoi so overlapping curves resolve by proximity.
  * Tooltip and hover ring use internal state; `onHoverChange` is observe-only
- * (same contract as `YearSeriesChart`). Optional `onSelect` adds plot click
+ * (same contract as year / continuous series charts). Optional `onSelect` adds plot click
  * with `seriesId`. Tooltip follows the pointer — anchoring to the site jumps
  * at huge endpoint cells.
  */

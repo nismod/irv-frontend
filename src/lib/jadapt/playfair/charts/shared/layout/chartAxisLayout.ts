@@ -2,7 +2,7 @@ import { CHART_AXIS_BOTTOM_RESERVE } from '@/lib/playfair/charts/theme/chartThem
 
 import type { ChartMargin } from './ChartMargin';
 
-/** Default margins for cartesian series charts (YearSeriesChart). */
+/** Default margins for cartesian year / continuous series charts. */
 export const CHART_SERIES_MARGIN: ChartMargin = {
   top: 30,
   right: 20,

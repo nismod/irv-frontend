@@ -134,7 +134,7 @@ export const WithViewAndSelected = {
 } satisfies Story;
 
 /**
- * Metrics after subtitle, before View/Selected — national totals and similar
+ * Metrics after subtitle, before View/Selected — aggregate totals and similar
  * readouts that are not presentation controls.
  */
 export const WithMetricsAboveView = {
@@ -255,7 +255,7 @@ export const Error = {
 } satisfies Story;
 
 const LONG_TITLE =
-  'National capital stock values disaggregated over gridded building density by administrative unit';
+  'Capital stock values disaggregated over gridded building density by administrative unit';
 
 export const BusyLongTitle = {
   args: {

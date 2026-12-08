@@ -111,7 +111,7 @@ type PaweheStageBaseProps<T extends string> = SlotFrameSlots & {
   fitBounds?: StageFitBoundsTarget;
   /**
    * Injected place search for the default control stack. Pass `searchPlaces`
-   * (Nominatim adapter) or a product proxy. Omit to hide place search.
+   * (Nominatim adapter), a product proxy, or a story mock. Omit to hide search.
    * Ignored when `topLeft` replaces the stack.
    */
   searchPlaces?: PlaceSearchFn;

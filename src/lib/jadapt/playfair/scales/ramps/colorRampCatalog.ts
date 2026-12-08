@@ -101,18 +101,6 @@ export function getColorRamp(id: string): ColorRampDefinition | undefined {
   return rampById.get(id);
 }
 
-export function listColorRampsForKind(kind: ColorRampKind): readonly ColorRampDefinition[] {
-  return kind === 'diverging' ? DIVERGING_RAMPS : SEQUENTIAL_RAMPS;
-}
-
-export function listSequentialRamps(): readonly ColorRampDefinition[] {
-  return listColorRampsForKind('sequential');
-}
-
-export function listDivergingRamps(): readonly ColorRampDefinition[] {
-  return listColorRampsForKind('diverging');
-}
-
 /** Returns an interpolator for the ramp id, falling back to the kind default. */
 export function resolveColorRampInterpolator(
   id: string,

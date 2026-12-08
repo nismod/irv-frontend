@@ -17,7 +17,7 @@ export type StageHoverTooltipProps = {
   scope: RouteSessionScope;
   /**
    * Optional place-name card title (chart panel title scale).
-   * Omit when the card is only readout rows (e.g. Global multi-layer hover).
+   * Omit when the card is only readout rows (e.g. multi-layer hover).
    */
   title?: string | null;
   /** Readout rows. `null` / `undefined` entries are dropped. Top layer first. */

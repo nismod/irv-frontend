@@ -121,7 +121,7 @@ export function serializeRouteSessionParamForUrl<T>(
  * Builds a query string from route session param defs and scope-local values.
  * Keys whose serialization is `null` (omit-when-default) are left out.
  * Callers must supply values from the same route scope — never another route's
- * request query (e.g. do not forward Global `?drawer=` into National).
+ * request query (e.g. do not forward overview `?drawer=` into a detail route).
  */
 export function buildRouteSessionParamsSearch(
   defs: readonly RouteSessionParamListItem[],

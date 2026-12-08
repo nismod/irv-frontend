@@ -31,9 +31,9 @@ export type ResolveHeldWhilePendingArgs<T> = {
  *
  * Not TanStack-aware — callers pass `pending` / `value` / `holdKey`.
  * `holdKey` must include every dim that changes the painted encoding
- * (unit, Absolute vs Percentage, metric family, Mix segment set). Omit dims
- * that only change which rows load under the same axis (e.g. return period).
- * Otherwise Absolute counts can briefly paint under a 0–100 % domain.
+ * (unit, normalization, metric family, category set). Omit dims that only
+ * change which rows load under the same axis (e.g. a time slice). Otherwise
+ * values in one unit can briefly paint under another unit's domain.
  *
  * Returns the paint result plus the next bag (immutable). Callers commit
  * `nextBag` when it differs from the previous bag.

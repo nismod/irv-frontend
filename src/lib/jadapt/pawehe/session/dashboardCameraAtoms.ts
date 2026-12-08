@@ -3,7 +3,7 @@ import { atom } from 'jotai';
 import type { RouteSessionScope } from '@/lib/pawehe/session/routeSessionParamAtoms';
 
 /**
- * One camera per dashboard scope. Not tagged by country.
+ * One camera per dashboard scope.
  * The route clears this slot when geography changes. Not URL-mirrored.
  */
 export type DashboardCamera = {

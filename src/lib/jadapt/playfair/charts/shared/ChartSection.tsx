@@ -47,9 +47,9 @@ type ChartSectionProps = {
   legend?: ReactNode;
   /**
    * Meta-type StatCell readouts after View/Selected in the StatBlock copy
-   * column (Facility Count, National Protection Standard, …). Header→body
-   * gap separates them from the legend — not ChartFigure. Ranking expand is
-   * `footer`. Scoreboards without a legend still use StatBlock `metrics`.
+   * column. Header→body gap separates them from the legend — not ChartFigure.
+   * Ranking expand is `footer`. Scoreboards without a legend still use
+   * StatBlock `metrics`.
    */
   figures?: ReactNode;
   /** Content under the graphic — e.g. ranked-bar Show all / more / less. */

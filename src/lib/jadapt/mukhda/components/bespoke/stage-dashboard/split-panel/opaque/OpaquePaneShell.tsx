@@ -18,9 +18,9 @@ type OpaquePaneShellProps = {
  * Opaque split-panel half — filled surface with an optional header and body.
  * `ScrollArea` is the pane; padding and wells go inside the viewport so this
  * is the only scroller. Bottom pad uses
- * `--muk-stage-opaque-pane-padding-bottom` so the last chart clears the fold
- * and Mix hovers have room. Header and body share one full-width content
- * column (figure comfort comes from National packing slots, not a pane max).
+ * `--muk-stage-opaque-pane-padding-bottom` so the last content clears the fold
+ * and stacked hover readouts have room. Header and body share one full-width
+ * content column (figure comfort comes from caller packing, not a pane max).
  * Uses pointer-events-auto because SplitPanel chrome is pointer-events-none.
  */
 export function OpaquePaneShell({ header, children }: OpaquePaneShellProps) {

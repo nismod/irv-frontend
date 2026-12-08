@@ -82,13 +82,13 @@ export const WithUnit = {
 } satisfies Story;
 
 /**
- * Unit at figure weight; muted `delta` for secondary context (Facility Count
+ * Unit at figure weight; muted `delta` for secondary context (count
  * vs Region Rank `of N`).
  */
 export const UnitAndMutedDelta = {
   render: () => (
     <StatBlockGrid>
-      <StatCell label="Facility Count" value="57" unit="facilities" />
+      <StatCell label="Site Count" value="57" unit="sites" />
       <StatCell
         label="Region Rank"
         value="127"

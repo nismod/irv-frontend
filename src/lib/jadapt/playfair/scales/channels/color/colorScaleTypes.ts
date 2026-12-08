@@ -10,12 +10,6 @@ export type ColorLegendEntry = {
   muted?: boolean;
 };
 
-export type CategoricalColorScale = {
-  kind: 'categorical';
-  getColor: (category: string) => string;
-  legendEntries: readonly ColorLegendEntry[];
-};
-
 export type ColorStop = {
   value: number;
   color: string;
@@ -45,6 +39,3 @@ export type ThresholdColorScale = {
   getColor: (value: number) => string;
   legendEntries: readonly ColorLegendEntry[];
 };
-
-export type ColorScale =
-  CategoricalColorScale | SequentialColorScale | DivergingColorScale | ThresholdColorScale;

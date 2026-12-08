@@ -50,60 +50,6 @@ export function rankedBarRectProps(
   };
 }
 
-export function contextBarRects(
-  orientation: ResolvedBandChartOrientation,
-  scales: BandChartScales,
-  categoryId: string,
-  value: number,
-  contextValue: number,
-): { track: BarRect; fill: BarRect } {
-  const categoryPosition = scales.categoryScale(categoryId) ?? 0;
-  const valueBaseline = scales.valueScale(0);
-  const contextPosition = scales.valueScale(contextValue);
-  const cappedValue = Math.min(value, contextValue);
-  const fillPosition = scales.valueScale(cappedValue);
-
-  if (orientation === 'horizontal') {
-    const trackWidth = Math.max(0, contextPosition - valueBaseline);
-    const fillWidth = Math.min(trackWidth, Math.max(0, fillPosition - valueBaseline));
-
-    return {
-      track: {
-        x: valueBaseline,
-        y: categoryPosition,
-        width: trackWidth,
-        height: scales.bandwidth,
-      },
-      fill: {
-        x: valueBaseline,
-        y: categoryPosition,
-        width: fillWidth,
-        height: scales.bandwidth,
-      },
-    };
-  }
-
-  const trackTop = Math.min(valueBaseline, contextPosition);
-  const trackHeight = Math.max(0, Math.abs(valueBaseline - contextPosition));
-  const fillTop = Math.min(valueBaseline, fillPosition);
-  const fillHeight = Math.max(0, Math.abs(valueBaseline - fillPosition));
-
-  return {
-    track: {
-      x: categoryPosition,
-      y: trackTop,
-      width: scales.bandwidth,
-      height: trackHeight,
-    },
-    fill: {
-      x: categoryPosition,
-      y: fillTop,
-      width: scales.bandwidth,
-      height: fillHeight,
-    },
-  };
-}
-
 export type StackedBarSegmentInput = {
   id: string;
   value: number | null;

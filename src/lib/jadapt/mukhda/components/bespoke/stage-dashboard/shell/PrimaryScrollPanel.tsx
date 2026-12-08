@@ -9,7 +9,7 @@ type PrimaryScrollPanelProps = {
 };
 
 /**
- * Scroll primary surface for stage scroll-presentation (e.g. national overview).
+ * Scroll primary surface for stage scroll-presentation.
  * Mount beside a rail-only Sidebar in a flex row — not for stage bleed or drawer
  * panel chrome. Uses `ScrollArea` because this is height-locked stage chrome, not
  * a site/document page (those use native window scroll). Children own padding

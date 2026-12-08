@@ -10,8 +10,8 @@ type ForegroundPanelProps = {
   children?: ReactNode;
   'aria-label'?: string;
   /**
-   * Extra layout classes on the inset root (e.g. National profile
-   * scoreboard hook). Merged after the inset token class.
+   * Extra layout classes on the inset root (merged after the inset token
+   * class).
    */
   className?: string;
 };

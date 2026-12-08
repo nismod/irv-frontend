@@ -526,23 +526,6 @@ export function showsRankedValueBaselineLabel(
   return !(referenceLines?.some((referenceLine) => Math.abs(referenceLine.value) <= 1e-9) ?? false);
 }
 
-export function contextBarPlotMarginFeatures(
-  orientation: ResolvedBandChartOrientation,
-  items: Array<{ sublabel?: string }>,
-): BandChartPlotMarginFeatures {
-  return {
-    orientation,
-    hasContextBarEndLabels: orientation === 'horizontal',
-    hasColumnTopValueLabels: orientation === 'vertical',
-    hasDualColumnTopValueLabels: orientation === 'vertical',
-    hasSlantedCategoryLabels: orientation === 'vertical',
-    hasCategorySublabels:
-      orientation === 'horizontal' && items.some((item) => Boolean(item.sublabel)),
-    hasValueBaselineLabel: orientation === 'horizontal',
-    ...rankedBarValueLabelReserveFeatures(orientation, items),
-  };
-}
-
 /** Stacked rows use the same end-label reserve as ranked bars (total at bar end). */
 export function stackedBarPlotMarginFeatures(
   orientation: ResolvedBandChartOrientation,

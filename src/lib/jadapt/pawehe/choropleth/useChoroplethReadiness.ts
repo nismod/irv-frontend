@@ -18,7 +18,7 @@ export type UseChoroplethReadinessArgs<T> = {
   fill: ChoroplethLiveFill<T> | null;
   outlineRows: readonly T[];
   /**
-   * Encoding-domain identity for the paint hold (e.g. country + admin grain).
+   * Encoding-domain identity for the paint hold (e.g. region + boundary level).
    * Changing it clears the hold so the previous join is not kept while a new
    * geography loads. Same-domain metric pending still holds so the legend
    * slot does not collapse.
@@ -32,7 +32,7 @@ export type UseChoroplethReadinessArgs<T> = {
  * Uses {@link useHeldWhilePending}: ready/empty capture the live paint;
  * pending and error prefer that hold when present; outline clears. Callers
  * build `holdKey` from dims that change the join identity — not from dims
- * that only swap rows under the same encoding (e.g. return period).
+ * that only swap rows under the same encoding (e.g. a time slice).
  */
 export function useChoroplethReadiness<T>({
   fillActive,

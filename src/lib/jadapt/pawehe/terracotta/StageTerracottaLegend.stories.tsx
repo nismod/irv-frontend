@@ -19,7 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Stretch ramp from `/api/colormap` (Storybook proxies Global in `.storybook/main.ts`).
+ * Stretch ramp from the live colormap endpoint (needs ARM_MAP_DEMO_ORIGIN).
  */
 export const Stretch = {
   render: () => (
