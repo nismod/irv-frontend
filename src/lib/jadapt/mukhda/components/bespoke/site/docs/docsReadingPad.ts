@@ -23,7 +23,7 @@ export const docsOutlineWidthClassName = 'w-[300px]';
 /**
  * Pixels below the sticky site header for the OTP reading line and heading
  * `scroll-margin` (`--muk-size-space-md` = 1.5rem). Keep in sync with
- * `HEADING_SCROLL` in `DocsArticle`.
+ * `siteReadingHeadingScrollClassName` in `siteReadingStack.ts`.
  */
 export const DOCS_READING_LINE_BELOW_HEADER_PX = 24;
 

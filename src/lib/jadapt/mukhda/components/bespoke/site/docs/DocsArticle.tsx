@@ -7,6 +7,10 @@ import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
 import { siteFocusRingClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteFocusRing';
 import { remarkDocHeadingIds } from '@/lib/mukhda/components/bespoke/site/docs/content/parseDocMarkdown';
 import {
+  siteReadingHeadingScrollClassName,
+  siteReadingStackClassName,
+} from '@/lib/mukhda/components/bespoke/site/siteReadingStack';
+import {
   siteProseBodyType,
   siteProseH2SurfaceLevel,
   siteProseH3Type,
@@ -23,12 +27,6 @@ import {
   TableRow,
 } from '@/lib/mukhda/components/shadcn/table';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
-
-/**
- * Keeps a jumped heading clear of the sticky site header.
- * Clearance matches `DOCS_READING_LINE_BELOW_HEADER_PX` / `--muk-size-space-md`.
- */
-const HEADING_SCROLL = 'scroll-mt-[calc(var(--muk-header-height)+var(--muk-size-space-md))]';
 
 const docLinkClassName = cn(
   siteFocusRingClassName,
@@ -47,7 +45,7 @@ const docLinkClassName = cn(
  */
 export function DocsArticle({ markdown }: { markdown: string }) {
   return (
-    <div className="flex flex-col gap-(--muk-size-space-sm) [&>h2]:pt-(--muk-size-space-lg) [&>h2:first-child]:pt-0 [&>h3]:pt-(--muk-size-space-sm)">
+    <div className={siteReadingStackClassName}>
       <ReactMarkdown remarkPlugins={[remarkGfm, remarkDocHeadingIds]} components={docComponents}>
         {markdown}
       </ReactMarkdown>
@@ -57,12 +55,17 @@ export function DocsArticle({ markdown }: { markdown: string }) {
 
 const docComponents: Components = {
   h2: ({ children, id }) => (
-    <SurfaceTitle id={id} level={siteProseH2SurfaceLevel} as="h2" className={HEADING_SCROLL}>
+    <SurfaceTitle
+      id={id}
+      level={siteProseH2SurfaceLevel}
+      as="h2"
+      className={siteReadingHeadingScrollClassName}
+    >
       {children}
     </SurfaceTitle>
   ),
   h3: ({ children, id }) => (
-    <TypeText id={id} as="h3" {...siteProseH3Type} className={HEADING_SCROLL}>
+    <TypeText id={id} as="h3" {...siteProseH3Type} className={siteReadingHeadingScrollClassName}>
       {children}
     </TypeText>
   ),
