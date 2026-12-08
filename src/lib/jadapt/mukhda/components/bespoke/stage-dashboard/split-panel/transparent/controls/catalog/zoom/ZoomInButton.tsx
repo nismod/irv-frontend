@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { ControlButton } from '../../generic/ControlButton';
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
 
 type ZoomInButtonProps = Omit<
   ComponentPropsWithoutRef<typeof ControlButton>,

@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Layers } from 'lucide-react';
 
+import { ControlPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/generic/ControlPanel';
+
 import { ControlButton } from './ControlButton';
-import { ControlPanel } from './ControlPanel';
 
 type ControlButtonStoryArgs = {
   ariaLabel: string;
@@ -12,8 +13,7 @@ type ControlButtonStoryArgs = {
 
 const meta = {
   component: ControlButton,
-  title:
-    'components/bespoke/stage-dashboard/split-panel/transparent/controls/generic/ControlButton',
+  title: 'components/bespoke/stage-dashboard/controls/ControlButton',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',

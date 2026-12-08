@@ -8,8 +8,8 @@ export type ControlGlanceTooltipProps = {
   /** Visible tip text. */
   label: string;
   /**
-   * Trigger host — a `button` or `ControlPopoverTrigger` with a nested button
-   * `render`. Same Base UI `render` slot as the nav rail.
+   * Trigger host — a button (or other Base UI `render` leaf) matching the
+   * nav rail.
    */
   render: ReactElement;
   children: ReactNode;
@@ -22,8 +22,7 @@ export type ControlGlanceTooltipProps = {
 /**
  * Glance tooltip for stage control triggers.
  * Same dismiss policy as the nav rail: closes when the pointer leaves the icon
- * (`disableHoverablePopup`). Expects a `TooltipProvider` ancestor
- * (`ControlPanel` or an explicit wrap for standalone toggles).
+ * (`disableHoverablePopup`). Expects a `TooltipProvider` ancestor.
  */
 export function ControlGlanceTooltip({
   label,

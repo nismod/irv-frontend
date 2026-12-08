@@ -1,12 +1,16 @@
 import type { StagePresentation } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stagePresentation';
 import type { SplitPanelPlacement } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/splitPanelDefaults';
-import {
-  MUK_STAGE_SIZE_RAIL_WIDTH,
-  MUK_STAGE_SIZE_SIDEBAR_WIDTH,
-  mukStageCssVars,
-} from '@/lib/mukhda/styles/stageDimensions';
+import { mukStageCssVars } from '@/lib/mukhda/styles/stageDimensions';
 import { readCssLengthPx } from '@/lib/pawehe/stage/readCssLengthPx';
 import { ZERO_MAP_PADDING, type MapPadding } from '@/lib/portolano/viewport/mapPadding';
+
+/**
+ * Fallback lengths when CSS vars are unset (SSR / first paint).
+ * Match `--muk-stage-size-rail-width` / `--muk-stage-size-sidebar-width`
+ * in mukhda `tokens.css`.
+ */
+const FALLBACK_RAIL_WIDTH = '3rem';
+const FALLBACK_SIDEBAR_WIDTH = '32rem';
 
 /** Controlled stage chrome used to seed MapLibre padding before live measure. */
 export type StageMapPaddingChrome = {
@@ -49,8 +53,8 @@ export function estimateStageMapPadding(chrome: StageMapPaddingChrome): MapPaddi
   const left = chrome.sheet
     ? 0
     : chrome.drawerOpen
-      ? readStageChromeWidthPx(mukStageCssVars.sidebarWidth, MUK_STAGE_SIZE_SIDEBAR_WIDTH)
-      : readStageChromeWidthPx(mukStageCssVars.railWidth, MUK_STAGE_SIZE_RAIL_WIDTH);
+      ? readStageChromeWidthPx(mukStageCssVars.sidebarWidth, FALLBACK_SIDEBAR_WIDTH)
+      : readStageChromeWidthPx(mukStageCssVars.railWidth, FALLBACK_RAIL_WIDTH);
 
   const opaqueOpen = chrome.opaqueOpen;
   const right =

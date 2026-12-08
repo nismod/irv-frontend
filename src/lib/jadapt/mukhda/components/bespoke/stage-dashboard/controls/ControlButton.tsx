@@ -22,8 +22,7 @@ export type ControlButtonProps = Omit<
 /**
  * Square icon button for stage-dashboard control stacks.
  * Glance tip matches the nav rail (leaves with the pointer). Mount under a
- * `TooltipProvider` (`ControlPanel`).
- * Mukhda: disabled keeps pointer events so cursor-not-allowed is visible.
+ * `TooltipProvider`. Disabled keeps pointer events so cursor-not-allowed is visible.
  */
 export function ControlButton({
   className,

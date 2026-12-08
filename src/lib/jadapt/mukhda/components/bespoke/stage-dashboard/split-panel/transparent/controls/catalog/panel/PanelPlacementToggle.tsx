@@ -1,9 +1,8 @@
 import { FlipHorizontal, FlipVertical } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
 import type { SplitPanelPlacement } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/splitPanelDefaults';
-
-import { ControlButton } from '../../generic/ControlButton';
 
 export type PanelPlacementToggleProps = Omit<
   ComponentPropsWithoutRef<typeof ControlButton>,

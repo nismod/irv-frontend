@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { toggleOverlayDrawer } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/drawerRailActions';
+import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/SidebarToggle';
 import type { SplitPanelPlacement } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/splitPanelDefaults';
 import {
   MapStyleControlButton,
@@ -13,7 +14,6 @@ import {
   PlaceSearchControlButton,
   type PlaceSearchControlResult,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/PlaceSearchControlButton';
-import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/SidebarToggle';
 import { ZoomInButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/zoom/ZoomInButton';
 import { ZoomOutButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/zoom/ZoomOutButton';
 import { ControlPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/generic/ControlPanel';

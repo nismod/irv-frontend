@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { useDrawerRailSelection } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/useDrawerRailSelection';
+import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/SidebarToggle';
 
 import { DashboardMapControlPanel } from './DashboardMapControlPanel';
 import { MapStyleControlButton } from './MapStyleControlButton';
@@ -9,7 +10,6 @@ import {
   PlaceSearchControlButton,
   type PlaceSearchControlResult,
 } from './PlaceSearchControlButton';
-import { SidebarToggle } from './SidebarToggle';
 import { FitBoundsButton } from './zoom/FitBoundsButton';
 import { ZoomInButton } from './zoom/ZoomInButton';
 import { ZoomOutButton } from './zoom/ZoomOutButton';

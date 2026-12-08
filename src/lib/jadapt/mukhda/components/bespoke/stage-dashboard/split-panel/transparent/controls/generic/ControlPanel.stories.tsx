@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ControlButton } from './ControlButton';
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
+
 import { ControlPanel } from './ControlPanel';
 
 type ControlPanelStoryArgs = {

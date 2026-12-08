@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 
-import { useDrawerRailSelection } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/useDrawerRailSelection';
+import { ControlPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/generic/ControlPanel';
 
-import { ControlPanel } from '../generic/ControlPanel';
 import { SidebarToggle } from './SidebarToggle';
-
-const storyScrollDrawers = new Set(['demo'] as const);
 
 type SidebarToggleStoryArgs = {
   drawerOpen: boolean;
@@ -15,8 +13,7 @@ type SidebarToggleStoryArgs = {
 
 const meta = {
   component: SidebarToggle,
-  title:
-    'components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/SidebarToggle',
+  title: 'components/bespoke/stage-dashboard/shell/SidebarToggle',
   tags: ['autodocs'],
   parameters: {
     layout: 'padded',
@@ -65,24 +62,20 @@ export const Disabled = {
   },
 } satisfies Story;
 
-function ControlledStory({ ariaLabel, disabled }: SidebarToggleStoryArgs) {
-  const { drawerOpen, toggleDrawer } = useDrawerRailSelection({
-    initialDrawer: 'demo',
-    scrollDrawers: storyScrollDrawers,
-  });
-
-  return (
-    <ControlPanel>
-      <SidebarToggle
-        drawerOpen={drawerOpen}
-        ariaLabel={ariaLabel}
-        disabled={disabled}
-        onClick={toggleDrawer}
-      />
-    </ControlPanel>
-  );
-}
-
+/** Local open state for icon demo only — not stage chrome. */
 export const Controlled = {
-  render: (args: SidebarToggleStoryArgs) => <ControlledStory {...args} />,
+  render: function ControlledStory({ ariaLabel, disabled }: SidebarToggleStoryArgs) {
+    const [drawerOpen, setDrawerOpen] = useState(true);
+
+    return (
+      <ControlPanel>
+        <SidebarToggle
+          drawerOpen={drawerOpen}
+          ariaLabel={ariaLabel}
+          disabled={disabled}
+          onClick={() => setDrawerOpen((open) => !open)}
+        />
+      </ControlPanel>
+    );
+  },
 } satisfies Story;

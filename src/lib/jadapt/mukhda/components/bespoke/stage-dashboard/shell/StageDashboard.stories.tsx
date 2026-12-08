@@ -23,6 +23,7 @@ import {
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/shared/storybook/stageStoryRailConfig';
 import { presentationForDrawer } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stagePresentation';
 import { OpaquePaneHeader } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/opaque/OpaquePaneHeader';
+import { SplitPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/SplitPanel';
 import {
   DEFAULT_OPAQUE_HEIGHT_PX,
   DEFAULT_OPAQUE_WIDTH_PX,
@@ -50,12 +51,14 @@ function renderStageDashboard({
   onDrawerChange,
   onOpaqueWidthChange,
   onOpaqueHeightChange,
+  animate = false,
   topLeft,
   opaqueHeader,
 }: StageDashboardStoryArgs & {
   onDrawerChange: (drawer: StoryDrawer) => void;
   onOpaqueWidthChange?: (widthPx: number) => void;
   onOpaqueHeightChange?: (heightPx: number) => void;
+  animate?: boolean;
   topLeft?: ReactNode;
   opaqueHeader?: ReactNode;
 }) {
@@ -69,22 +72,30 @@ function renderStageDashboard({
         stage={<StageBleed className="h-full w-full" />}
         primaryScrollPanel={<StagePresentationLanding />}
         drawerOpen={drawerOpen}
-        animate={false}
+        animate={animate}
         activeDrawer={activeDrawer}
         onDrawerChange={onDrawerChange}
         groups={storyRailGroups}
         pinnedItems={storyPinnedRailItems}
         drawer={<StageStoryDrawerSlot activeDrawer={activeDrawer} />}
-        {...storySplitPanelSlots}
-        {...(topLeft !== undefined ? { topLeft } : {})}
-        opaque={<StoryOpaquePaneBody title={opaqueHeader ? null : undefined} />}
-        opaqueHeader={opaqueHeader}
-        opaqueOpen={opaqueOpen}
-        placement={placement}
-        opaqueWidthPx={opaqueWidthPx}
-        opaqueHeightPx={opaqueHeightPx}
-        onOpaqueWidthChange={onOpaqueWidthChange}
-        onOpaqueHeightChange={onOpaqueHeightChange}
+        overlayBesideSidebar={
+          presentation === 'overlay' ? (
+            <SplitPanel
+              className="min-h-0 flex-1"
+              animate={animate}
+              {...storySplitPanelSlots}
+              {...(topLeft !== undefined ? { topLeft } : {})}
+              opaque={<StoryOpaquePaneBody title={opaqueHeader ? null : undefined} />}
+              opaqueHeader={opaqueHeader}
+              opaqueOpen={opaqueOpen}
+              placement={placement}
+              opaqueWidthPx={opaqueWidthPx}
+              opaqueHeightPx={opaqueHeightPx}
+              onOpaqueWidthChange={onOpaqueWidthChange}
+              onOpaqueHeightChange={onOpaqueHeightChange}
+            />
+          ) : undefined
+        }
       />
     </StageStoryStage>
   );
@@ -105,18 +116,9 @@ const meta = {
         'pinnedItems',
         'presentation',
         'className',
-        'topLeft',
-        'topRight',
-        'bottomLeft',
-        'bottomRight',
-        'center',
-        'opaque',
-        'opaqueHeader',
-        'onOpaqueWidthChange',
-        'onOpaqueHeightChange',
+        'overlayBesideSidebar',
         'onDrawerChange',
         'animate',
-        'slotViewportRef',
       ],
     },
   },
@@ -147,11 +149,12 @@ const meta = {
     opaqueWidthPx: DEFAULT_OPAQUE_WIDTH_PX,
     opaqueHeightPx: DEFAULT_OPAQUE_HEIGHT_PX,
   },
-  render: (args: StageDashboardStoryArgs) =>
-    renderStageDashboard({
+  render: function DefaultRender(args: StageDashboardStoryArgs) {
+    return renderStageDashboard({
       ...args,
       onDrawerChange: () => undefined,
-    }),
+    });
+  },
 } satisfies Omit<Meta<StageDashboardStoryArgs>, 'component'> & {
   component: typeof StageDashboard;
 };
@@ -188,17 +191,18 @@ export const TransparentOnly = {
 
 /** Header stays put while the opaque body scrolls. */
 export const WithHeader = {
-  render: (args: StageDashboardStoryArgs) =>
-    renderStageDashboard({
+  render: function WithHeader(args: StageDashboardStoryArgs) {
+    return renderStageDashboard({
       ...args,
       onDrawerChange: () => undefined,
       opaqueHeader: <OpaquePaneHeader title="Selected item" subtitle="Region" />,
-    }),
+    });
+  },
 } satisfies Story;
 
 export const WithControlPanel = {
-  render: (args: StageDashboardStoryArgs) =>
-    renderStageDashboard({
+  render: function WithControlPanel(args: StageDashboardStoryArgs) {
+    return renderStageDashboard({
       ...args,
       onDrawerChange: () => undefined,
       topLeft: (
@@ -208,53 +212,68 @@ export const WithControlPanel = {
           onDrawerChange={() => undefined}
         />
       ),
-    }),
+    });
+  },
 } satisfies Story;
 
-function ControlledStory(args: StageDashboardStoryArgs) {
-  const { activeDrawer, drawerOpen, animate, onDrawerChange, presentation } =
-    useDrawerRailSelection({
-      initialDrawer: args.activeDrawer,
-      initialDrawerOpen: args.drawerOpen,
-      scrollDrawers: storyScrollDrawers,
-    });
-  const [opaqueWidthPx, setOpaqueWidthPx] = useState(args.opaqueWidthPx);
-  const [opaqueHeightPx, setOpaqueHeightPx] = useState(args.opaqueHeightPx);
-
-  return (
-    <StageStoryStage variant="plain">
-      <StageDashboard
-        position="absolute"
-        presentation={presentation}
-        stage={<StageBleed className="h-full w-full" />}
-        primaryScrollPanel={<StagePresentationLanding />}
-        drawerOpen={drawerOpen}
-        animate={animate}
-        activeDrawer={activeDrawer}
-        onDrawerChange={onDrawerChange}
-        groups={storyRailGroups}
-        pinnedItems={storyPinnedRailItems}
-        drawer={<StageStoryDrawerSlot activeDrawer={activeDrawer} />}
-        {...storySplitPanelSlots}
-        topLeft={
-          <StoryControlPanel
-            activeDrawer={activeDrawer}
-            drawerOpen={drawerOpen}
-            onDrawerChange={onDrawerChange}
-          />
-        }
-        opaque={<StoryOpaquePaneBody />}
-        opaqueOpen={args.opaqueOpen}
-        placement={args.placement}
-        opaqueWidthPx={opaqueWidthPx}
-        opaqueHeightPx={opaqueHeightPx}
-        onOpaqueWidthChange={setOpaqueWidthPx}
-        onOpaqueHeightChange={setOpaqueHeightPx}
-      />
-    </StageStoryStage>
-  );
-}
-
 export const Controlled = {
-  render: (args: StageDashboardStoryArgs) => <ControlledStory {...args} />,
+  render: function Controlled(args: StageDashboardStoryArgs) {
+    const { activeDrawer, drawerOpen, animate, onDrawerChange, presentation } =
+      useDrawerRailSelection({
+        initialDrawer: args.activeDrawer,
+        initialDrawerOpen: args.drawerOpen,
+        scrollDrawers: storyScrollDrawers,
+      });
+    const [opaqueOpen, setOpaqueOpen] = useState(args.opaqueOpen);
+    const [placement, setPlacement] = useState(args.placement);
+    const [opaqueWidthPx, setOpaqueWidthPx] = useState(args.opaqueWidthPx);
+    const [opaqueHeightPx, setOpaqueHeightPx] = useState(args.opaqueHeightPx);
+
+    return (
+      <StageStoryStage variant="plain">
+        <StageDashboard
+          position="absolute"
+          presentation={presentation}
+          stage={<StageBleed className="h-full w-full" />}
+          primaryScrollPanel={<StagePresentationLanding />}
+          drawerOpen={drawerOpen}
+          animate={animate}
+          activeDrawer={activeDrawer}
+          onDrawerChange={onDrawerChange}
+          groups={storyRailGroups}
+          pinnedItems={storyPinnedRailItems}
+          drawer={<StageStoryDrawerSlot activeDrawer={activeDrawer} />}
+          overlayBesideSidebar={
+            presentation === 'overlay' ? (
+              <SplitPanel
+                className="min-h-0 flex-1"
+                animate={animate}
+                {...storySplitPanelSlots}
+                topLeft={
+                  <StoryControlPanel
+                    activeDrawer={activeDrawer}
+                    drawerOpen={drawerOpen}
+                    onDrawerChange={onDrawerChange}
+                    panelOpen={opaqueOpen}
+                    placement={placement}
+                    onPanelOpenToggle={() => setOpaqueOpen((open) => !open)}
+                    onPlacementToggle={() =>
+                      setPlacement((current) => (current === 'right' ? 'bottom' : 'right'))
+                    }
+                  />
+                }
+                opaque={<StoryOpaquePaneBody />}
+                opaqueOpen={opaqueOpen}
+                placement={placement}
+                opaqueWidthPx={opaqueWidthPx}
+                opaqueHeightPx={opaqueHeightPx}
+                onOpaqueWidthChange={setOpaqueWidthPx}
+                onOpaqueHeightChange={setOpaqueHeightPx}
+              />
+            ) : undefined
+          }
+        />
+      </StageStoryStage>
+    );
+  },
 } satisfies Story;

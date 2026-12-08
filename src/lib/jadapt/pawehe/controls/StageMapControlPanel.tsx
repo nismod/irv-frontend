@@ -1,6 +1,6 @@
 import { toggleOverlayDrawer } from '@/lib/mukhda/components/bespoke/stage-dashboard/interaction/drawerRailActions';
+import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/SidebarToggle';
 import { DashboardMapControlPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/DashboardMapControlPanel';
-import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/SidebarToggle';
 import { StageBasemapControl } from '@/lib/pawehe/controls/StageBasemapControl';
 import type { StageCameraFramingProps } from '@/lib/pawehe/controls/stageCameraFraming';
 import {

@@ -1,9 +1,8 @@
 import { ChevronLeft, ChevronRight, PanelLeft } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
 import { useStageSheet } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stageSheetContext';
-
-import { ControlButton } from '../generic/ControlButton';
 
 export type SidebarToggleProps = Omit<
   ComponentPropsWithoutRef<typeof ControlButton>,
@@ -15,7 +14,7 @@ export type SidebarToggleProps = Omit<
 };
 
 /**
- * Sidebar expand/collapse control for stage control stacks.
+ * Sidebar expand/collapse control for stage chrome.
  * Inside StageDashboard on a narrow viewport this opens the drawer sheet
  * and does not change the desktop column.
  */

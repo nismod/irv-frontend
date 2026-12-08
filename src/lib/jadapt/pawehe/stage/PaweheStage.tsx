@@ -7,6 +7,7 @@ import type {
   NavRailItem,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/rail/NavRail';
 import { hasOpaquePaneContent } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/opaque/OpaquePaneShell';
+import { SplitPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/SplitPanel';
 import { AttributionOverlay } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/attribution/AttributionOverlay';
 import type { AttributionEntry } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/attribution/attributionTypes';
 import type { SlotFrameSlots } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/SlotFrame';
@@ -227,17 +228,24 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
   } = props;
 
   const hasOpaquePane = hasOpaquePaneContent(opaque, opaqueHeader);
-  const { dashboard, mapPadding, holePadding, measuredMapPadding, mapPaddingReady, pane } =
-    usePaweheStage({
-      scope,
-      drawerParam,
-      scrollDrawers,
-      mapRef,
-      hasOpaquePane,
-      opaquePaneDefaults,
-      initialDrawerOpen,
-      cameraLayout,
-    });
+  const {
+    dashboard,
+    slotViewportRef,
+    mapPadding,
+    holePadding,
+    measuredMapPadding,
+    mapPaddingReady,
+    pane,
+  } = usePaweheStage({
+    scope,
+    drawerParam,
+    scrollDrawers,
+    mapRef,
+    hasOpaquePane,
+    opaquePaneDefaults,
+    initialDrawerOpen,
+    cameraLayout,
+  });
   const viewport = useStageViewportChrome(pane.placement);
   const initialBounds = 'initialBounds' in props ? props.initialBounds : undefined;
   const initialBoundsMaxZoom =
@@ -332,54 +340,67 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
   return (
     <StageDashboard
       position={position}
-      {...dashboard}
+      presentation={dashboard.presentation}
+      activeDrawer={dashboard.activeDrawer}
+      drawerOpen={dashboard.drawerOpen}
+      animate={dashboard.animate}
+      onDrawerChange={dashboard.onDrawerChange}
       stage={<div className={cn('absolute inset-0', hiddenClassName)}>{map}</div>}
       primaryScrollPanel={primaryScrollPanel ?? null}
       groups={groups}
       pinnedItems={pinnedItems}
       drawer={resolveDrawer(drawer, dashboard.activeDrawer)}
-      opaque={opaque}
-      opaqueHeader={opaqueHeader}
-      opaqueOpen={hasOpaquePane && pane.open}
-      placement={viewport.placement}
-      opaqueWidthPx={pane.widthPx}
-      opaqueMinWidthPx={opaqueMinWidthPx}
-      opaqueHeightPx={pane.heightPx}
-      onOpaqueWidthChange={pane.setWidthPx}
-      onOpaqueHeightChange={pane.setHeightPx}
-      topLeft={
-        topLeft ?? (
-          <StageMapControlPanel
-            scope={scope}
-            mapRef={mapRef}
-            paneControls={hasOpaquePane}
-            activeDrawer={dashboard.activeDrawer}
-            drawerOpen={dashboard.drawerOpen}
-            onDrawerChange={dashboard.onDrawerChange}
-            fitBounds={fitBounds}
-            searchPlaces={searchPlaces}
-            {...cameraFraming}
+      overlayBesideSidebar={
+        overlayActive ? (
+          <SplitPanel
+            className="min-h-0 flex-1"
+            animate={dashboard.animate}
+            slotViewportRef={slotViewportRef}
+            opaque={opaque}
+            opaqueHeader={opaqueHeader}
+            opaqueOpen={hasOpaquePane && pane.open}
+            placement={viewport.placement}
+            opaqueWidthPx={pane.widthPx}
+            opaqueMinWidthPx={opaqueMinWidthPx}
+            opaqueHeightPx={pane.heightPx}
+            onOpaqueWidthChange={pane.setWidthPx}
+            onOpaqueHeightChange={pane.setHeightPx}
+            topLeft={
+              topLeft ?? (
+                <StageMapControlPanel
+                  scope={scope}
+                  mapRef={mapRef}
+                  paneControls={hasOpaquePane}
+                  activeDrawer={dashboard.activeDrawer}
+                  drawerOpen={dashboard.drawerOpen}
+                  onDrawerChange={dashboard.onDrawerChange}
+                  fitBounds={fitBounds}
+                  searchPlaces={searchPlaces}
+                  {...cameraFraming}
+                />
+              )
+            }
+            topRight={topRight}
+            bottomLeft={bottomLeft ?? <AttributionOverlay entries={attributionEntries} />}
+            bottomRight={bottomRight}
+            center={center}
           />
-        )
+        ) : undefined
       }
-      topRight={topRight}
-      bottomLeft={bottomLeft ?? <AttributionOverlay entries={attributionEntries} />}
-      bottomRight={bottomRight}
-      center={center}
     />
   );
 }
 
 /**
- * Batteries-included stage join for incubated products.
+ * Stage join for spatial dashboards.
  *
- * Composes mukhda `StageDashboard` + portolano `BaseMap` with session drawer
- * chrome, bundled basemap resolve, and the two portolano camera cells
- * (`executeCameraCommand` LayoutAware / LayoutAgnostic). Requires a parent
- * `PaweheProvider` (jotai session) and mukhda `ThemeProvider` (UI theme
- * drives map chroma; satellite stays dark). Query comes from the app or
- * Storybook preview. Callers fill slots — not jotai,
- * style JSON, padding, or shell wiring. Omit `primaryScrollPanel` on
+ * Composes mukhda `StageDashboard` + `SplitPanel` (`overlayBesideSidebar`) +
+ * portolano `BaseMap` with session drawer chrome, bundled basemap resolve, and
+ * the two portolano camera cells (`executeCameraCommand` LayoutAware /
+ * LayoutAgnostic). Requires a parent `PaweheProvider` (jotai session) and
+ * mukhda `ThemeProvider` (UI theme drives map chroma; satellite stays dark).
+ * Query comes from the app or Storybook preview. Callers fill slots — not
+ * jotai, style JSON, padding, or shell wiring. Omit `primaryScrollPanel` on
  * overlay-only routes.
  *
  * `cameraLayout` (default `layout-aware`) chooses the cell:

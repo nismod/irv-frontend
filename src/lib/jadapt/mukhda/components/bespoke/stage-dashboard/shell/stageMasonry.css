@@ -4,8 +4,7 @@
  * JS measures host width + tile heights, packs tallest-first into the shortest
  * column, then sets each tile’s left/top/width. Tiles stay authored-order
  * siblings (stable React identity). Not CSS `columns` (balance leaves an empty
- * track beside one tall tile). Not StageMosaic (authored spans, does not
- * densify). No virtualization by design.
+ * track beside one tall tile). No virtualization by design.
  *
  * `gap` is declared on the host so JS can read the computed px for packing
  * geometry; absolute children do not participate in flex/grid gap flow.
