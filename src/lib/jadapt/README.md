@@ -45,3 +45,4 @@ mount.
 
 - Review kits with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`, `pawehe`)
 - Product: open `/national` for the mukhda National shell (Map and Home stay on the MUI routes)
+- National boundaries: set `VITE_NATIONAL_API_URL` (no trailing slash; default `http://127.0.0.1:8000`)
