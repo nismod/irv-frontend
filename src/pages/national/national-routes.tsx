@@ -14,8 +14,15 @@ export const nationalRoute: RouteObject = {
     {
       index: true,
       lazy: async () => {
-        const { NationalShellPage } = await import('./NationalShellPage');
-        return { Component: NationalShellPage };
+        const { NationalEntryRedirect } = await import('./NationalEntryRedirect');
+        return { Component: NationalEntryRedirect };
+      },
+    },
+    {
+      path: ':iso3',
+      lazy: async () => {
+        const { NationalIso3Page } = await import('./NationalIso3Page');
+        return { Component: NationalIso3Page };
       },
     },
   ],
