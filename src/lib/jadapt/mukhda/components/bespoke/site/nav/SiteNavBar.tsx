@@ -8,7 +8,6 @@ import {
   siteChromeInnerClassName,
   siteChromePadXClassName,
 } from '@/lib/mukhda/components/bespoke/site/chrome/siteChromePad';
-import { siteHeaderIconButtonClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteHeaderIconButtonClassName';
 import {
   getDesktopNavLinkClassName,
   getMobileNavLinkClassName,
@@ -38,6 +37,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/lib/mukhda/components/shadcn/accordion';
+import { Button } from '@/lib/mukhda/components/shadcn/button';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -276,10 +276,17 @@ export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: Si
 
           <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
             <SheetTrigger
-              className={cn(siteHeaderIconButtonClassName, 'md:hidden')}
-              render={<button type="button" />}
+              className="md:hidden"
+              render={
+                <Button
+                  type="button"
+                  variant="plain"
+                  size="icon-lg"
+                  className="rounded-none text-muted-foreground"
+                />
+              }
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="size-5" />
               <span className="sr-only">Open site navigation</span>
             </SheetTrigger>
             <SheetContent

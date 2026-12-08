@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CircleAlert, Info, TriangleAlert } from 'lucide-react';
+import { CircleAlert, CircleSlash, Info, TriangleAlert } from 'lucide-react';
 
 import { Alert, AlertDescription, AlertTitle } from './alert';
 
@@ -12,9 +12,14 @@ const meta = {
       control: 'select',
       options: ['default', 'destructive', 'warning', 'plain'],
     },
+    mark: {
+      control: 'select',
+      options: ['triangle', 'circle'],
+    },
   },
   args: {
     variant: 'default',
+    mark: 'triangle',
   },
 } satisfies Meta<typeof Alert>;
 
@@ -72,6 +77,20 @@ export const Plain = {
     <Alert {...args}>
       <TriangleAlert />
       <AlertDescription>Requires Google Chrome or Microsoft Edge on desktop.</AlertDescription>
+    </Alert>
+  ),
+} satisfies Story;
+
+export const PlainCircle = {
+  args: {
+    variant: 'plain',
+    mark: 'circle',
+    role: 'note',
+  },
+  render: (args) => (
+    <Alert {...args}>
+      <CircleSlash />
+      <AlertDescription>None</AlertDescription>
     </Alert>
   ),
 } satisfies Story;

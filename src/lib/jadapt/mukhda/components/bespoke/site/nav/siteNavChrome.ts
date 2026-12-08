@@ -20,7 +20,7 @@ export const siteDesktopNavMenuLinkClassName =
   'rounded-none hover:bg-(--muk-navbar-active-bg) focus:bg-(--muk-navbar-active-bg) data-active:bg-(--muk-navbar-active-bg) data-active:text-primary';
 
 export const mobileNavSheetContentClassName =
-  'gap-0 rounded-none p-0 shadow-none w-[20rem] max-w-[85vw] border-border bg-(--muk-shell-navbar-bg) sm:max-w-[20rem] [&_[data-slot=sheet-close]]:rounded-none [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:bg-transparent [&_[data-slot=sheet-close]]:hover:text-foreground';
+  'gap-0 rounded-none p-0 shadow-none w-[20rem] max-w-[85vw] border-border bg-(--muk-shell-navbar-bg) sm:max-w-[20rem] [&_[data-slot=sheet-close]]:rounded-none [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:text-foreground';
 
 export const mobileNavAccordionClassName = 'w-full gap-0';
 export const mobileNavAccordionItemClassName = 'border-b border-border';

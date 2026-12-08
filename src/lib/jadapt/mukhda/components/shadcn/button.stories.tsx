@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Sun } from 'lucide-react';
 
 import { Button } from './button';
 
@@ -9,7 +10,7 @@ const meta = {
   argTypes: {
     variant: {
       control: 'select',
-      options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link'],
+      options: ['default', 'destructive', 'outline', 'secondary', 'ghost', 'link', 'plain'],
     },
     size: {
       control: 'select',
@@ -47,4 +48,13 @@ export const Ghost = {
     variant: 'ghost',
     children: 'Ghost',
   },
+} satisfies Story;
+
+/** Icon control. Hover changes the stroke and does not fill. */
+export const Plain = {
+  render: () => (
+    <Button variant="plain" size="icon" aria-label="Plain" className="text-muted-foreground">
+      <Sun />
+    </Button>
+  ),
 } satisfies Story;

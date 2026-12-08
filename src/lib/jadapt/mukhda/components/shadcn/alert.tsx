@@ -4,8 +4,9 @@
 // diverge from stock text tint on title/description).
 // mukhda-policy: svg text colour is per-variant (not base text-current) so
 // status icons keep destructive/warning.
-// mukhda-policy: plain uses items-baseline + translate-y-[0.1em] (same optical
-// as former appStatusMark); callouts keep stock top-align + translate-y-0.5.
+// mukhda-policy: plain mark "triangle" uses items-baseline + translate-y-[0.1em].
+// plain mark "circle" centres the icon.
+// callouts keep stock top-align + translate-y-0.5.
 
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
@@ -15,25 +16,48 @@ import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 const alertVariants = cva(
   // Mukhda: no base `*:[svg]:text-current` — icon colour is per-variant so
   // destructive/warning are not overridden by `text-current` in the cascade.
-  "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg:not([class*='size-'])]:size-4",
+  "group/alert relative grid w-full gap-0.5 rounded-lg border px-2.5 py-2 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: 'bg-card text-card-foreground *:[svg]:text-current',
+        default: 'bg-card text-card-foreground *:[svg]:translate-y-0.5 *:[svg]:text-current',
         // Mukhda: chrome only — stock paints title/body text-destructive.
-        destructive: 'border-destructive/40 bg-card text-card-foreground *:[svg]:text-destructive',
+        destructive:
+          'border-destructive/40 bg-card text-card-foreground *:[svg]:translate-y-0.5 *:[svg]:text-destructive',
         // Mukhda: soft callout; needs host `--warning` / `--color-warning`.
-        warning: 'border-warning/40 bg-card text-card-foreground *:[svg]:text-warning',
+        warning:
+          'border-warning/40 bg-card text-card-foreground *:[svg]:translate-y-0.5 *:[svg]:text-warning',
         // Mukhda: composition only — no border/fill/tint; host owns type via
         // className. Body stays foreground (not muted); links tint themselves.
-        // Baseline row + 0.1em optical nudge so the Lucide stroke sits on the
-        // first-line baseline (triangle bottom ≈ bottom of capital letters).
+        // Alignment lives on `mark`, so a circle is not nudged like a triangle.
         plain:
-          'items-baseline rounded-none border-0 bg-transparent p-0 text-foreground shadow-none *:data-[slot=alert-description]:text-foreground *:[svg]:row-span-1 *:[svg]:translate-y-[0.1em] *:[svg]:text-current',
+          'rounded-none border-0 bg-transparent p-0 text-foreground shadow-none *:data-[slot=alert-description]:text-foreground *:[svg]:row-span-1 *:[svg]:text-current',
+      },
+      /**
+       * Optical alignment of the caller's icon on `plain` only.
+       * Other variants ignore it. The caller still chooses the Lucide icon.
+       */
+      mark: {
+        triangle: '',
+        circle: '',
       },
     },
+    compoundVariants: [
+      {
+        variant: 'plain',
+        mark: 'triangle',
+        // Triangle bottom sits on the first-line baseline.
+        class: 'items-baseline *:[svg]:translate-y-[0.1em]',
+      },
+      {
+        variant: 'plain',
+        mark: 'circle',
+        class: 'items-center',
+      },
+    ],
     defaultVariants: {
       variant: 'default',
+      mark: 'triangle',
     },
   },
 );
@@ -44,12 +68,15 @@ const alertVariants = cva(
  * is overridable (e.g. `note` for soft guidance). Semantic colour on
  * `destructive` / `warning` is icon + border only; title/description stay
  * card/muted foreground unless the host overrides via `className`. `plain`
- * keeps description at foreground and baseline-aligns the svg with a `0.1em`
- * optical nudge (callouts keep stock top-align + `translate-y-0.5`).
+ * keeps description at foreground. `mark` is only the optical alignment on
+ * `plain`: `triangle` (default) baseline-nudges the icon by `0.1em`; `circle`
+ * centres it. The caller still passes the Lucide icon. Other variants ignore
+ * `mark`. Callouts keep stock top-align and `translate-y-0.5`.
  */
 function Alert({
   className,
   variant,
+  mark = 'triangle',
   role = 'alert',
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
@@ -57,7 +84,7 @@ function Alert({
     <div
       data-slot="alert"
       role={role}
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ variant, mark }), className)}
       {...props}
     />
   );

@@ -14,7 +14,7 @@ type RankedCaptionButtonProps = {
 };
 
 /**
- * Caption-line ghost toggle shared by ranked sort, Mix, and composition mark.
+ * Caption-line plain toggle shared by ranked sort, Mix, and composition mark.
  * Muted body type; the icon marks that the phrase is a control.
  * Hover matches peer-select provisional cue (foreground only) — no filled
  * background. Pressed state stays muted (toggle, not selection).
@@ -28,9 +28,9 @@ export function RankedCaptionButton({
 }: RankedCaptionButtonProps) {
   return (
     <Button
-      variant="ghost"
+      variant="plain"
       className={cn(
-        'h-auto cursor-pointer gap-1 rounded-none px-0 py-0 text-[length:var(--play-type-size-body)] font-normal text-muted-foreground hover:bg-transparent active:bg-transparent dark:hover:bg-transparent dark:active:bg-transparent aria-pressed:bg-transparent dark:aria-pressed:bg-transparent',
+        'h-auto gap-1 rounded-none px-0 py-0 text-[length:var(--play-type-size-body)] font-normal text-muted-foreground',
         chartInteractiveMutedLabelHoverClassName,
       )}
       aria-pressed={pressed}

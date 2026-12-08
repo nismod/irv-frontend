@@ -1,12 +1,12 @@
 import { Moon, Sun } from 'lucide-react';
 
-import { siteHeaderIconButtonClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteHeaderIconButtonClassName';
 import { useTheme } from '@/lib/mukhda/components/bespoke/site/theme/ThemeProvider';
+import { Button } from '@/lib/mukhda/components/shadcn/button';
 import { useIsHydrated } from '@/lib/mukhda/hooks/useIsHydrated';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
-function getStateAwareIcon(themeMode: 'dark' | 'light') {
-  return themeMode === 'dark' ? <Moon className="h-6 w-6" /> : <Sun className="h-6 w-6" />;
+function themeModeIcon(themeMode: 'dark' | 'light') {
+  return themeMode === 'dark' ? <Moon className="size-6" /> : <Sun className="size-6" />;
 }
 
 /** Toggles between light and dark theme. Must render under ThemeProvider. */
@@ -15,30 +15,36 @@ export function ThemeModeToggle() {
   const { theme, setTheme } = useTheme();
   const themeMode = theme === 'light' ? 'light' : 'dark';
 
+  const iconClassName = cn(
+    'rounded-none text-muted-foreground',
+    themeMode === 'dark' && 'hover:text-foreground/90',
+  );
+
   if (!isHydrated) {
     return (
-      <button
+      <Button
         type="button"
+        variant="plain"
+        size="icon-lg"
         aria-hidden
         disabled
-        className={cn(siteHeaderIconButtonClassName, 'opacity-0')}
+        className={cn(iconClassName, 'opacity-0 disabled:opacity-0')}
       >
-        {getStateAwareIcon(themeMode)}
-      </button>
+        {themeModeIcon(themeMode)}
+      </Button>
     );
   }
 
   return (
-    <button
+    <Button
       type="button"
+      variant="plain"
+      size="icon-lg"
       aria-label={themeMode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
       onClick={() => setTheme(themeMode === 'dark' ? 'light' : 'dark')}
-      className={cn(
-        siteHeaderIconButtonClassName,
-        themeMode === 'dark' ? 'hover:text-foreground/90' : 'hover:text-foreground',
-      )}
+      className={iconClassName}
     >
-      {getStateAwareIcon(themeMode)}
-    </button>
+      {themeModeIcon(themeMode)}
+    </Button>
   );
 }
