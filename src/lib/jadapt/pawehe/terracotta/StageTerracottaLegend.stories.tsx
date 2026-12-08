@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ComponentType } from 'react';
 
+import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { createNumberFormatter } from '@/lib/playfair/format/spec/createNumberFormatter';
 import { DEMO_TERRACOTTA_COLORMAP } from '@/lib/portolano/shared/storybook/demoTerracottaRaster';
+import { isStoryMapDemoOriginConfigured } from '@/lib/portolano/shared/storybook/storyMapDemoOrigin';
 
 import { StageTerracottaLegend } from './StageTerracottaLegend';
 
@@ -18,21 +20,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/**
- * Stretch ramp from the live colormap endpoint (needs ARM_MAP_DEMO_ORIGIN).
- */
+/** Stretch ramp from the live colormap endpoint (needs ARM_MAP_DEMO_ORIGIN). */
 export const Stretch = {
-  render: () => (
-    <div className="w-56">
-      <StageTerracottaLegend
-        title="Population"
-        colormapUrl="/api/colormap"
-        scheme={DEMO_TERRACOTTA_COLORMAP.scheme}
-        range={DEMO_TERRACOTTA_COLORMAP.range}
-        formatValue={formatCount}
-      />
-    </div>
-  ),
+  render: () =>
+    isStoryMapDemoOriginConfigured() ? (
+      <div className="w-56">
+        <StageTerracottaLegend
+          title="Population"
+          colormapUrl="/api/colormap"
+          scheme={DEMO_TERRACOTTA_COLORMAP.scheme}
+          range={DEMO_TERRACOTTA_COLORMAP.range}
+          formatValue={formatCount}
+        />
+      </div>
+    ) : (
+      <TypeText as="p" step="body" emphasis="muted">
+        Set ARM_MAP_DEMO_ORIGIN and restart Storybook to load the stretch colormap demo.
+      </TypeText>
+    ),
 } satisfies Story;
 
 /** Explicit class rows — no colormap fetch. */

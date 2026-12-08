@@ -49,8 +49,14 @@ cursor tooltips. Consumed by pawehe recipes and later by product routes.
 
 Storybook from the repo root (`npm run storybook`) — sidebar group `portolano`.
 
-Storybook and product Vite both read `dev-proxy/proxy-table.ts`. MVT / raster /
-terracotta demos need `/api` and `/vector` proxied; with an empty table those
-stories stay blank. Copy an example into `dev-proxy/proxy-table.ts` (e.g.
-`dev-proxy/proxy-table.cloud.example.ts` for Global, or local/hybrid as needed)
-and restart Storybook. That file is local config — do not commit a filled copy.
+Basemap, camera, scatter `DeckLayers`, and choropleth demos are self-contained.
+MVT / raster / terracotta demos — including `DeckLayers` stories that mount
+`TerracottaRasterLayer` or `MvtCircleLayer` — use same-origin `/api/tiles`,
+`/api/colormap`, and `/vector/data`. For `npm run storybook`, set
+`ARM_MAP_DEMO_ORIGIN` to a tile host so Vite proxies those paths; without it,
+`StoryMapDemoGate` shows a short host note instead of a blank map. The proxy
+applies only to the Storybook Vite dev server (not a static `build-storybook`
+preview).
+
+Product `npm run dev` still uses `dev-proxy/proxy-table.ts` for app routes.
+That file is local config — do not commit a filled copy.

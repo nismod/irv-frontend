@@ -12,7 +12,7 @@ import {
   DEMO_MVT_LINE_VIEW,
 } from '@/lib/portolano/shared/storybook/demoMvtLines';
 import { storyBasemap } from '@/lib/portolano/shared/storybook/storyBasemap';
-import { StoryMapHost } from '@/lib/portolano/shared/storybook/StoryMapHost';
+import { StoryMapDemoGate } from '@/lib/portolano/shared/storybook/StoryMapDemoGate';
 
 const PLAYGROUND_MAP_HEIGHT_PX = 520;
 
@@ -45,7 +45,7 @@ function MvtLinePlayground() {
         <span>Selection: {selection ? `${selection.layerId} / ${selection.featureId}` : '—'}</span>
       </div>
 
-      <StoryMapHost heightPx={PLAYGROUND_MAP_HEIGHT_PX}>
+      <StoryMapDemoGate heightPx={PLAYGROUND_MAP_HEIGHT_PX} needsTileProxy>
         <BaseMap mapStyle={LIGHT_BASEMAP.style} {...DEMO_MVT_LINE_VIEW}>
           <DeckLayers
             beforeId={LIGHT_BASEMAP.deckBeforeId}
@@ -70,7 +70,7 @@ function MvtLinePlayground() {
             />
           </DeckLayers>
         </BaseMap>
-      </StoryMapHost>
+      </StoryMapDemoGate>
     </div>
   );
 }

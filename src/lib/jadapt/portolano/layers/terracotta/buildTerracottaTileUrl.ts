@@ -30,14 +30,3 @@ export function buildTerracottaTileUrl({
   const path = datasetPath.replace(/^\//, '');
   return `${origin}/${path}/{z}/{x}/{y}.png?${params.toString()}`;
 }
-
-/**
- * Expand `{z}/{x}/{y}` in a Terracotta tile template.
- * Used for paint-readiness probes — not for Deck tile loading.
- */
-export function expandTerracottaTileUrl(template: string, z: number, x: number, y: number): string {
-  return template
-    .replaceAll('{z}', String(z))
-    .replaceAll('{x}', String(x))
-    .replaceAll('{y}', String(y));
-}

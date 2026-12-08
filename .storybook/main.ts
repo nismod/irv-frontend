@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import { mergeConfig } from 'vite';
 
-import { devProxy } from '../dev-proxy/proxy-table.ts';
+const mapDemoOrigin = process.env.ARM_MAP_DEMO_ORIGIN?.trim() || '';
 
 /**
  * Prebundle packages that Storybook Vite otherwise resolves inconsistently
@@ -77,12 +77,30 @@ const config: StorybookConfig = {
       optimizeDeps: {
         include: [...storybookOptimizeDeps],
       },
-      // Storybook Vite does not use `vite.config.ts` `server.proxy`.
-      // Reuse the product proxy table so island demos keep the same development
-      // upstream for `/api/tiles`, `/api/colormap`, and `/vector/data`.
-      server: {
-        proxy: devProxy,
+      define: {
+        'process.env.ARM_MAP_DEMO_ORIGIN': JSON.stringify(mapDemoOrigin),
       },
+      // Storybook Vite does not use `vite.config.ts` `server.proxy`.
+      // Tile demos proxy only when `ARM_MAP_DEMO_ORIGIN` is set (product
+      // `npm run dev` still uses `dev-proxy/proxy-table.ts`).
+      server: mapDemoOrigin
+        ? {
+            proxy: {
+              '/api/tiles': {
+                target: mapDemoOrigin,
+                changeOrigin: true,
+              },
+              '/api/colormap': {
+                target: mapDemoOrigin,
+                changeOrigin: true,
+              },
+              '/vector/data': {
+                target: mapDemoOrigin,
+                changeOrigin: true,
+              },
+            },
+          }
+        : {},
     });
   },
   typescript: {

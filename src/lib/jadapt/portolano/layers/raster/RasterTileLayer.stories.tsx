@@ -12,7 +12,7 @@ import {
 } from '@/lib/portolano/shared/storybook/demoTerracottaRaster';
 import { rasterPickReadout } from '@/lib/portolano/shared/storybook/rasterPickReadout';
 import { storyBasemap } from '@/lib/portolano/shared/storybook/storyBasemap';
-import { StoryMapHost } from '@/lib/portolano/shared/storybook/StoryMapHost';
+import { StoryMapDemoGate } from '@/lib/portolano/shared/storybook/StoryMapDemoGate';
 
 const PLAYGROUND_MAP_HEIGHT_PX = 520;
 
@@ -42,7 +42,7 @@ function RasterTilePlayground() {
         <span>{visible ? rasterPickReadout(picks) : 'Hidden'}</span>
       </div>
 
-      <StoryMapHost heightPx={PLAYGROUND_MAP_HEIGHT_PX}>
+      <StoryMapDemoGate heightPx={PLAYGROUND_MAP_HEIGHT_PX} needsTileProxy>
         <BaseMap mapStyle={LIGHT_BASEMAP.style} {...DEMO_TERRACOTTA_VIEW}>
           <DeckLayers
             beforeId={LIGHT_BASEMAP.deckBeforeId}
@@ -52,7 +52,7 @@ function RasterTilePlayground() {
             <RasterTileLayer {...STORY_LAYER} visible={visible} />
           </DeckLayers>
         </BaseMap>
-      </StoryMapHost>
+      </StoryMapDemoGate>
     </div>
   );
 }

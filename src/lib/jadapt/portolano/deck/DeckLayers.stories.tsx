@@ -25,6 +25,7 @@ import {
 } from '@/lib/portolano/shared/storybook/demoTerracottaRaster';
 import { rasterPickReadout } from '@/lib/portolano/shared/storybook/rasterPickReadout';
 import { storyBasemap } from '@/lib/portolano/shared/storybook/storyBasemap';
+import { StoryMapDemoGate } from '@/lib/portolano/shared/storybook/StoryMapDemoGate';
 import { StoryMapHost } from '@/lib/portolano/shared/storybook/StoryMapHost';
 
 const PLAYGROUND_MAP_HEIGHT_PX = 520;
@@ -186,7 +187,7 @@ function StackedHoverDemo() {
         <span>{stackedHoverReadout(hits, rasterVisible, circlesVisible)}</span>
       </div>
 
-      <StoryMapHost heightPx={PLAYGROUND_MAP_HEIGHT_PX}>
+      <StoryMapDemoGate heightPx={PLAYGROUND_MAP_HEIGHT_PX} needsTileProxy>
         <BaseMap mapStyle={STORY_MAP_STYLE} {...DEMO_MVT_CIRCLE_VIEW}>
           <DeckLayers
             beforeId={STORY_DECK_BEFORE_ID}
@@ -206,7 +207,7 @@ function StackedHoverDemo() {
             />
           </DeckLayers>
         </BaseMap>
-      </StoryMapHost>
+      </StoryMapDemoGate>
     </div>
   );
 }
@@ -222,7 +223,7 @@ function ExclusiveClickDemo() {
         </span>
       </div>
 
-      <StoryMapHost heightPx={PLAYGROUND_MAP_HEIGHT_PX}>
+      <StoryMapDemoGate heightPx={PLAYGROUND_MAP_HEIGHT_PX} needsTileProxy>
         <BaseMap mapStyle={STORY_MAP_STYLE} {...DEMO_MVT_CIRCLE_VIEW}>
           <DeckLayers
             beforeId={STORY_DECK_BEFORE_ID}
@@ -233,7 +234,7 @@ function ExclusiveClickDemo() {
             <MvtCircleLayer {...STACK_CIRCLES} />
           </DeckLayers>
         </BaseMap>
-      </StoryMapHost>
+      </StoryMapDemoGate>
     </div>
   );
 }

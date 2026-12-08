@@ -57,3 +57,6 @@ mukhda ← portolano
 ## Develop
 
 Review in Storybook (`pawehe` sidebar group): `npm run storybook`
+
+`StageTerracottaLegend` Stretch needs `ARM_MAP_DEMO_ORIGIN` (same tile proxy as
+portolano).
