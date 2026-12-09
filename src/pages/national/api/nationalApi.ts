@@ -1,9 +1,18 @@
 /**
- * Browser calls the national API origin directly.
- * Set `VITE_NATIONAL_API_URL` (no trailing slash).
+ * National metrics API origin (no trailing slash).
+ *
+ * Default is same-origin `/national-api` — Vite `dev-proxy/proxy-table` (and
+ * prod reverse-proxy) forward that prefix. Cloud/prod rewrite to `/api` so
+ * paths like `/metrics/...` match the shared IRV host. Prefix avoids colliding
+ * with the SPA `/metrics` (GDL) route. Set absolute `VITE_NATIONAL_API_URL` to
+ * bypass the proxy for one-off host swaps.
  */
 export function nationalApiOrigin(): string {
-  return (import.meta.env.VITE_NATIONAL_API_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '');
+  const configured = import.meta.env.VITE_NATIONAL_API_URL?.replace(/\/$/, '');
+  if (configured) {
+    return configured;
+  }
+  return '/national-api';
 }
 
 /**

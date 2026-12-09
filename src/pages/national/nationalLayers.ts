@@ -1,10 +1,20 @@
+import { useCallback } from 'react';
+
 import { createLayersSessionParamDef } from '@/lib/pawehe/session/layersParam';
 import {
   createExactlyOnePerFamilyLayerPolicy,
   createMultiSelectLayerPolicy,
 } from '@/lib/pawehe/session/layerVisibilityPolicy';
+import { useRouteSessionParam } from '@/lib/pawehe/session/routeSessionParamAtoms';
+import { useVisibleLayers } from '@/lib/pawehe/session/useVisibleLayers';
 
-import { NATIONAL_DRAWER_IDS, type NationalDrawerId } from '@/pages/national/nationalDrawers';
+import {
+  NATIONAL_DRAWER_IDS,
+  NATIONAL_SCOPE,
+  nationalDrawerParam,
+  type NationalDrawerId,
+} from '@/pages/national/nationalDrawers';
+import { useNationalFigureMode } from '@/pages/national/shared/profile/nationalFigureScope';
 
 /** Ids for the national layer cards. */
 export const NATIONAL_LAYER_IDS = {
@@ -145,3 +155,60 @@ export const nationalLayerVisibilityPolicy = createExactlyOnePerFamilyLayerPolic
 export const nationalLayersParam = createLayersSessionParamDef({
   normalize: (layers) => nationalLayerVisibilityPolicy.normalize(layers),
 });
+
+/**
+ * True when this id is the live overlay fill. Overview is always false.
+ * The `layers` list still remembers per-family selection for the next visit;
+ * it does not mean fetch now.
+ */
+export function nationalFillQueryEnabled(
+  drawer: NationalDrawerId,
+  layers: readonly string[],
+  layerId: NationalLayerId,
+): boolean {
+  return resolveNationalActiveLayer(drawer, layers) === layerId;
+}
+
+/**
+ * Fill network for the active overlay layer only.
+ * Overview has none. Inactive cards in the same drawer wait until selected.
+ */
+export function useNationalFillQueryEnabled(layerId: NationalLayerId): boolean {
+  const [drawer] = useRouteSessionParam(NATIONAL_SCOPE, nationalDrawerParam);
+  const [layers] = useRouteSessionParam(NATIONAL_SCOPE, nationalLayersParam);
+
+  return nationalFillQueryEnabled(drawer, layers, layerId);
+}
+
+/**
+ * Choropleth / ranking series fetch gate.
+ * Overview (`NationalFigureScope mode="country"`) always fetches so Top 10
+ * works without the map layer on. Map Detail still requires the layer visible.
+ */
+export function useNationalLayerSeriesEnabled(layerId: NationalLayerId): boolean {
+  const figureMode = useNationalFigureMode();
+  const mapVisible = useNationalFillQueryEnabled(layerId);
+  return figureMode === 'country' || mapVisible;
+}
+
+/**
+ * Whether one national layer id is in the visible list.
+ * `onVisibleChange(false)` does not hide the card — the policy keeps exactly one on.
+ */
+export function useNationalLayerVisibility(layerId: NationalLayerId) {
+  const { layers, setVisible } = useVisibleLayers(
+    NATIONAL_SCOPE,
+    nationalLayersParam,
+    nationalLayerVisibilityPolicy,
+  );
+  const visible = layers.includes(layerId);
+
+  const onVisibleChange = useCallback(
+    (open: boolean) => {
+      setVisible(layerId, open);
+    },
+    [layerId, setVisible],
+  );
+
+  return { visible, onVisibleChange };
+}

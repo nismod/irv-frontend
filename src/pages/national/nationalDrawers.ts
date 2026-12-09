@@ -33,7 +33,10 @@ export const nationalDrawerLabels: Record<NationalDrawerId, string> = {
   'adaptation-outcomes': 'Adaptation Outcomes',
 };
 
-/** Short drawer blurbs until overlay metric panels mount. */
+/**
+ * Short overlay blurbs for drawers without a dedicated panel yet.
+ * Hazard uses `HAZARD_DRAWER_DESCRIPTION` from HazardPanelCopy instead.
+ */
 export const nationalOverlayDescriptions: Record<
   Exclude<NationalDrawerId, 'overview'>,
   DrawerDescriptionContent

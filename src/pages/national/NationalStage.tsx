@@ -1,12 +1,14 @@
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { DrawerHeader } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/drawer/DrawerHeader';
 import { DrawerPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/drawer/DrawerPanel';
+import { OpaquePaneHeader } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/opaque/OpaquePaneHeader';
 import {
   choroplethHoverModule,
   choroplethHoverTitle,
   StageChoroplethLayer,
+  StageChoroplethLegend,
   StageSelectionCallout,
   useStageChoropleth,
 } from '@/lib/pawehe/choropleth/StageChoropleth';
@@ -37,7 +39,14 @@ import {
   NATIONAL_GEOGRAPHY_LAYER_ID,
   useNationalGeography,
 } from '@/pages/national/boundaries/useNationalGeography';
-import { nationalQueryPendingFromResult } from '@/pages/national/loading/nationalQueryPending';
+import { HazardPanel } from '@/pages/national/hazard/HazardPanel';
+import { HAZARD_DRAWER_DESCRIPTION } from '@/pages/national/hazard/HazardPanelCopy';
+import { nationalLayerBusy } from '@/pages/national/loading/nationalLayerBusy';
+import { nationalLayerError } from '@/pages/national/loading/nationalLayerError';
+import {
+  isNationalQueryPending,
+  nationalQueryPendingFromResult,
+} from '@/pages/national/loading/nationalQueryPending';
 import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
 import {
   NATIONAL_SCOPE,
@@ -50,18 +59,29 @@ import {
 import { NationalGeographyFields } from '@/pages/national/NationalGeographyFields';
 import {
   NATIONAL_ISO3_FOCUS,
+  NATIONAL_ISO3_LABELS,
   NATIONAL_MAX_ZOOM,
   NATIONAL_MIN_ZOOM,
   NATIONAL_OPENING_MIN_ZOOM,
   type NationalIso3,
 } from '@/pages/national/nationalIso3';
 import { nationalLastIso3Atom } from '@/pages/national/nationalLastIso3Atom';
+import { NATIONAL_LAYER_LABELS } from '@/pages/national/nationalLayerLabels';
+import { nationalLayersParam, resolveNationalActiveLayer } from '@/pages/national/nationalLayers';
 import { nationalRailGroups } from '@/pages/national/nationalRail';
 import {
   NATIONAL_SESSION_PARAMS,
   nationalMountSeeds,
   type NationalSearchParams,
 } from '@/pages/national/nationalSessionSeed';
+import { resolveNationalChoroplethMapReadout } from '@/pages/national/shared/series/nationalChoroplethMapReadout';
+import { nationalChoroplethLegendTitle } from '@/pages/national/shared/series/nationalFillValueDisplay';
+import {
+  NATIONAL_STAGE_LAYERS,
+  nationalStageLayerById,
+  useNationalStageFills,
+  type NationalStageCardChrome,
+} from '@/pages/national/stage/nationalStageLayers';
 
 type NationalStageProps = {
   iso3: NationalIso3;
@@ -70,9 +90,8 @@ type NationalStageProps = {
 };
 
 /**
- * National metrics chrome (shell).
+ * National metrics chrome.
  * `iso3` comes from the page path — session does not own the country.
- * Outline choropleth only until overlay metric fills mount.
  * Present query keys hydrate the app store before the first child read so a
  * map drawer does not paint Overview. Seeding runs in layout effect — never
  * during render — so URL sync is not updated while this component renders.
@@ -91,8 +110,6 @@ export function NationalStage({ iso3, initialSearch }: NationalStageProps) {
     if (!seeds) {
       return;
     }
-    // Seed before paint so the first drawer/map read sees URL session. Must
-    // not run during render (URL sync). Then reveal the stage.
     seedPaweheStore(store, seeds);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot mount gate after store seed
     setReady(true);
@@ -117,14 +134,31 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
   const lastAdminLevelRef = useRef(adminLevel);
   const focus = NATIONAL_ISO3_FOCUS[iso3];
   const [drawer] = useRouteSessionParam(NATIONAL_SCOPE, nationalDrawerParam);
+  const [layers] = useRouteSessionParam(NATIONAL_SCOPE, nationalLayersParam);
+  const activeLayer = resolveNationalActiveLayer(drawer, layers);
+  const stageLayer = nationalStageLayerById(activeLayer);
+  const fills = useNationalStageFills(iso3);
+  const fill = stageLayer ? fills[stageLayer.id] : null;
+  const DetailPanel = stageLayer?.DetailPanel;
   const geography = useNationalGeography(iso3, drawer !== 'overview');
   const selectionFeatureId =
     selection?.layerId === NATIONAL_GEOGRAPHY_LAYER_ID ? selection.featureId : null;
+  const geographyPending = isNationalQueryPending(geography);
+  const geographyError = geography.isError;
   const readiness = useChoroplethReadiness<NationalAdminRow>({
-    fillActive: false,
+    fillActive: fill != null,
     boundaries: geography.boundaries,
     geography: nationalQueryPendingFromResult(geography),
-    fill: null,
+    fill:
+      fill == null
+        ? null
+        : {
+            data: fill.data,
+            scale: fill.scale,
+            formatValue: fill.formatValue,
+            noDataLabel: fill.noDataLabel,
+            ...nationalQueryPendingFromResult(fill),
+          },
     outlineRows: geography.outlineRows,
     holdKey: `${iso3}:${adminLevel}`,
   });
@@ -143,6 +177,42 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
     scaleStatus: readiness.scaleStatus,
     selectionFeatureId,
   });
+  const layerBusy = (layerId: string, metricsPending: boolean) =>
+    nationalLayerBusy({
+      layerVisible: layers.includes(layerId),
+      isActiveFill: activeLayer === layerId,
+      geographyPending,
+      metricsPending,
+    });
+  const layerError = (layerId: string, metricsError: boolean) =>
+    nationalLayerError({
+      layerVisible: layers.includes(layerId),
+      isActiveFill: activeLayer === layerId,
+      geographyError,
+      metricsError,
+    });
+  const chrome = useMemo(() => {
+    const next: NationalStageCardChrome = {};
+    for (const layer of NATIONAL_STAGE_LAYERS) {
+      const layerFill = fills[layer.id];
+      const isActive = activeLayer === layer.id;
+      next[layer.id] = {
+        legend: isActive ? (
+          <StageChoroplethLegend
+            model={choropleth}
+            title={nationalChoroplethLegendTitle(
+              layerFill.sliceLabel,
+              layerFill.mapLegendUnit ?? layerFill.sizeLegendLabel,
+            )}
+          />
+        ) : null,
+        busy: layerBusy(layer.id, isNationalQueryPending(layerFill)),
+        error: layerError(layer.id, layerFill.isError),
+      };
+    }
+    return next;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- layerBusy/layerError close over geography + layers
+  }, [activeLayer, choropleth, fills, geographyError, geographyPending, layers]);
 
   useEffect(() => {
     if (lastIso3 !== iso3) {
@@ -167,6 +237,8 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
     lastAdminLevelRef.current = adminLevel;
     clearDashboardSelection(NATIONAL_SCOPE);
   }, [adminLevel, clearDashboardSelection]);
+
+  const stageLayerLabel = stageLayer != null ? NATIONAL_LAYER_LABELS[stageLayer.id] : undefined;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -209,7 +281,22 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
           <StageHoverTooltip
             scope={NATIONAL_SCOPE}
             title={choroplethHoverTitle(choropleth)}
-            modules={[choroplethHoverModule(choropleth)]}
+            modules={[
+              choroplethHoverModule(
+                choropleth,
+                fill != null
+                  ? {
+                      readoutForDatum: (row) =>
+                        resolveNationalChoroplethMapReadout(
+                          fill,
+                          nationalAdminRowId(row),
+                          nationalAdminRowValue(row),
+                          'hover',
+                        ),
+                    }
+                  : undefined,
+              ),
+            ]}
           />
         }
         topRight={
@@ -217,17 +304,57 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
             model={choropleth}
             title={nationalAdminRowName}
             onClose={clearSelection}
+            readout={
+              fill != null
+                ? (row) =>
+                    resolveNationalChoroplethMapReadout(
+                      fill,
+                      nationalAdminRowId(row),
+                      nationalAdminRowValue(row),
+                      'callout',
+                    )
+                : undefined
+            }
           />
         }
-        drawer={({ activeDrawer }) => <NationalDrawer iso3={iso3} drawer={activeDrawer} />}
+        drawer={({ activeDrawer }) => (
+          <NationalDrawer iso3={iso3} drawer={activeDrawer} chrome={chrome} />
+        )}
+        opaqueHeader={
+          stageLayer != null && stageLayerLabel != null ? (
+            <OpaquePaneHeader title={`${NATIONAL_ISO3_LABELS[iso3]}: ${stageLayerLabel}`} />
+          ) : undefined
+        }
+        opaque={DetailPanel != null ? <DetailPanel iso3={iso3} /> : undefined}
       />
     </div>
   );
 }
 
-function NationalDrawer({ iso3, drawer }: { iso3: NationalIso3; drawer: NationalDrawerId }) {
+function NationalDrawer({
+  iso3,
+  drawer,
+  chrome,
+}: {
+  iso3: NationalIso3;
+  drawer: NationalDrawerId;
+  chrome: NationalStageCardChrome;
+}) {
   if (drawer === 'overview') {
     return null;
+  }
+
+  if (drawer === 'hazard') {
+    return (
+      <>
+        <DrawerHeader title={nationalDrawerLabels.hazard} description={HAZARD_DRAWER_DESCRIPTION}>
+          <NationalGeographyFields iso3={iso3} />
+        </DrawerHeader>
+        <DrawerPanel>
+          <HazardPanel chrome={chrome} />
+        </DrawerPanel>
+      </>
+    );
   }
 
   return (
