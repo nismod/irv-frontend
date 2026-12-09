@@ -1,0 +1,20 @@
+import { useQuery } from '@tanstack/react-query';
+
+import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
+import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import { fetchCapitalStockProfile } from '@/pages/national/exposure/capital-stock/fetchCapitalStock';
+import type { NationalIso3 } from '@/pages/national/nationalIso3';
+
+/**
+ * Absolute capital stock profile for one admin unit (country ISO3 or pin).
+ * Independent of map sector — detail-pane only.
+ * Uses `NATIONAL_QUERY_CACHE` only so a pin change does not flash another place.
+ */
+export function useCapitalStockProfile(iso3: NationalIso3, admId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: nationalQueryKeys.exposureCapitalStockProfile(iso3, admId),
+    queryFn: ({ signal }) => fetchCapitalStockProfile(iso3, admId, signal),
+    enabled,
+    ...NATIONAL_QUERY_CACHE,
+  });
+}

@@ -35,7 +35,8 @@ export const nationalDrawerLabels: Record<NationalDrawerId, string> = {
 
 /**
  * Short overlay blurbs for drawers without a dedicated panel yet.
- * Hazard uses `HAZARD_DRAWER_DESCRIPTION` from HazardPanelCopy instead.
+ * Hazard / Exposure use full blurbs from HazardPanelCopy / ExposurePanelCopy
+ * when those panels are mounted in NationalStage.
  */
 export const nationalOverlayDescriptions: Record<
   Exclude<NationalDrawerId, 'overview'>,

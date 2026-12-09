@@ -1,12 +1,23 @@
+import { CAPITAL_STOCK_TITLE } from '@/pages/national/exposure/capital-stock/capitalStockCopy';
+import { EDUCATIONAL_FACILITIES_TITLE } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesCopy';
+import { HEALTHCARE_FACILITIES_TITLE } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesCopy';
+import { POPULATION_TITLE } from '@/pages/national/exposure/population/populationCopy';
+import { POWER_TITLE } from '@/pages/national/exposure/power/powerCopy';
+import { RAIL_TITLE } from '@/pages/national/exposure/rail/railCopy';
+import { ROADS_TITLE } from '@/pages/national/exposure/roads/roadsCopy';
 import { RIVER_FLOODING_TITLE } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
 import { TROPICAL_CYCLONE_WIND_TITLE } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
 
-/**
- * Layer id → card title for registered stage layers.
- * Expand as more drawers mount.
- */
+/** Layer id → card title for registered stage layers. */
 export const NATIONAL_LAYER_LABELS: Partial<Record<NationalLayerId, string>> = {
   [NATIONAL_LAYER_IDS.riverFlooding]: RIVER_FLOODING_TITLE,
   [NATIONAL_LAYER_IDS.tropicalCycloneWind]: TROPICAL_CYCLONE_WIND_TITLE,
+  [NATIONAL_LAYER_IDS.population]: POPULATION_TITLE,
+  [NATIONAL_LAYER_IDS.capitalStock]: CAPITAL_STOCK_TITLE,
+  [NATIONAL_LAYER_IDS.roads]: ROADS_TITLE,
+  [NATIONAL_LAYER_IDS.rail]: RAIL_TITLE,
+  [NATIONAL_LAYER_IDS.power]: POWER_TITLE,
+  [NATIONAL_LAYER_IDS.healthcareFacilities]: HEALTHCARE_FACILITIES_TITLE,
+  [NATIONAL_LAYER_IDS.educationalFacilities]: EDUCATIONAL_FACILITIES_TITLE,
 };

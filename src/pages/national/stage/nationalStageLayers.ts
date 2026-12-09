@@ -3,6 +3,21 @@ import type { ComponentType, ReactNode } from 'react';
 import type { ContinuousColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import { CapitalStockDetailPanel } from '@/pages/national/exposure/capital-stock/CapitalStockDetailPanel';
+import { useCapitalStockFill } from '@/pages/national/exposure/capital-stock/useCapitalStockFill';
+import { EducationalFacilitiesDetailPanel } from '@/pages/national/exposure/educational-facilities/EducationalFacilitiesDetailPanel';
+import {
+  useEducationalFacilitiesFill,
+  useHealthcareFacilitiesFill,
+} from '@/pages/national/exposure/facility/useFacilityFill';
+import { HealthcareFacilitiesDetailPanel } from '@/pages/national/exposure/healthcare-facilities/HealthcareFacilitiesDetailPanel';
+import { usePowerFill, useRailFill } from '@/pages/national/exposure/network/useNetworkFill';
+import { PopulationDetailPanel } from '@/pages/national/exposure/population/PopulationDetailPanel';
+import { usePopulationFill } from '@/pages/national/exposure/population/usePopulationFill';
+import { PowerDetailPanel } from '@/pages/national/exposure/power/PowerDetailPanel';
+import { RailDetailPanel } from '@/pages/national/exposure/rail/RailDetailPanel';
+import { RoadsDetailPanel } from '@/pages/national/exposure/roads/RoadsDetailPanel';
+import { useRoadsFill } from '@/pages/national/exposure/roads/useRoadsFill';
 import { RiverFloodingDetailPanel } from '@/pages/national/hazard/river-flooding/RiverFloodingDetailPanel';
 import { useRiverFloodingFill } from '@/pages/national/hazard/river-flooding/useRiverFloodingFill';
 import { TropicalCycloneWindDetailPanel } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindDetailPanel';
@@ -15,7 +30,15 @@ import type { NationalFillValueDisplay } from '@/pages/national/shared/series/na
 
 /** Overlay layer that paints a choropleth and an opaque pane. */
 export type NationalStageLayerId =
-  typeof NATIONAL_LAYER_IDS.riverFlooding | typeof NATIONAL_LAYER_IDS.tropicalCycloneWind;
+  | typeof NATIONAL_LAYER_IDS.riverFlooding
+  | typeof NATIONAL_LAYER_IDS.tropicalCycloneWind
+  | typeof NATIONAL_LAYER_IDS.population
+  | typeof NATIONAL_LAYER_IDS.capitalStock
+  | typeof NATIONAL_LAYER_IDS.roads
+  | typeof NATIONAL_LAYER_IDS.rail
+  | typeof NATIONAL_LAYER_IDS.power
+  | typeof NATIONAL_LAYER_IDS.healthcareFacilities
+  | typeof NATIONAL_LAYER_IDS.educationalFacilities;
 
 /**
  * Choropleth encoding the stage reads from every overlay fill.
@@ -51,10 +74,7 @@ export type NationalLayerCardChrome = {
 /** Card chrome keyed by overlay layer id. */
 export type NationalStageCardChrome = Partial<Record<NationalLayerId, NationalLayerCardChrome>>;
 
-/**
- * Overlay layers that paint a map fill and an opaque pane.
- * Grows per drawer bite — Hazard only for now.
- */
+/** Overlay layers that paint a map fill and an opaque pane. */
 export const NATIONAL_STAGE_LAYERS: readonly NationalStageLayer[] = [
   {
     id: NATIONAL_LAYER_IDS.riverFlooding,
@@ -65,6 +85,41 @@ export const NATIONAL_STAGE_LAYERS: readonly NationalStageLayer[] = [
     id: NATIONAL_LAYER_IDS.tropicalCycloneWind,
     useFill: useTropicalCycloneWindFill,
     DetailPanel: TropicalCycloneWindDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.population,
+    useFill: usePopulationFill,
+    DetailPanel: PopulationDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.capitalStock,
+    useFill: useCapitalStockFill,
+    DetailPanel: CapitalStockDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.roads,
+    useFill: useRoadsFill,
+    DetailPanel: RoadsDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.rail,
+    useFill: useRailFill,
+    DetailPanel: RailDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.power,
+    useFill: usePowerFill,
+    DetailPanel: PowerDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.healthcareFacilities,
+    useFill: useHealthcareFacilitiesFill,
+    DetailPanel: HealthcareFacilitiesDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.educationalFacilities,
+    useFill: useEducationalFacilitiesFill,
+    DetailPanel: EducationalFacilitiesDetailPanel,
   },
 ];
 

@@ -39,6 +39,8 @@ import {
   NATIONAL_GEOGRAPHY_LAYER_ID,
   useNationalGeography,
 } from '@/pages/national/boundaries/useNationalGeography';
+import { ExposurePanel } from '@/pages/national/exposure/ExposurePanel';
+import { EXPOSURE_DRAWER_DESCRIPTION } from '@/pages/national/exposure/ExposurePanelCopy';
 import { HazardPanel } from '@/pages/national/hazard/HazardPanel';
 import { HAZARD_DRAWER_DESCRIPTION } from '@/pages/national/hazard/HazardPanelCopy';
 import { nationalLayerBusy } from '@/pages/national/loading/nationalLayerBusy';
@@ -344,28 +346,25 @@ function NationalDrawer({
     return null;
   }
 
-  if (drawer === 'hazard') {
-    return (
-      <>
-        <DrawerHeader title={nationalDrawerLabels.hazard} description={HAZARD_DRAWER_DESCRIPTION}>
-          <NationalGeographyFields iso3={iso3} />
-        </DrawerHeader>
-        <DrawerPanel>
-          <HazardPanel chrome={chrome} />
-        </DrawerPanel>
-      </>
-    );
-  }
+  const description =
+    drawer === 'hazard'
+      ? HAZARD_DRAWER_DESCRIPTION
+      : drawer === 'exposure'
+        ? EXPOSURE_DRAWER_DESCRIPTION
+        : nationalOverlayDescriptions[drawer];
+  const panel =
+    drawer === 'hazard' ? (
+      <HazardPanel chrome={chrome} />
+    ) : drawer === 'exposure' ? (
+      <ExposurePanel chrome={chrome} />
+    ) : null;
 
   return (
     <>
-      <DrawerHeader
-        title={nationalDrawerLabels[drawer]}
-        description={nationalOverlayDescriptions[drawer]}
-      >
+      <DrawerHeader title={nationalDrawerLabels[drawer]} description={description}>
         <NationalGeographyFields iso3={iso3} />
       </DrawerHeader>
-      <DrawerPanel />
+      <DrawerPanel>{panel}</DrawerPanel>
     </>
   );
 }
