@@ -14,7 +14,12 @@ import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { AbsolutePercentageMode } from '@/pages/national/shared/controls/absolutePercentage';
 import type { CapitalStockSector } from '@/pages/national/shared/controls/capitalStockSectors';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
+import type { FacilityType } from '@/pages/national/shared/controls/facilityType';
 import type { RoadClass } from '@/pages/national/shared/controls/roadClass';
+import type { TravelMode } from '@/pages/national/shared/controls/travelMode';
+import type { WealthGroup } from '@/pages/national/shared/controls/wealthGroups';
+import type { AccessibilitySeriesMetric } from '@/pages/national/vulnerability/accessibility/accessibilityCopy';
+import type { RwiMeasure } from '@/pages/national/vulnerability/relative-wealth-index/relativeWealthIndexCopy';
 
 /**
  * TanStack query keys for national fetches.
@@ -165,4 +170,79 @@ export const nationalQueryKeys = {
       returnPeriodYears,
       displayMode,
     ] as const,
+  vulnerabilityRelativeWealthIndex: (
+    iso3: NationalIso3,
+    adminLevel: NationalAdminLevel,
+    measure: RwiMeasure,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'vulnerability',
+      'relative-wealth-index',
+      iso3,
+      adminLevel,
+      measure,
+    ] as const,
+  /** Both RWI measures for one ``adm_id`` (country ISO3 or pin). */
+  vulnerabilityRelativeWealthIndexProfile: (iso3: NationalIso3, admId: string) =>
+    [
+      'national',
+      'metrics',
+      'vulnerability',
+      'relative-wealth-index',
+      'profile',
+      iso3,
+      admId,
+    ] as const,
+  vulnerabilityWealthDistribution: (
+    iso3: NationalIso3,
+    adminLevel: NationalAdminLevel,
+    wealthGroup: WealthGroup,
+    displayMode: AbsolutePercentageMode,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'vulnerability',
+      'wealth-distribution',
+      iso3,
+      adminLevel,
+      wealthGroup,
+      displayMode,
+    ] as const,
+  /** Absolute counts for every wealth group on one ``adm_id``. */
+  vulnerabilityWealthDistributionProfile: (iso3: NationalIso3, admId: string) =>
+    [
+      'national',
+      'metrics',
+      'vulnerability',
+      'wealth-distribution',
+      'profile',
+      iso3,
+      admId,
+    ] as const,
+  vulnerabilityAccessibility: (
+    iso3: NationalIso3,
+    adminLevel: NationalAdminLevel,
+    facility: FacilityType,
+    mode: TravelMode,
+    demographicGroup: DemographicGroup,
+    metric: AccessibilitySeriesMetric,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'vulnerability',
+      'accessibility',
+      iso3,
+      adminLevel,
+      facility,
+      mode,
+      demographicGroup,
+      metric,
+    ] as const,
+  /** Facility × mode × group bag of all five metrics for one place. */
+  vulnerabilityAccessibilityProfile: (iso3: NationalIso3, admId: string) =>
+    ['national', 'metrics', 'vulnerability', 'accessibility', 'profile', iso3, admId] as const,
 };

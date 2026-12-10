@@ -8,6 +8,9 @@ import { ROADS_TITLE } from '@/pages/national/exposure/roads/roadsCopy';
 import { RIVER_FLOODING_TITLE } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
 import { TROPICAL_CYCLONE_WIND_TITLE } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
+import { ACCESSIBILITY_TITLE } from '@/pages/national/vulnerability/accessibility/accessibilityCopy';
+import { RELATIVE_WEALTH_INDEX_TITLE } from '@/pages/national/vulnerability/relative-wealth-index/relativeWealthIndexCopy';
+import { WEALTH_DISTRIBUTION_TITLE } from '@/pages/national/vulnerability/wealth-distribution/wealthDistributionCopy';
 
 /** Layer id → card title for registered stage layers. */
 export const NATIONAL_LAYER_LABELS: Partial<Record<NationalLayerId, string>> = {
@@ -20,4 +23,7 @@ export const NATIONAL_LAYER_LABELS: Partial<Record<NationalLayerId, string>> = {
   [NATIONAL_LAYER_IDS.power]: POWER_TITLE,
   [NATIONAL_LAYER_IDS.healthcareFacilities]: HEALTHCARE_FACILITIES_TITLE,
   [NATIONAL_LAYER_IDS.educationalFacilities]: EDUCATIONAL_FACILITIES_TITLE,
+  [NATIONAL_LAYER_IDS.relativeWealthIndex]: RELATIVE_WEALTH_INDEX_TITLE,
+  [NATIONAL_LAYER_IDS.wealthDistribution]: WEALTH_DISTRIBUTION_TITLE,
+  [NATIONAL_LAYER_IDS.accessibility]: ACCESSIBILITY_TITLE,
 };

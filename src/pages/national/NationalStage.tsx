@@ -84,6 +84,8 @@ import {
   useNationalStageFills,
   type NationalStageCardChrome,
 } from '@/pages/national/stage/nationalStageLayers';
+import { VulnerabilityPanel } from '@/pages/national/vulnerability/VulnerabilityPanel';
+import { VULNERABILITY_DRAWER_DESCRIPTION } from '@/pages/national/vulnerability/VulnerabilityPanelCopy';
 
 type NationalStageProps = {
   iso3: NationalIso3;
@@ -351,12 +353,16 @@ function NationalDrawer({
       ? HAZARD_DRAWER_DESCRIPTION
       : drawer === 'exposure'
         ? EXPOSURE_DRAWER_DESCRIPTION
-        : nationalOverlayDescriptions[drawer];
+        : drawer === 'vulnerability'
+          ? VULNERABILITY_DRAWER_DESCRIPTION
+          : nationalOverlayDescriptions[drawer];
   const panel =
     drawer === 'hazard' ? (
       <HazardPanel chrome={chrome} />
     ) : drawer === 'exposure' ? (
       <ExposurePanel chrome={chrome} />
+    ) : drawer === 'vulnerability' ? (
+      <VulnerabilityPanel chrome={chrome} />
     ) : null;
 
   return (

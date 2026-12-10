@@ -27,6 +27,12 @@ import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
 import type { NationalFillSizeDualReadout } from '@/pages/national/shared/series/nationalFillCaptions';
 import type { NationalFillValueDisplay } from '@/pages/national/shared/series/nationalFillValueDisplay';
+import { AccessibilityDetailPanel } from '@/pages/national/vulnerability/accessibility/AccessibilityDetailPanel';
+import { useAccessibilityFill } from '@/pages/national/vulnerability/accessibility/useAccessibilityFill';
+import { RelativeWealthIndexDetailPanel } from '@/pages/national/vulnerability/relative-wealth-index/RelativeWealthIndexDetailPanel';
+import { useRelativeWealthIndexFill } from '@/pages/national/vulnerability/relative-wealth-index/useRelativeWealthIndexFill';
+import { useWealthDistributionFill } from '@/pages/national/vulnerability/wealth-distribution/useWealthDistributionFill';
+import { WealthDistributionDetailPanel } from '@/pages/national/vulnerability/wealth-distribution/WealthDistributionDetailPanel';
 
 /** Overlay layer that paints a choropleth and an opaque pane. */
 export type NationalStageLayerId =
@@ -38,7 +44,10 @@ export type NationalStageLayerId =
   | typeof NATIONAL_LAYER_IDS.rail
   | typeof NATIONAL_LAYER_IDS.power
   | typeof NATIONAL_LAYER_IDS.healthcareFacilities
-  | typeof NATIONAL_LAYER_IDS.educationalFacilities;
+  | typeof NATIONAL_LAYER_IDS.educationalFacilities
+  | typeof NATIONAL_LAYER_IDS.relativeWealthIndex
+  | typeof NATIONAL_LAYER_IDS.wealthDistribution
+  | typeof NATIONAL_LAYER_IDS.accessibility;
 
 /**
  * Choropleth encoding the stage reads from every overlay fill.
@@ -120,6 +129,21 @@ export const NATIONAL_STAGE_LAYERS: readonly NationalStageLayer[] = [
     id: NATIONAL_LAYER_IDS.educationalFacilities,
     useFill: useEducationalFacilitiesFill,
     DetailPanel: EducationalFacilitiesDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.relativeWealthIndex,
+    useFill: useRelativeWealthIndexFill,
+    DetailPanel: RelativeWealthIndexDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.wealthDistribution,
+    useFill: useWealthDistributionFill,
+    DetailPanel: WealthDistributionDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.accessibility,
+    useFill: useAccessibilityFill,
+    DetailPanel: AccessibilityDetailPanel,
   },
 ];
 
