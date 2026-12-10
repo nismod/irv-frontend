@@ -8,6 +8,12 @@ import { ROADS_TITLE } from '@/pages/national/exposure/roads/roadsCopy';
 import { RIVER_FLOODING_TITLE } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
 import { TROPICAL_CYCLONE_WIND_TITLE } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
+import { RISK_CAPITAL_STOCK_TITLE } from '@/pages/national/risk/capital-stock/riskCapitalStockCopy';
+import { DIRECT_DAMAGE_TITLE } from '@/pages/national/risk/infrastructure-network/directDamageCopy';
+import { INDIRECT_IMPACTS_TITLE } from '@/pages/national/risk/infrastructure-network/indirectImpactsCopy';
+import { RISK_POPULATION_TITLE } from '@/pages/national/risk/population/riskPopulationCopy';
+import { RISK_ACCESSIBILITY_TITLE } from '@/pages/national/risk/social-infrastructure/riskAccessibilityCopy';
+import { SOCIAL_FACILITIES_TITLE } from '@/pages/national/risk/social-infrastructure/socialFacilitiesCopy';
 import { ACCESSIBILITY_TITLE } from '@/pages/national/vulnerability/accessibility/accessibilityCopy';
 import { RELATIVE_WEALTH_INDEX_TITLE } from '@/pages/national/vulnerability/relative-wealth-index/relativeWealthIndexCopy';
 import { WEALTH_DISTRIBUTION_TITLE } from '@/pages/national/vulnerability/wealth-distribution/wealthDistributionCopy';
@@ -26,4 +32,10 @@ export const NATIONAL_LAYER_LABELS: Partial<Record<NationalLayerId, string>> = {
   [NATIONAL_LAYER_IDS.relativeWealthIndex]: RELATIVE_WEALTH_INDEX_TITLE,
   [NATIONAL_LAYER_IDS.wealthDistribution]: WEALTH_DISTRIBUTION_TITLE,
   [NATIONAL_LAYER_IDS.accessibility]: ACCESSIBILITY_TITLE,
+  [NATIONAL_LAYER_IDS.riskPopulation]: RISK_POPULATION_TITLE,
+  [NATIONAL_LAYER_IDS.riskCapitalStock]: RISK_CAPITAL_STOCK_TITLE,
+  [NATIONAL_LAYER_IDS.directDamage]: DIRECT_DAMAGE_TITLE,
+  [NATIONAL_LAYER_IDS.indirectImpacts]: INDIRECT_IMPACTS_TITLE,
+  [NATIONAL_LAYER_IDS.socialFacilities]: SOCIAL_FACILITIES_TITLE,
+  [NATIONAL_LAYER_IDS.riskAccessibility]: RISK_ACCESSIBILITY_TITLE,
 };

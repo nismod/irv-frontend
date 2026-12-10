@@ -25,6 +25,16 @@ import { useTropicalCycloneWindFill } from '@/pages/national/hazard/tropical-cyc
 import type { NationalQueryPendingInput } from '@/pages/national/loading/nationalQueryPending';
 import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
+import { RiskCapitalStockDetailPanel } from '@/pages/national/risk/capital-stock/RiskCapitalStockDetailPanel';
+import { useRiskCapitalStockFill } from '@/pages/national/risk/capital-stock/useRiskCapitalStockFill';
+import { DirectDamageDetailPanel } from '@/pages/national/risk/infrastructure-network/DirectDamageDetailPanel';
+import { useDirectDamageFill } from '@/pages/national/risk/infrastructure-network/useDirectDamageFill';
+import { RiskPopulationDetailPanel } from '@/pages/national/risk/population/RiskPopulationDetailPanel';
+import { useRiskPopulationFill } from '@/pages/national/risk/population/useRiskPopulationFill';
+import { RiskAccessibilityDetailPanel } from '@/pages/national/risk/social-infrastructure/RiskAccessibilityDetailPanel';
+import { SocialFacilitiesDetailPanel } from '@/pages/national/risk/social-infrastructure/SocialFacilitiesDetailPanel';
+import { useRiskAccessibilityFill } from '@/pages/national/risk/social-infrastructure/useRiskAccessibilityFill';
+import { useSocialFacilitiesFill } from '@/pages/national/risk/social-infrastructure/useSocialFacilitiesFill';
 import type { NationalFillSizeDualReadout } from '@/pages/national/shared/series/nationalFillCaptions';
 import type { NationalFillValueDisplay } from '@/pages/national/shared/series/nationalFillValueDisplay';
 import { AccessibilityDetailPanel } from '@/pages/national/vulnerability/accessibility/AccessibilityDetailPanel';
@@ -47,7 +57,12 @@ export type NationalStageLayerId =
   | typeof NATIONAL_LAYER_IDS.educationalFacilities
   | typeof NATIONAL_LAYER_IDS.relativeWealthIndex
   | typeof NATIONAL_LAYER_IDS.wealthDistribution
-  | typeof NATIONAL_LAYER_IDS.accessibility;
+  | typeof NATIONAL_LAYER_IDS.accessibility
+  | typeof NATIONAL_LAYER_IDS.riskPopulation
+  | typeof NATIONAL_LAYER_IDS.riskCapitalStock
+  | typeof NATIONAL_LAYER_IDS.directDamage
+  | typeof NATIONAL_LAYER_IDS.socialFacilities
+  | typeof NATIONAL_LAYER_IDS.riskAccessibility;
 
 /**
  * Choropleth encoding the stage reads from every overlay fill.
@@ -144,6 +159,31 @@ export const NATIONAL_STAGE_LAYERS: readonly NationalStageLayer[] = [
     id: NATIONAL_LAYER_IDS.accessibility,
     useFill: useAccessibilityFill,
     DetailPanel: AccessibilityDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.riskPopulation,
+    useFill: useRiskPopulationFill,
+    DetailPanel: RiskPopulationDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.riskCapitalStock,
+    useFill: useRiskCapitalStockFill,
+    DetailPanel: RiskCapitalStockDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.directDamage,
+    useFill: useDirectDamageFill,
+    DetailPanel: DirectDamageDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.socialFacilities,
+    useFill: useSocialFacilitiesFill,
+    DetailPanel: SocialFacilitiesDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.riskAccessibility,
+    useFill: useRiskAccessibilityFill,
+    DetailPanel: RiskAccessibilityDetailPanel,
   },
 ];
 

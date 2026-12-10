@@ -76,6 +76,8 @@ import {
   nationalMountSeeds,
   type NationalSearchParams,
 } from '@/pages/national/nationalSessionSeed';
+import { RiskPanel } from '@/pages/national/risk/RiskPanel';
+import { RISK_DRAWER_DESCRIPTION } from '@/pages/national/risk/RiskPanelCopy';
 import { resolveNationalChoroplethMapReadout } from '@/pages/national/shared/series/nationalChoroplethMapReadout';
 import { nationalChoroplethLegendTitle } from '@/pages/national/shared/series/nationalFillValueDisplay';
 import {
@@ -355,7 +357,9 @@ function NationalDrawer({
         ? EXPOSURE_DRAWER_DESCRIPTION
         : drawer === 'vulnerability'
           ? VULNERABILITY_DRAWER_DESCRIPTION
-          : nationalOverlayDescriptions[drawer];
+          : drawer === 'risk'
+            ? RISK_DRAWER_DESCRIPTION
+            : nationalOverlayDescriptions[drawer];
   const panel =
     drawer === 'hazard' ? (
       <HazardPanel chrome={chrome} />
@@ -363,6 +367,8 @@ function NationalDrawer({
       <ExposurePanel chrome={chrome} />
     ) : drawer === 'vulnerability' ? (
       <VulnerabilityPanel chrome={chrome} />
+    ) : drawer === 'risk' ? (
+      <RiskPanel chrome={chrome} />
     ) : null;
 
   return (

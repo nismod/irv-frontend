@@ -14,6 +14,12 @@ export const WEALTH_GROUP_LABEL = 'Wealth Group';
 export const WEALTH_GROUP_INFO =
   'One national wealth quintile, or the combined poorest 40% (Q1 and Q2).';
 
+/**
+ * Profile / scoreboard tip for Poorest 40%.
+ * Same voice as the wealth-group option description.
+ */
+export const WEALTH_BOTTOM_40_INFO = 'Poorest two quintiles (Q1 and Q2).';
+
 export const WEALTH_GROUP_OPTIONS: SelectOption<WealthGroup>[] = [
   {
     value: 'q1',
