@@ -80,6 +80,7 @@ import {
   nationalMountSeeds,
   type NationalSearchParams,
 } from '@/pages/national/nationalSessionSeed';
+import { NationalOverview } from '@/pages/national/overview/NationalOverview';
 import { RiskPanel } from '@/pages/national/risk/RiskPanel';
 import { RISK_DRAWER_DESCRIPTION } from '@/pages/national/risk/RiskPanelCopy';
 import { resolveNationalChoroplethMapReadout } from '@/pages/national/shared/series/nationalChoroplethMapReadout';
@@ -275,11 +276,7 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
         featureSelection
         persistFeaturePaneOpen={false}
         opaquePaneDefaults={{ open: true, heightPx: 400 }}
-        primaryScrollPanel={
-          <div className="flex flex-col gap-(--muk-size-space-base) p-(--muk-size-space-base)">
-            <NationalGeographyFields iso3={iso3} />
-          </div>
-        }
+        primaryScrollPanel={<NationalOverview iso3={iso3} />}
         mapChildren={({ mapChroma }) => (
           <StageChoroplethLayer
             key={`${iso3}-${adminLevel}`}

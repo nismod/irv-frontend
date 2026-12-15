@@ -1,0 +1,36 @@
+/*
+ * National Overview surface chrome (not figure packing — that lives in
+ * mukhda `StageMasonry` via `NationalFigureMosaic`).
+ *
+ * Overview surfaces:
+ * - figure panels: selected-card
+ * - page + chrome + gaps: drawer-header (= sidebar header)
+ * - sections: drawer-surface
+ * Dark only remaps figure panels → sidebar body and sections → selected card.
+ * Page/chrome stay on drawer-header in both themes.
+ */
+
+.national-overview {
+  min-height: 100%;
+  background: var(--muk-drawer-header-bg);
+  --muk-foreground-panel-inset-bg: var(--muk-card-selected-bg);
+}
+
+.national-overview__chrome {
+  background: var(--muk-drawer-header-bg);
+}
+
+.national-overview__section {
+  background: var(--muk-stage-drawer-surface-bg);
+  padding: var(--muk-padding-comfortable);
+  /* Extra bottom so the well matches the visual weight of the title block above. */
+  padding-bottom: var(--muk-size-space-lg);
+}
+
+.dark .national-overview {
+  --muk-foreground-panel-inset-bg: var(--muk-stage-drawer-surface-bg);
+}
+
+.dark .national-overview__section {
+  background: var(--muk-card-selected-bg);
+}
