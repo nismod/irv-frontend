@@ -9,6 +9,9 @@
   /* IRV house nav — deep green bar; white wash for active/hover leaves. */
   --muk-color-shell-navbar-light: #172617;
   --muk-color-navbar-active-light: rgb(255 255 255 / 0.12);
+  /* Top accent stripe on SiteNavBar (house green; not a chart color import). */
+  --muk-color-shell-navbar-accent-light: #59a14f;
+  --muk-size-shell-navbar-accent: 6px;
   --muk-color-foreground-panel-inset-light: oklch(0.96 0 0);
   --muk-size-space-xs: 0.5rem;
   --muk-size-space-sm: 0.75rem;
@@ -126,6 +129,8 @@
   --muk-header-height: var(--muk-size-header-height);
   --muk-shell-navbar-bg: var(--muk-color-shell-navbar-light);
   --muk-navbar-active-bg: var(--muk-color-navbar-active-light);
+  --muk-shell-navbar-accent: var(--muk-color-shell-navbar-accent-light);
+  --muk-shell-navbar-accent-width: var(--muk-size-shell-navbar-accent);
   /*
    * Max width of the chrome inner row (nav brand/links, footer columns).
    * Default `none` = flush full-bleed (map dashboards). Set a length
@@ -245,6 +250,7 @@
   /* ── primitives (dark) ── */
   --muk-color-shell-navbar-dark: oklch(0.145 0 0);
   --muk-color-navbar-active-dark: oklch(0.17764 0 0);
+  --muk-color-shell-navbar-accent-dark: color-mix(in srgb, #59a14f 55%, transparent);
   --muk-color-foreground-panel-inset-dark: oklch(0.17764 0 0);
   --muk-color-chip-border-dark: oklch(0.269 0 0);
   --muk-color-chip-bg-dark: oklch(0.269 0 0 / 0.3);
@@ -266,6 +272,7 @@
   /* ── clients (dark) ── */
   --muk-shell-navbar-bg: var(--muk-color-shell-navbar-dark);
   --muk-navbar-active-bg: var(--muk-color-navbar-active-dark);
+  --muk-shell-navbar-accent: var(--muk-color-shell-navbar-accent-dark);
   --muk-foreground-panel-inset-bg: var(--muk-color-foreground-panel-inset-dark);
   --muk-chip-border: var(--muk-color-chip-border-dark);
   --muk-chip-bg: var(--muk-color-chip-bg-dark);

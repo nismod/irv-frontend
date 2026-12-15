@@ -262,7 +262,7 @@ export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: Si
   return (
     <header
       data-site-header
-      className="sticky top-0 z-50 flex h-(--muk-header-height) w-full shrink-0 items-center border-b border-border bg-(--muk-shell-navbar-bg)"
+      className="sticky top-0 z-50 flex h-(--muk-header-height) w-full shrink-0 items-center border-b border-border border-t-(length:--muk-shell-navbar-accent-width) border-t-(--muk-shell-navbar-accent) bg-(--muk-shell-navbar-bg)"
     >
       <div
         className={cn(
