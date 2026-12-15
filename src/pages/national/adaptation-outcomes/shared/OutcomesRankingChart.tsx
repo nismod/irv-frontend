@@ -107,6 +107,12 @@ export function OutcomesRankingChart({
 
   const geographyPending = isNationalQueryPending(geography);
   const error = fill.isError || geography.isError;
+  // Stable identity for useHeldWhilePending — a fresh `{ ranked, scale }` each
+  // render never settles the immutable bag (infinite setState).
+  const holdValue = useMemo(
+    () => ({ ranked, scale: fill.scale }) satisfies OutcomesRankingHold,
+    [ranked, fill.scale],
+  );
   const hold = useHeldRankingPaint({
     holdKey: rankingMagnitudeHoldKey({
       iso3,
@@ -116,7 +122,7 @@ export function OutcomesRankingChart({
     }),
     isFetching: fill.isFetching || geographyPending,
     isError: error,
-    value: { ranked, scale: fill.scale } satisfies OutcomesRankingHold,
+    value: holdValue,
     isCoherent: (v) => v.scale != null && v.ranked.items.length > 0,
   });
   const busy = hold.busy;

@@ -28,6 +28,11 @@ export type HeldRankingPaint<T> = {
  * `xDomain` also key off the fill scale, include that scale in the held
  * value so axis chrome cannot drift from held bars (e.g. BCR center baseline).
  * Pair array-only holds with {@link rankingChartItems} for cold stubs.
+ *
+ * Composite `value` objects (`{ ranked, scale }`, …) must be referentially
+ * stable across re-renders when content is unchanged — wrap in `useMemo`.
+ * IRV’s immutable hold bag updates during render; a fresh object each pass
+ * never settles.
  */
 export function useHeldRankingPaint<T>({
   holdKey,
