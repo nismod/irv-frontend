@@ -9,21 +9,22 @@ import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 
 import { DOC_NATIONAL_SCOPE_DESCRIPTION, DOC_NATIONAL_SCOPE_HREF } from '@/pages/docs/docCatalogue';
 import { docsKit } from '@/pages/docs/docsKit';
+import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
-/** National methodology scope hub. */
+/** Methodology scope hub (`/docs/national`; UI title from product copy). */
 export function DocsNationalHubPage() {
   const sections = docsKit.getSections('national');
   const tree = docsKit.getDocsNavTree();
   const adjacent = docsAdjacentLinks(tree, DOC_NATIONAL_SCOPE_HREF);
   const trail = docsKit.docsTrail(DOC_NATIONAL_SCOPE_HREF, {
-    currentLabel: 'National',
+    currentLabel: PRODUCT_SURFACE_NAME,
   });
 
   return (
     <DocsProse>
       <div className="flex flex-col gap-(--muk-size-space-md)">
         <DocsTrail items={trail} />
-        <SurfaceTitle level="display">National</SurfaceTitle>
+        <SurfaceTitle level="display">{PRODUCT_SURFACE_NAME}</SurfaceTitle>
         <TypeText as="p" {...siteProseBodyType}>
           {DOC_NATIONAL_SCOPE_DESCRIPTION}
         </TypeText>

@@ -39,15 +39,16 @@ way when they mount.
 
 - Repo-root `.storybook/` — Storybook config and shared story helpers
 - `@/lib/jadapt` — island root (CSS entry and shared assets)
-- `src/pages/site/` — shared island site chrome (theme, nav, wordmark)
-- `src/pages/national/` — National product surface (sibling of the MUI shell)
-- `src/pages/docs/` — National methodology docs under `/docs`
+- `src/pages/site/` — shared island site chrome (theme, nav, wordmark);
+  UI product label is `PRODUCT_SURFACE_NAME` (Metrics; path stays `/national`)
+- `src/pages/national/` — Metrics product surface at `/national` (sibling of the MUI shell)
+- `src/pages/docs/` — methodology docs under `/docs` (scope path `/docs/national`)
 
 ## Usage
 
 - Review kits with `npm run storybook` (sidebar groups: `mukhda`, `playfair`, `portolano`, `pawehe`)
-- Product: open `/national` for the mukhda National shell; `/docs` for
+- Product: open `/national` for the mukhda Metrics shell; `/docs` for
   methodology notes (Map and Home stay on the MUI routes)
-- National API: same-origin `/national-api` via `dev-proxy/proxy-table` (cloud
+- Metrics API: same-origin `/national-api` via `dev-proxy/proxy-table` (cloud
   example rewrites to `/api` on the shared IRV host). Optional absolute
   `VITE_NATIONAL_API_URL` override

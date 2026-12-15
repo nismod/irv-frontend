@@ -11,8 +11,9 @@ import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
 import { DOC_HUB_DESCRIPTION, DOC_NATIONAL_SCOPE_HREF } from '@/pages/docs/docCatalogue';
 import { docsKit } from '@/pages/docs/docsKit';
+import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
-/** Documentation hub — National methodology sections. */
+/** Documentation hub — methodology sections for the island product surface. */
 export function DocsHubPage() {
   const national = docsKit.getSections('national');
   const tree = docsKit.getDocsNavTree();
@@ -31,7 +32,7 @@ export function DocsHubPage() {
               href={DOC_NATIONAL_SCOPE_HREF}
               className={cn(siteFocusRingClassName, 'hover:text-(--muk-text-link-hover-fg)')}
             >
-              National
+              {PRODUCT_SURFACE_NAME}
             </Link>
           </SurfaceTitle>
           <DocsPageList

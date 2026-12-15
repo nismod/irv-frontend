@@ -4,6 +4,8 @@ import { siteFocusRingClassName } from '@/lib/mukhda/components/bespoke/site/chr
 import type { SiteFooterColumn } from '@/lib/mukhda/components/bespoke/site/footer/SiteFooter';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
+import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
+
 /**
  * Footer columns for document-scroll island routes that mount `SiteFooter`.
  * Project strip — not a second primary nav.
@@ -16,7 +18,7 @@ export const DOCS_FOOTER_COLUMNS: readonly SiteFooterColumn[] = [
       { href: '/about', label: 'About' },
       { href: '/articles', label: 'Articles' },
       { href: '/docs', label: 'Documentation' },
-      { href: '/national', label: 'National' },
+      { href: '/national', label: PRODUCT_SURFACE_NAME },
     ],
   },
   {

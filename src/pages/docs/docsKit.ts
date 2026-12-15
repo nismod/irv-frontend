@@ -8,6 +8,7 @@ import {
   DOC_SECTION_COPY,
   DOC_SECTION_ORDER,
 } from '@/pages/docs/docCatalogue';
+import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
 const loadMarkdown = createDocsMarkdownLoaderFromGlob(
   import.meta.glob('../../content/docs/**/*.md', {
@@ -17,8 +18,9 @@ const loadMarkdown = createDocsMarkdownLoaderFromGlob(
 );
 
 /**
- * National methodology docs under `/docs`.
- * Markdown is bundled via Vite glob from `src/content/docs/`.
+ * Methodology docs under `/docs` (scope id `national`; UI label from
+ * `PRODUCT_SURFACE_NAME`). Markdown is bundled via Vite glob from
+ * `src/content/docs/`.
  */
 export const docsKit = createDocsKit({
   hubHref: '/docs',
@@ -27,7 +29,7 @@ export const docsKit = createDocsKit({
   scopes: [
     {
       id: 'national',
-      label: 'National',
+      label: PRODUCT_SURFACE_NAME,
       href: DOC_NATIONAL_SCOPE_HREF,
       description: DOC_NATIONAL_SCOPE_DESCRIPTION,
       sections: DOC_SECTION_ORDER.map((id) => ({

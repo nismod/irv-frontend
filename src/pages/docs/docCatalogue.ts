@@ -22,20 +22,20 @@ import {
   VULNERABILITY_DRAWER_DESCRIPTION,
   VULNERABILITY_DRAWER_TITLE,
 } from '@/pages/national/vulnerability/VulnerabilityPanelCopy';
+import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
 /** Docs root hub blurb — `/docs`. */
-export const DOC_HUB_DESCRIPTION =
-  'Technical documentation of the data and methods used in the National application.';
+export const DOC_HUB_DESCRIPTION = `Technical documentation of the data and methods used in ${PRODUCT_SURFACE_NAME}.`;
 
-/** National scope hub — `/docs/national`. */
+/** Scope hub path — `/docs/national` (id stays national; UI label is product copy). */
 export const DOC_NATIONAL_SCOPE_HREF = '/docs/national';
 
 /**
- * Hub blurb under the National title.
- * National notes cover the full ladder (including risk and adaptation).
+ * Hub blurb under the scope title.
+ * Notes cover the full ladder (including risk and adaptation).
  */
 export const DOC_NATIONAL_SCOPE_DESCRIPTION =
-  'Data and methods for National assessments at country and subnational level, covering hazard, exposure, vulnerability, risk, and adaptation.';
+  'Data and methods for country and subnational assessments covering hazard, exposure, vulnerability, risk, and adaptation.';
 
 /**
  * Methodology sections, in national drawer order.
