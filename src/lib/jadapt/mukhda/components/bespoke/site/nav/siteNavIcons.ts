@@ -1,8 +1,11 @@
 import {
   BookOpen,
   ChartColumn,
+  Database,
   Download,
   Home,
+  Info,
+  Library,
   Map,
   Newspaper,
   type LucideIcon,
@@ -18,6 +21,9 @@ const SITE_NAV_ICONS: Record<SiteNavIconId, LucideIcon> = {
   'book-open': BookOpen,
   newspaper: Newspaper,
   download: Download,
+  info: Info,
+  database: Database,
+  library: Library,
 };
 
 export function resolveSiteNavIcon(icon?: SiteNavIconId) {

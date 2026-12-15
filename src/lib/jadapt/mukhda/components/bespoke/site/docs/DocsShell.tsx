@@ -3,13 +3,13 @@ import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { siteChromeMutedLabelType } from '@/lib/mukhda/components/bespoke/site/chrome/siteChromeType';
+import { docsMobileCatalogueSheetClassName } from '@/lib/mukhda/components/bespoke/site/docs/docsChrome';
 import { DocsNav } from '@/lib/mukhda/components/bespoke/site/docs/DocsNav';
 import {
   docsNavActiveLabel,
   type DocsNavNode,
 } from '@/lib/mukhda/components/bespoke/site/docs/docsNavNode';
 import { docsReadingRowClassName } from '@/lib/mukhda/components/bespoke/site/docs/docsReadingPad';
-import { mobileNavSheetContentClassName } from '@/lib/mukhda/components/bespoke/site/nav/siteNavChrome';
 import { Button } from '@/lib/mukhda/components/shadcn/button';
 import {
   Sheet,
@@ -63,7 +63,7 @@ export function DocsShell({ tree, footer, children }: DocsShellProps) {
             <Menu className="size-5" aria-hidden />
             <span className="sr-only">Open documentation menu</span>
           </SheetTrigger>
-          <SheetContent side="left" className={mobileNavSheetContentClassName}>
+          <SheetContent side="left" className={docsMobileCatalogueSheetClassName}>
             <SheetTitle className="sr-only">Documentation</SheetTitle>
             <DocsNav tree={tree} variant="panel" onNavigate={() => setCatalogueOpen(false)} />
           </SheetContent>

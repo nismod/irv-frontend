@@ -5,8 +5,8 @@ import { ThemeModeToggle } from '@/lib/mukhda/components/bespoke/site/theme/Them
 import { ThemeProvider } from '@/lib/mukhda/components/bespoke/site/theme/ThemeProvider';
 
 import { clearDocumentTheme } from '@/pages/site/clearDocumentTheme';
-import { islandNavLinks } from '@/pages/site/islandNavLinks';
 import { SiteWordmark } from '@/pages/site/SiteWordmark';
+import { useIslandNavLinks } from '@/pages/site/useIslandNavLinks';
 
 import '@/lib/jadapt/jadapt.css';
 
@@ -16,15 +16,18 @@ type IslandSiteProvidersProps = {
 
 /**
  * Shared mukhda site chrome for island routes (`/national`, `/docs`).
- * Clears document theme classes on unmount so MUI routes stay clean.
+ * Nav from `useIslandNavLinks` (Metrics drawer hrefs keep `:iso3`). Clears
+ * document theme on unmount so MUI routes stay clean (legacy `Nav.tsx`
+ * unchanged until chrome unify).
  */
 export function IslandSiteProviders({ children }: IslandSiteProvidersProps) {
   useEffect(() => () => clearDocumentTheme(), []);
+  const navLinks = useIslandNavLinks();
 
   return (
     <ThemeProvider defaultTheme="light" storageKey="gri-theme">
       <SiteLayout
-        navLinks={islandNavLinks}
+        navLinks={navLinks}
         brand={<SiteWordmark />}
         brandHref="/"
         themeToggle={<ThemeModeToggle />}

@@ -1,5 +1,13 @@
 export type SiteNavIconId =
-  'home' | 'map' | 'chart-column' | 'book-open' | 'newspaper' | 'download';
+  | 'home'
+  | 'map'
+  | 'chart-column'
+  | 'book-open'
+  | 'newspaper'
+  | 'download'
+  | 'info'
+  | 'database'
+  | 'library';
 
 /** Primary nav config entry; optional `children` renders as a desktop dropdown and mobile accordion branch. */
 export type SiteNavLink = {
@@ -11,8 +19,9 @@ export type SiteNavLink = {
    */
   pathname: string;
   /**
-   * Click destination when it differs from `pathname`, such as a hash on a
-   * page another item already marks current.
+   * Click destination when it differs from `pathname` — hash, query
+   * (`?drawer=`), or another path. Leaf active matching uses this href’s
+   * path + search (see `isNavLeafActive`).
    */
   href?: string;
   openInNewTab?: boolean;
