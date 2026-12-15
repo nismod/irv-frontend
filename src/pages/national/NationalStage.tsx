@@ -13,6 +13,7 @@ import {
   useStageChoropleth,
 } from '@/lib/pawehe/choropleth/StageChoropleth';
 import { useChoroplethReadiness } from '@/lib/pawehe/choropleth/useChoroplethReadiness';
+import { searchPlaces } from '@/lib/pawehe/geocode/searchPlaces';
 import { StageHoverTooltip } from '@/lib/pawehe/hover/StageHoverTooltip';
 import { clearDashboardCameraAtom } from '@/lib/pawehe/session/dashboardCameraAtoms';
 import { clearDashboardHoverAtom } from '@/lib/pawehe/session/dashboardHoverAtoms';
@@ -273,6 +274,7 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
         groups={nationalRailGroups}
         getCursor={({ isHovering }) => resolveMapCursor(isHovering, 'pointer')}
         additionalAttributions={NATIONAL_GEOBOUNDARIES_ATTRIBUTIONS}
+        searchPlaces={searchPlaces}
         featureSelection
         persistFeaturePaneOpen={false}
         opaquePaneDefaults={{ open: true, heightPx: 400 }}
