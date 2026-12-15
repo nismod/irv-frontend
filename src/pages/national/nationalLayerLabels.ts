@@ -1,3 +1,6 @@
+import { DRY_PROOFING_TITLE } from '@/pages/national/adaptation-outcomes/dry-proofing/dryProofingCopy';
+import { FLOOD_PROTECTION_TITLE } from '@/pages/national/adaptation-outcomes/flood-protection/floodProtectionCopy';
+import { RELOCATION_TITLE } from '@/pages/national/adaptation-outcomes/relocation/relocationCopy';
 import { EXISTING_FLOOD_PROTECTION_TITLE } from '@/pages/national/adaptation-potential/existing-flood-protection/existingFloodProtectionCopy';
 import { MANGROVES_TITLE } from '@/pages/national/adaptation-potential/mangroves/mangrovesCopy';
 import { RIVER_CATCHMENT_RESTORATION_TITLE } from '@/pages/national/adaptation-potential/river-catchment-restoration/riverCatchmentRestorationCopy';
@@ -48,4 +51,7 @@ export const NATIONAL_LAYER_LABELS: Partial<Record<NationalLayerId, string>> = {
   [NATIONAL_LAYER_IDS.riverCatchmentRestoration]: RIVER_CATCHMENT_RESTORATION_TITLE,
   [NATIONAL_LAYER_IDS.existingFloodProtection]: EXISTING_FLOOD_PROTECTION_TITLE,
   [NATIONAL_LAYER_IDS.riverNetworkContext]: RIVER_NETWORK_CONTEXT_TITLE,
+  [NATIONAL_LAYER_IDS.dryProofing]: DRY_PROOFING_TITLE,
+  [NATIONAL_LAYER_IDS.floodProtection]: FLOOD_PROTECTION_TITLE,
+  [NATIONAL_LAYER_IDS.relocation]: RELOCATION_TITLE,
 };

@@ -1,3 +1,6 @@
+import type { OutcomesScenarioDims } from '@/pages/national/adaptation-outcomes/shared/fetchOutcomes';
+import type { OutcomesCardId } from '@/pages/national/adaptation-outcomes/shared/outcomesCard';
+import type { OutcomesSeriesEncoding } from '@/pages/national/adaptation-outcomes/shared/outcomesSeriesEncoding';
 import type { AdaptationMetric } from '@/pages/national/adaptation-potential/adaptation-metric/adaptationMetric';
 import type { ImplementationApproach } from '@/pages/national/adaptation-potential/implementation-approach/implementationApproach';
 import type { ShorelineCondition } from '@/pages/national/adaptation-potential/mangroves/mangrovesCopy';
@@ -589,5 +592,49 @@ export const nationalQueryKeys = {
       'profile',
       iso3,
       admId,
+    ] as const,
+  /**
+   * One adaptation-outcomes published series encoding (plus scenario dims).
+   * Client-derived Metric views (cost / BCR) reuse these keys for the
+   * underlying quantity / avoided series.
+   */
+  outcomesSeries: (
+    card: OutcomesCardId,
+    iso3: NationalIso3,
+    adminLevel: NationalAdminLevel,
+    encoding: OutcomesSeriesEncoding,
+    scenario: OutcomesScenarioDims,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-outcomes',
+      card,
+      iso3,
+      adminLevel,
+      encoding.metric,
+      encoding.statistic,
+      encoding.sector ?? null,
+      encoding.wealthGroup ?? null,
+      scenario.urbanisation ?? null,
+      scenario.designFlood ?? null,
+    ] as const,
+  /** ADM0/unit stacks: cost quantity + economic/social adapted–avoided. */
+  outcomesProfile: (
+    card: OutcomesCardId,
+    iso3: NationalIso3,
+    admId: string,
+    scenario: OutcomesScenarioDims,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-outcomes',
+      card,
+      'profile',
+      iso3,
+      admId,
+      scenario.urbanisation ?? null,
+      scenario.designFlood ?? null,
     ] as const,
 };

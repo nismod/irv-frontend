@@ -2,6 +2,14 @@ import type { ComponentType, ReactNode } from 'react';
 
 import type { ContinuousColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
+import { DryProofingDetailPanel } from '@/pages/national/adaptation-outcomes/dry-proofing/DryProofingDetailPanel';
+import { FloodProtectionDetailPanel } from '@/pages/national/adaptation-outcomes/flood-protection/FloodProtectionDetailPanel';
+import { RelocationDetailPanel } from '@/pages/national/adaptation-outcomes/relocation/RelocationDetailPanel';
+import {
+  useDryProofingFill,
+  useOutcomesFloodProtectionFill,
+  useRelocationFill,
+} from '@/pages/national/adaptation-outcomes/shared/useOutcomesFill';
 import { ExistingFloodProtectionDetailPanel } from '@/pages/national/adaptation-potential/existing-flood-protection/ExistingFloodProtectionDetailPanel';
 import {
   useFloodProtectionFill,
@@ -58,30 +66,14 @@ import { useRelativeWealthIndexFill } from '@/pages/national/vulnerability/relat
 import { useWealthDistributionFill } from '@/pages/national/vulnerability/wealth-distribution/useWealthDistributionFill';
 import { WealthDistributionDetailPanel } from '@/pages/national/vulnerability/wealth-distribution/WealthDistributionDetailPanel';
 
-/** Overlay layer that paints a choropleth and an opaque pane. */
-export type NationalStageLayerId =
-  | typeof NATIONAL_LAYER_IDS.riverFlooding
-  | typeof NATIONAL_LAYER_IDS.tropicalCycloneWind
-  | typeof NATIONAL_LAYER_IDS.population
-  | typeof NATIONAL_LAYER_IDS.capitalStock
-  | typeof NATIONAL_LAYER_IDS.roads
-  | typeof NATIONAL_LAYER_IDS.rail
-  | typeof NATIONAL_LAYER_IDS.power
-  | typeof NATIONAL_LAYER_IDS.healthcareFacilities
-  | typeof NATIONAL_LAYER_IDS.educationalFacilities
-  | typeof NATIONAL_LAYER_IDS.relativeWealthIndex
-  | typeof NATIONAL_LAYER_IDS.wealthDistribution
-  | typeof NATIONAL_LAYER_IDS.accessibility
-  | typeof NATIONAL_LAYER_IDS.riskPopulation
-  | typeof NATIONAL_LAYER_IDS.riskCapitalStock
-  | typeof NATIONAL_LAYER_IDS.directDamage
-  | typeof NATIONAL_LAYER_IDS.socialFacilities
-  | typeof NATIONAL_LAYER_IDS.riskAccessibility
-  | typeof NATIONAL_LAYER_IDS.slopeVegetation
-  | typeof NATIONAL_LAYER_IDS.mangroves
-  | typeof NATIONAL_LAYER_IDS.riverCatchmentRestoration
-  | typeof NATIONAL_LAYER_IDS.existingFloodProtection
-  | typeof NATIONAL_LAYER_IDS.riverNetworkContext;
+/**
+ * Overlay layer that paints a choropleth and an opaque pane.
+ * Excludes Indirect Impacts (card-only placeholder; no fill).
+ */
+export type NationalStageLayerId = Exclude<
+  NationalLayerId,
+  typeof NATIONAL_LAYER_IDS.indirectImpacts
+>;
 
 /**
  * Choropleth encoding the stage reads from every overlay fill.
@@ -228,6 +220,21 @@ export const NATIONAL_STAGE_LAYERS: readonly NationalStageLayer[] = [
     id: NATIONAL_LAYER_IDS.riverNetworkContext,
     useFill: useRiverNetworkFill,
     DetailPanel: RiverNetworkContextDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.dryProofing,
+    useFill: useDryProofingFill,
+    DetailPanel: DryProofingDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.floodProtection,
+    useFill: useOutcomesFloodProtectionFill,
+    DetailPanel: FloodProtectionDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.relocation,
+    useFill: useRelocationFill,
+    DetailPanel: RelocationDetailPanel,
   },
 ];
 

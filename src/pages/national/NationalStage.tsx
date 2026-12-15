@@ -27,6 +27,8 @@ import { PaweheStage } from '@/lib/pawehe/stage/PaweheStage';
 import { resolveMapCursor } from '@/lib/portolano/interaction/resolveMapCursor';
 import type { NullableMapRef } from '@/lib/portolano/shared/mapRefTypes';
 
+import { AdaptationOutcomesPanel } from '@/pages/national/adaptation-outcomes/AdaptationOutcomesPanel';
+import { ADAPTATION_OUTCOMES_DRAWER_DESCRIPTION } from '@/pages/national/adaptation-outcomes/AdaptationOutcomesPanelCopy';
 import { AdaptationPotentialPanel } from '@/pages/national/adaptation-potential/AdaptationPotentialPanel';
 import { ADAPTATION_POTENTIAL_DRAWER_DESCRIPTION } from '@/pages/national/adaptation-potential/AdaptationPotentialPanelCopy';
 import {
@@ -363,7 +365,9 @@ function NationalDrawer({
             ? RISK_DRAWER_DESCRIPTION
             : drawer === 'adaptation-potential'
               ? ADAPTATION_POTENTIAL_DRAWER_DESCRIPTION
-              : nationalOverlayDescriptions[drawer];
+              : drawer === 'adaptation-outcomes'
+                ? ADAPTATION_OUTCOMES_DRAWER_DESCRIPTION
+                : nationalOverlayDescriptions[drawer];
   const panel =
     drawer === 'hazard' ? (
       <HazardPanel chrome={chrome} />
@@ -375,6 +379,8 @@ function NationalDrawer({
       <RiskPanel chrome={chrome} />
     ) : drawer === 'adaptation-potential' ? (
       <AdaptationPotentialPanel chrome={chrome} />
+    ) : drawer === 'adaptation-outcomes' ? (
+      <AdaptationOutcomesPanel chrome={chrome} />
     ) : null;
 
   return (
