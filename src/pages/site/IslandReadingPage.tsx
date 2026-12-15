@@ -13,13 +13,13 @@ import {
 import { SurfaceTitle } from '@/lib/mukhda/components/bespoke/typography/SurfaceTitle';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
-type NationalReadingPageProps = {
+type IslandReadingPageProps = {
   title: string;
   children: ReactNode;
 };
 
-/** Shared reading column under the National site chrome. */
-export function NationalReadingPage({ title, children }: NationalReadingPageProps) {
+/** Reading column under island site chrome (error and simple document pages). */
+export function IslandReadingPage({ title, children }: IslandReadingPageProps) {
   return (
     <div
       className={cn(

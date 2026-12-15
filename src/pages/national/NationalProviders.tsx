@@ -1,39 +1,21 @@
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-import { SiteLayout } from '@/lib/mukhda/components/bespoke/site/SiteLayout';
-import { ThemeModeToggle } from '@/lib/mukhda/components/bespoke/site/theme/ThemeModeToggle';
-import { ThemeProvider } from '@/lib/mukhda/components/bespoke/site/theme/ThemeProvider';
 import { PaweheProvider } from '@/lib/pawehe/session/PaweheProvider';
 
-import { clearDocumentTheme } from './clearDocumentTheme';
-import { nationalNavLinks } from './nationalNavLinks';
-import { SiteWordmark } from './SiteWordmark';
-
-import '@/lib/jadapt/jadapt.css';
+import { IslandSiteProviders } from '@/pages/site/IslandSiteProviders';
 
 type NationalProvidersProps = {
   children: ReactNode;
 };
 
 /**
- * Site chrome for National routes. Clears document theme classes on unmount so
- * legacy shell routes are not left under `html.dark`.
+ * National route chrome: shared island site shell plus Pawehe session for the
+ * stage. Docs omit Pawehe and use {@link IslandSiteProviders} alone.
  */
 export function NationalProviders({ children }: NationalProvidersProps) {
-  useEffect(() => () => clearDocumentTheme(), []);
-
   return (
-    <ThemeProvider defaultTheme="light" storageKey="gri-theme">
-      <PaweheProvider>
-        <SiteLayout
-          navLinks={nationalNavLinks}
-          brand={<SiteWordmark />}
-          brandHref="/"
-          themeToggle={<ThemeModeToggle />}
-        >
-          {children}
-        </SiteLayout>
-      </PaweheProvider>
-    </ThemeProvider>
+    <IslandSiteProviders>
+      <PaweheProvider>{children}</PaweheProvider>
+    </IslandSiteProviders>
   );
 }

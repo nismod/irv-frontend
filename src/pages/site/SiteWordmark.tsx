@@ -1,4 +1,4 @@
-/** Site wordmark. Uses the product brand font from the National layout. */
+/** Site wordmark. Uses the product brand font from the island layout. */
 export function SiteWordmark() {
   return (
     <>

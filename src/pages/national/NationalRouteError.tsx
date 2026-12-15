@@ -4,8 +4,9 @@ import { TextLink } from '@/lib/mukhda/components/bespoke/link/TextLink';
 import { siteProseBodyType } from '@/lib/mukhda/components/bespoke/site/siteReadingType';
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 
+import { IslandReadingPage } from '@/pages/site/IslandReadingPage';
+
 import { NationalProviders } from './NationalProviders';
-import { NationalReadingPage } from './NationalReadingPage';
 
 /** National-branch error UI (site chrome — not the legacy root error route). */
 export function NationalRouteError() {
@@ -16,7 +17,7 @@ export function NationalRouteError() {
 
   return (
     <NationalProviders>
-      <NationalReadingPage title={title}>
+      <IslandReadingPage title={title}>
         <TypeText as="p" {...siteProseBodyType}>
           {detail} Try again from{' '}
           <TextLink href="/" flow="inline" presentation="reading" underline>
@@ -28,7 +29,7 @@ export function NationalRouteError() {
           </TextLink>
           .
         </TypeText>
-      </NationalReadingPage>
+      </IslandReadingPage>
     </NationalProviders>
   );
 }

@@ -1,9 +1,8 @@
 const THEME_CLASSES = ['light', 'dark'] as const;
 
 /**
- * Removes mukhda / next-themes classes from `<html>` so a National visit does
- * not leave `dark` (or `light`) on the document when the user returns to MUI
- * routes that share the same document element.
+ * Removes mukhda theme classes from `<html>` so an island visit does not leave
+ * `dark` (or `light`) on the document when the user returns to MUI routes.
  */
 export function clearDocumentTheme() {
   const root = document.documentElement;

@@ -27,6 +27,8 @@
 @source "./pawehe/**/*.{ts,tsx,css}";
 @source "../../../.storybook/**/*.{ts,tsx}";
 @source "../../pages/national/**/*.{ts,tsx}";
+@source "../../pages/docs/**/*.{ts,tsx}";
+@source "../../pages/site/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
