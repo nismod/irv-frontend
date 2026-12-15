@@ -1,5 +1,9 @@
-import { fetchNationalJson } from '@/pages/national/api/nationalApi';
+import { fetchNationalJson, NationalApiError } from '@/pages/national/api/nationalApi';
 import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import {
+  assembleConcentration,
+  normalizeConcentrationResponse,
+} from '@/pages/national/shared/concentration/assembleConcentration';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';
 
 /**
@@ -50,7 +54,11 @@ export type ConcentrationResponse = {
   adapted: ConcentrationAdapted | null;
 };
 
-/** Country path for baseline (+ optional adapted) concentration. */
+/**
+ * Country path for baseline (+ optional adapted) concentration.
+ * Domain type is unchanged; the wire may be this route or a composed
+ * curves + outcomes-CI fallback inside ``fetchConcentration``.
+ */
 export function concentrationPath(iso3: NationalIso3, query: ConcentrationQuery = {}): string {
   const params = new URLSearchParams({
     hazard: query.hazard ?? CONCENTRATION_BASELINE.hazard,
@@ -72,11 +80,22 @@ export function concentrationPath(iso3: NationalIso3, query: ConcentrationQuery 
 /**
  * Country concentration figure (curve points + CI scalars).
  * The pin does not change this request — always national ADM0.
+ * Prefers ``/metrics/concentration``; on 404 composes curves + outcomes CI.
  */
-export function fetchConcentration(
+export async function fetchConcentration(
   iso3: NationalIso3,
   query: ConcentrationQuery = {},
   signal?: AbortSignal,
 ): Promise<ConcentrationResponse> {
-  return fetchNationalJson<ConcentrationResponse>(concentrationPath(iso3, query), { signal });
+  try {
+    const wire = await fetchNationalJson<ConcentrationResponse>(concentrationPath(iso3, query), {
+      signal,
+    });
+    return normalizeConcentrationResponse(wire);
+  } catch (error) {
+    if (error instanceof NationalApiError && error.status === 404) {
+      return assembleConcentration(iso3, query, signal);
+    }
+    throw error;
+  }
 }

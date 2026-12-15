@@ -54,7 +54,7 @@ export function buildFacilityRateGroupRows(rates: FacilitiesProfileRates): Place
   const rows: PlaceCompositionRow[] = [];
 
   for (const group of FACILITY_RATE_GROUPS) {
-    const value = barMarkValue(rates[group].value);
+    const value = barMarkValue(rates[group]?.value);
     if (value == null) {
       continue;
     }
