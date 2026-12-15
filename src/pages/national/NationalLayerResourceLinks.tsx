@@ -4,7 +4,9 @@ import { useParams } from 'react-router-dom';
 import { LinkRow } from '@/lib/mukhda/components/bespoke/link/LinkRow';
 import { TextLink } from '@/lib/mukhda/components/bespoke/link/TextLink';
 
+import { docPageHref } from '@/pages/docs/docCatalogue';
 import {
+  LAYER_RESOURCE_DOCUMENTATION_LABEL,
   LAYER_RESOURCE_DOWNLOAD_LABEL,
   LAYER_RESOURCE_MAP_LABEL,
 } from '@/pages/national/layerResourceCopy';
@@ -24,8 +26,10 @@ type NationalLayerResourceLinksProps = {
 };
 
 /**
- * Resource row for a national layer: optional Map, then Download.
- * Documentation links wait until IRV has methodology pages.
+ * Resource row for a national layer: optional Map, then Download and
+ * Documentation. Download is the published metrics CSV for the path country
+ * (`/national/[iso3]`) and the map admin level. Documentation opens that
+ * layer’s methodology page in a new tab.
  */
 export function NationalLayerResourceLinks({ layerId, mapHref }: NationalLayerResourceLinksProps) {
   const { iso3: rawIso3 } = useParams();
@@ -50,6 +54,9 @@ export function NationalLayerResourceLinks({ layerId, mapHref }: NationalLayerRe
           {LAYER_RESOURCE_DOWNLOAD_LABEL}
         </TextLink>
       )}
+      <TextLink href={docPageHref(layerId)} openInNewTab>
+        {LAYER_RESOURCE_DOCUMENTATION_LABEL}
+      </TextLink>
     </LinkRow>
   );
 }

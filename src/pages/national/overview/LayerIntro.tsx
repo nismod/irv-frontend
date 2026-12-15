@@ -19,10 +19,10 @@ type LayerIntroProps = {
 };
 
 /**
- * Overview layer block chrome: title, card description, Map / Download.
- * Description is capped at ~65ch for a readable measure; title and links
- * span the column. Map sets `?drawer=` and selects this id in `?layers=`
- * via `nationalLayerOverlayHref`.
+ * Overview layer block chrome: title, card description, Map / Download /
+ * Documentation. Description is capped at ~65ch for a readable measure; title
+ * and links span the column. Map sets `?drawer=` and selects this id in
+ * `?layers=` via `nationalLayerOverlayHref`.
  */
 export function LayerIntro({ title, description, layerId, follow = false }: LayerIntroProps) {
   const { pathname, search } = useLocation();

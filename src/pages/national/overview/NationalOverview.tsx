@@ -12,11 +12,15 @@ import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 import { drawerParamHref } from '@/lib/pawehe/session/drawerParam';
 
+import { docSectionHref } from '@/pages/docs/docCatalogue';
 import { ADAPTATION_OUTCOMES_DRAWER_TITLE } from '@/pages/national/adaptation-outcomes/AdaptationOutcomesPanelCopy';
 import { ADAPTATION_POTENTIAL_DRAWER_TITLE } from '@/pages/national/adaptation-potential/AdaptationPotentialPanelCopy';
 import { EXPOSURE_DRAWER_TITLE } from '@/pages/national/exposure/ExposurePanelCopy';
 import { HAZARD_DRAWER_TITLE } from '@/pages/national/hazard/HazardPanelCopy';
-import { LAYER_RESOURCE_MAP_LABEL } from '@/pages/national/layerResourceCopy';
+import {
+  LAYER_RESOURCE_DOCUMENTATION_LABEL,
+  LAYER_RESOURCE_MAP_LABEL,
+} from '@/pages/national/layerResourceCopy';
 import {
   nationalAdminLevelOptionId,
   parseNationalAdminLevel,
@@ -144,13 +148,15 @@ function useDrawerHref(drawer: Exclude<NationalDrawerId, 'overview'>) {
 }
 
 /**
- * One section. The title is plain text. Map is same-tab overlay.
- * Chart bodies wait until the section is on screen unless `eager`.
+ * One section. The title is plain text. Map is same-tab overlay;
+ * Documentation opens in a new tab. Chart bodies wait until the section is on
+ * screen unless `eager`.
  */
 function OverviewSection({
   id,
   title,
   href,
+  docsHref,
   description,
   eager = false,
   children,
@@ -158,6 +164,7 @@ function OverviewSection({
   id: string;
   title: string;
   href: string;
+  docsHref: string;
   description: string;
   eager?: boolean;
   children: ReactNode;
@@ -187,6 +194,9 @@ function OverviewSection({
       <div className="mt-(--muk-size-space-xs)">
         <LinkRow>
           <TextLink href={href}>{LAYER_RESOURCE_MAP_LABEL}</TextLink>
+          <TextLink href={docsHref} openInNewTab>
+            {LAYER_RESOURCE_DOCUMENTATION_LABEL}
+          </TextLink>
         </LinkRow>
       </div>
       {shown ? (
@@ -303,6 +313,7 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
             id="overview-hazard"
             title={HAZARD_DRAWER_TITLE}
             href={hazardHref}
+            docsHref={docSectionHref('hazard')}
             description={OVERVIEW_HAZARD_DESCRIPTION}
             eager
           >
@@ -312,6 +323,7 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
             id="overview-exposure"
             title={EXPOSURE_DRAWER_TITLE}
             href={exposureHref}
+            docsHref={docSectionHref('exposure')}
             description={OVERVIEW_EXPOSURE_DESCRIPTION}
           >
             <ExposureSection iso3={iso3} />
@@ -320,6 +332,7 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
             id="overview-vulnerability"
             title={VULNERABILITY_DRAWER_TITLE}
             href={vulnerabilityHref}
+            docsHref={docSectionHref('vulnerability')}
             description={OVERVIEW_VULNERABILITY_DESCRIPTION}
           >
             <VulnerabilitySection iso3={iso3} />
@@ -328,6 +341,7 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
             id="overview-risk"
             title={RISK_DRAWER_TITLE}
             href={riskHref}
+            docsHref={docSectionHref('risk')}
             description={OVERVIEW_RISK_DESCRIPTION}
           >
             <RiskSection iso3={iso3} />
@@ -336,6 +350,7 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
             id="overview-adaptation-potential"
             title={ADAPTATION_POTENTIAL_DRAWER_TITLE}
             href={adaptationPotentialHref}
+            docsHref={docSectionHref('adaptation-potential')}
             description={OVERVIEW_ADAPTATION_POTENTIAL_DESCRIPTION}
           >
             <AdaptationPotentialSection iso3={iso3} />
@@ -344,6 +359,7 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
             id="overview-adaptation-outcomes"
             title={ADAPTATION_OUTCOMES_DRAWER_TITLE}
             href={adaptationOutcomesHref}
+            docsHref={docSectionHref('adaptation-outcomes')}
             description={OVERVIEW_ADAPTATION_OUTCOMES_DESCRIPTION}
           >
             <AdaptationOutcomesSection iso3={iso3} />
