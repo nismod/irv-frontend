@@ -1,3 +1,4 @@
+import { ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
@@ -23,7 +24,10 @@ export type { SiteFooterSponsor };
 export type SiteFooterLink = {
   href: string;
   label: string;
-  /** Opens in a new tab when true. */
+  /**
+   * Opens in a new tab when true. Renders a trailing external mark so the
+   * column label stays left-aligned (chrome columns are not TextLink rows).
+   */
   external?: boolean;
 };
 
@@ -121,8 +125,14 @@ function FooterLink({ link }: { link: SiteFooterLink }) {
 
   if (link.external) {
     return (
-      <a href={link.href} className={className} target="_blank" rel="noreferrer noopener">
+      <a
+        href={link.href}
+        className={cn(className, 'inline-flex items-center gap-[0.2em]')}
+        target="_blank"
+        rel="noreferrer noopener"
+      >
         {link.label}
+        <ExternalLink aria-hidden className="size-3.5 shrink-0" />
       </a>
     );
   }
