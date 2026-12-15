@@ -1,3 +1,8 @@
+import { EXISTING_FLOOD_PROTECTION_TITLE } from '@/pages/national/adaptation-potential/existing-flood-protection/existingFloodProtectionCopy';
+import { MANGROVES_TITLE } from '@/pages/national/adaptation-potential/mangroves/mangrovesCopy';
+import { RIVER_CATCHMENT_RESTORATION_TITLE } from '@/pages/national/adaptation-potential/river-catchment-restoration/riverCatchmentRestorationCopy';
+import { RIVER_NETWORK_CONTEXT_TITLE } from '@/pages/national/adaptation-potential/river-network-context/riverNetworkContextCopy';
+import { SLOPE_VEGETATION_TITLE } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationCopy';
 import { CAPITAL_STOCK_TITLE } from '@/pages/national/exposure/capital-stock/capitalStockCopy';
 import { EDUCATIONAL_FACILITIES_TITLE } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesCopy';
 import { HEALTHCARE_FACILITIES_TITLE } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesCopy';
@@ -38,4 +43,9 @@ export const NATIONAL_LAYER_LABELS: Partial<Record<NationalLayerId, string>> = {
   [NATIONAL_LAYER_IDS.indirectImpacts]: INDIRECT_IMPACTS_TITLE,
   [NATIONAL_LAYER_IDS.socialFacilities]: SOCIAL_FACILITIES_TITLE,
   [NATIONAL_LAYER_IDS.riskAccessibility]: RISK_ACCESSIBILITY_TITLE,
+  [NATIONAL_LAYER_IDS.slopeVegetation]: SLOPE_VEGETATION_TITLE,
+  [NATIONAL_LAYER_IDS.mangroves]: MANGROVES_TITLE,
+  [NATIONAL_LAYER_IDS.riverCatchmentRestoration]: RIVER_CATCHMENT_RESTORATION_TITLE,
+  [NATIONAL_LAYER_IDS.existingFloodProtection]: EXISTING_FLOOD_PROTECTION_TITLE,
+  [NATIONAL_LAYER_IDS.riverNetworkContext]: RIVER_NETWORK_CONTEXT_TITLE,
 };

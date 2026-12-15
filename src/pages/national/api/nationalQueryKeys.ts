@@ -1,3 +1,9 @@
+import type { AdaptationMetric } from '@/pages/national/adaptation-potential/adaptation-metric/adaptationMetric';
+import type { ImplementationApproach } from '@/pages/national/adaptation-potential/implementation-approach/implementationApproach';
+import type { ShorelineCondition } from '@/pages/national/adaptation-potential/mangroves/mangrovesCopy';
+import type { NbsCardId } from '@/pages/national/adaptation-potential/nbs/nbsCard';
+import type { UrbanisationClass } from '@/pages/national/adaptation-potential/river-network-context/riverNetworkContextCopy';
+import type { LandUse } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationCopy';
 import type { FacilityCard } from '@/pages/national/exposure/facility/facilityCard';
 import type { FacilityMetric } from '@/pages/national/exposure/facility/facilityMetric';
 import type {
@@ -11,6 +17,7 @@ import type {
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
 import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 import type { CapitalStockRiskMetric } from '@/pages/national/risk/capital-stock/riskCapitalStockCopy';
 import type {
   InfrastructureType,
@@ -475,5 +482,112 @@ export const nationalQueryKeys = {
       adaptedScenario,
       urbanisationThresholdCode,
       designReturnPeriodYears,
+    ] as const,
+  /**
+   * One NBS card encoding. Approach is keyed only for cost; land-use /
+   * shoreline are null for catchment.
+   */
+  nbs: (
+    card: NbsCardId,
+    iso3: NationalIso3,
+    adminLevel: NationalAdminLevel,
+    metric: AdaptationMetric,
+    landUse: LandUse | null,
+    shoreline: ShorelineCondition | null,
+    approach: ImplementationApproach | null,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-potential',
+      card,
+      iso3,
+      adminLevel,
+      metric,
+      landUse,
+      shoreline,
+      approach,
+    ] as const,
+  /**
+   * Profile for one NBS card. Catchment omits class, metric, and approach
+   * (the scoreboard does not depend on them). Slope and Mangroves include
+   * the class that scopes the scoreboard, the measure on the chart, and the
+   * approach when that measure is cost.
+   */
+  nbsProfile: (
+    card: NbsCardId,
+    iso3: NationalIso3,
+    admId: string,
+    metric: AdaptationMetric | null,
+    landUse: LandUse | null,
+    shoreline: ShorelineCondition | null,
+    approach: ImplementationApproach | null,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-potential',
+      card,
+      'profile',
+      iso3,
+      admId,
+      metric,
+      landUse,
+      shoreline,
+      approach,
+    ] as const,
+  /**
+   * Existing flood protection (FLOPROS) — fixed metric
+   * ``protection_standard_mode`` on the server (no metric query param).
+   * Named for the layer id; not Adaptation Outcomes ``floodProtection``.
+   */
+  existingFloodProtection: (iso3: NationalIso3, adminLevel: NationalAdminLevel) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-potential',
+      NATIONAL_LAYER_IDS.existingFloodProtection,
+      iso3,
+      adminLevel,
+    ] as const,
+  /** Thin protection-standard profile for one ``adm_id``. */
+  existingFloodProtectionProfile: (iso3: NationalIso3, admId: string) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-potential',
+      NATIONAL_LAYER_IDS.existingFloodProtection,
+      'profile',
+      iso3,
+      admId,
+    ] as const,
+  /** River length for one urbanisation class (fixed metric ``river_length``). */
+  riverNetwork: (
+    iso3: NationalIso3,
+    adminLevel: NationalAdminLevel,
+    urbanisation: UrbanisationClass,
+  ) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-potential',
+      NATIONAL_LAYER_IDS.riverNetworkContext,
+      iso3,
+      adminLevel,
+      urbanisation,
+    ] as const,
+  /**
+   * Every urbanisation class on one admin unit. The class dropdown is not
+   * part of the key.
+   */
+  riverNetworkProfile: (iso3: NationalIso3, admId: string) =>
+    [
+      'national',
+      'metrics',
+      'adaptation-potential',
+      NATIONAL_LAYER_IDS.riverNetworkContext,
+      'profile',
+      iso3,
+      admId,
     ] as const,
 };

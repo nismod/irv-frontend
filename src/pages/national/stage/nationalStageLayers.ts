@@ -2,6 +2,20 @@ import type { ComponentType, ReactNode } from 'react';
 
 import type { ContinuousColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
+import { ExistingFloodProtectionDetailPanel } from '@/pages/national/adaptation-potential/existing-flood-protection/ExistingFloodProtectionDetailPanel';
+import {
+  useFloodProtectionFill,
+  useRiverNetworkFill,
+} from '@/pages/national/adaptation-potential/flood/useFloodFill';
+import { MangrovesDetailPanel } from '@/pages/national/adaptation-potential/mangroves/MangrovesDetailPanel';
+import {
+  useMangrovesFill,
+  useRiverCatchmentFill,
+  useSlopeVegetationFill,
+} from '@/pages/national/adaptation-potential/nbs/useNbsFill';
+import { RiverCatchmentRestorationDetailPanel } from '@/pages/national/adaptation-potential/river-catchment-restoration/RiverCatchmentRestorationDetailPanel';
+import { RiverNetworkContextDetailPanel } from '@/pages/national/adaptation-potential/river-network-context/RiverNetworkContextDetailPanel';
+import { SlopeVegetationDetailPanel } from '@/pages/national/adaptation-potential/slope-vegetation/SlopeVegetationDetailPanel';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
 import { CapitalStockDetailPanel } from '@/pages/national/exposure/capital-stock/CapitalStockDetailPanel';
 import { useCapitalStockFill } from '@/pages/national/exposure/capital-stock/useCapitalStockFill';
@@ -62,7 +76,12 @@ export type NationalStageLayerId =
   | typeof NATIONAL_LAYER_IDS.riskCapitalStock
   | typeof NATIONAL_LAYER_IDS.directDamage
   | typeof NATIONAL_LAYER_IDS.socialFacilities
-  | typeof NATIONAL_LAYER_IDS.riskAccessibility;
+  | typeof NATIONAL_LAYER_IDS.riskAccessibility
+  | typeof NATIONAL_LAYER_IDS.slopeVegetation
+  | typeof NATIONAL_LAYER_IDS.mangroves
+  | typeof NATIONAL_LAYER_IDS.riverCatchmentRestoration
+  | typeof NATIONAL_LAYER_IDS.existingFloodProtection
+  | typeof NATIONAL_LAYER_IDS.riverNetworkContext;
 
 /**
  * Choropleth encoding the stage reads from every overlay fill.
@@ -184,6 +203,31 @@ export const NATIONAL_STAGE_LAYERS: readonly NationalStageLayer[] = [
     id: NATIONAL_LAYER_IDS.riskAccessibility,
     useFill: useRiskAccessibilityFill,
     DetailPanel: RiskAccessibilityDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.slopeVegetation,
+    useFill: useSlopeVegetationFill,
+    DetailPanel: SlopeVegetationDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.mangroves,
+    useFill: useMangrovesFill,
+    DetailPanel: MangrovesDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.riverCatchmentRestoration,
+    useFill: useRiverCatchmentFill,
+    DetailPanel: RiverCatchmentRestorationDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.existingFloodProtection,
+    useFill: useFloodProtectionFill,
+    DetailPanel: ExistingFloodProtectionDetailPanel,
+  },
+  {
+    id: NATIONAL_LAYER_IDS.riverNetworkContext,
+    useFill: useRiverNetworkFill,
+    DetailPanel: RiverNetworkContextDetailPanel,
   },
 ];
 
