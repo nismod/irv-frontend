@@ -15,11 +15,12 @@ export const siteNavChildActiveClassName = 'bg-(--muk-navbar-active-bg) text-pri
 
 /**
  * Desktop dropdown leaf on the portaled popover panel (not the green bar).
- * Muted fills match light menus / docs catalogue hover; Base UI `active` →
- * `data-active` marks the current page (pass `active={childActive}`).
+ * Hover/focus and current-page fills use the shared menu-item tokens. Base UI
+ * `active` → `data-active` marks the current page (pass `active={childActive}`).
+ * Selected stays on the active fill under hover and focus.
  */
 export const siteDesktopNavMenuLinkClassName =
-  'rounded-none hover:bg-muted focus:bg-muted data-active:bg-muted/50 data-active:text-foreground';
+  'rounded-none hover:bg-(--muk-menu-item-hover-bg) focus:bg-(--muk-menu-item-hover-bg) data-active:bg-(--muk-menu-item-active-bg) data-active:text-primary data-active:hover:bg-(--muk-menu-item-active-bg) data-active:focus:bg-(--muk-menu-item-active-bg)';
 
 export const mobileNavSheetContentClassName =
   'gap-0 rounded-none p-0 shadow-none w-[20rem] max-w-[85vw] border-border bg-(--muk-shell-navbar-bg) sm:max-w-[20rem] [&_[data-slot=sheet-close]]:rounded-none [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:text-foreground';
@@ -33,7 +34,7 @@ export const mobileNavAccordionContentClassName =
 export function siteDesktopNavTriggerStyle(className?: string) {
   return cn(
     navigationMenuTriggerStyle(),
-    'rounded-none bg-transparent hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent',
+    'rounded-none bg-transparent hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent',
     className,
   );
 }

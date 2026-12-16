@@ -12,6 +12,9 @@
   /* Top accent stripe on SiteNavBar (house green; not a chart color import). */
   --muk-color-shell-navbar-accent-light: #59a14f;
   --muk-size-shell-navbar-accent: 6px;
+  /* Popover / catalogue row washes. Mix with `--foreground` so light and dark follow the surface. */
+  --muk-color-menu-item-hover: color-mix(in oklch, var(--foreground) 5%, transparent);
+  --muk-color-menu-item-active: color-mix(in oklch, var(--foreground) 10%, transparent);
   --muk-color-foreground-panel-inset-light: oklch(0.96 0 0);
   --muk-size-space-xs: 0.5rem;
   --muk-size-space-sm: 0.75rem;
@@ -131,6 +134,8 @@
   --muk-navbar-active-bg: var(--muk-color-navbar-active-light);
   --muk-shell-navbar-accent: var(--muk-color-shell-navbar-accent-light);
   --muk-shell-navbar-accent-width: var(--muk-size-shell-navbar-accent);
+  --muk-menu-item-hover-bg: var(--muk-color-menu-item-hover);
+  --muk-menu-item-active-bg: var(--muk-color-menu-item-active);
   /*
    * Max width of the chrome inner row (nav brand/links, footer columns).
    * Default `none` = flush full-bleed (map dashboards). Set a length
