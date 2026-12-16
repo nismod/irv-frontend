@@ -88,7 +88,7 @@
   --font-ui: var(--font-ui-sans);
   --font-data: var(--font-ui-sans);
   --font-code: var(--font-ui-mono);
-  --font-brand: var(--font-ui-display);
+  --font-brand: var(--font-ui-sans);
   --font-sans: var(--font-ui);
   --font-mono: var(--font-code);
   --font-heading: var(--font-ui-display);

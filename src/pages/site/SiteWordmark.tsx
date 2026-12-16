@@ -1,27 +1,13 @@
-/** Site wordmark. Uses the product brand font from the island layout. */
+/** Site wordmark. Original IRV nav brand type. */
 export function SiteWordmark() {
   return (
     <>
-      <svg
+      <span
         aria-hidden="true"
-        viewBox="0 0 300 36"
-        className="h-7 w-auto shrink-0"
-        fill="currentColor"
+        className="[font-family:var(--font-brand),var(--font-ui),sans-serif] text-[1.5rem] font-semibold leading-none tracking-[-1px]"
       >
-        <text
-          x="0"
-          y="27"
-          className="fill-foreground"
-          style={{
-            fontFamily: 'var(--font-brand), var(--font-ui), sans-serif',
-            fontSize: 28,
-            fontWeight: 800,
-            letterSpacing: 0.6,
-          }}
-        >
-          GRI Risk Viewer
-        </text>
-      </svg>
+        GRI Risk Viewer
+      </span>
       <span className="sr-only">GRI Risk Viewer home</span>
     </>
   );
