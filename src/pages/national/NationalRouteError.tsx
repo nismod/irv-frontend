@@ -6,9 +6,7 @@ import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 
 import { IslandReadingPage } from '@/pages/site/IslandReadingPage';
 
-import { NationalProviders } from './NationalProviders';
-
-/** National-branch error UI (site chrome — not the legacy root error route). */
+/** National-branch error UI. Nav comes from parent {@link AppChromeLayout}. */
 export function NationalRouteError() {
   const error = useRouteError();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
@@ -16,20 +14,18 @@ export function NationalRouteError() {
   const detail = notFound ? 'That address is not available.' : 'This page could not be shown.';
 
   return (
-    <NationalProviders>
-      <IslandReadingPage title={title}>
-        <TypeText as="p" {...siteProseBodyType}>
-          {detail} Try again from{' '}
-          <TextLink href="/" flow="inline" presentation="reading" underline>
-            Home
-          </TextLink>{' '}
-          or{' '}
-          <TextLink href="/view/hazard" flow="inline" presentation="reading" underline>
-            Map
-          </TextLink>
-          .
-        </TypeText>
-      </IslandReadingPage>
-    </NationalProviders>
+    <IslandReadingPage title={title}>
+      <TypeText as="p" {...siteProseBodyType}>
+        {detail} Try again from{' '}
+        <TextLink href="/" flow="inline" presentation="reading" underline>
+          Home
+        </TextLink>{' '}
+        or{' '}
+        <TextLink href="/view/hazard" flow="inline" presentation="reading" underline>
+          Map
+        </TextLink>
+        .
+      </TypeText>
+    </IslandReadingPage>
   );
 }

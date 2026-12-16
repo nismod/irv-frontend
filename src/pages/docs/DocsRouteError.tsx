@@ -7,7 +7,7 @@ import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { DocsProviders } from '@/pages/docs/DocsProviders';
 import { IslandReadingPage } from '@/pages/site/IslandReadingPage';
 
-/** Docs-branch error UI (site chrome — not the legacy root error route). */
+/** Docs-branch error UI. Nav comes from parent {@link AppChromeLayout}. */
 export function DocsRouteError() {
   const error = useRouteError();
   const notFound = isRouteErrorResponse(error) && error.status === 404;

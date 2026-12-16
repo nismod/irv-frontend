@@ -2,7 +2,8 @@ import Error from '@mui/icons-material/Error';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
-import { Outlet, useRouteError } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { Outlet, useLocation, useRouteError } from 'react-router-dom';
 
 import { CustomScrollRestoration } from '@/lib/nav';
 
@@ -10,26 +11,61 @@ import { Nav } from '@/Nav';
 import { globalStyleVariables } from '@/theme';
 
 import { PageFooter } from './PageFooter';
+import { DocumentSiteFooter } from './site/DocumentSiteFooter';
+import { SHOW_LEGACY_MUI_CHROME } from './site/showLegacyMuiChrome';
 
-const RootLayout = ({ children }) => {
+/** Map stage under Root — omit document footer (National is a sibling branch). */
+function isRootStagePath(pathname: string): boolean {
+  return pathname === '/view' || pathname.startsWith('/view/');
+}
+
+function RootLayout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const showDocumentFooter = !SHOW_LEGACY_MUI_CHROME && !isRootStagePath(pathname);
+
+  if (SHOW_LEGACY_MUI_CHROME) {
+    return (
+      <>
+        <Nav height={globalStyleVariables.navbarHeight} />
+        <Box
+          sx={{
+            position: 'absolute',
+            top: globalStyleVariables.navbarHeight,
+            bottom: 0,
+            left: 0,
+            right: 0,
+          }}
+        >
+          {children}
+          <PageFooter />
+        </Box>
+      </>
+    );
+  }
+
   return (
-    <>
-      <Nav height={globalStyleVariables.navbarHeight} />
+    <Box
+      sx={{
+        display: 'flex',
+        flex: 1,
+        flexDirection: 'column',
+        minHeight: 0,
+        position: 'relative',
+      }}
+    >
       <Box
         sx={{
-          position: 'absolute',
-          top: globalStyleVariables.navbarHeight,
-          bottom: 0,
-          left: 0,
-          right: 0,
+          flex: 1,
+          minHeight: 0,
+          position: 'relative',
         }}
       >
         {children}
-        <PageFooter />
       </Box>
-    </>
+      {showDocumentFooter ? <DocumentSiteFooter /> : null}
+    </Box>
   );
-};
+}
 
 export const RootRoute = () => (
   <RootLayout>

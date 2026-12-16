@@ -2,7 +2,7 @@ import { Outlet } from 'react-router-dom';
 
 import { NationalProviders } from './NationalProviders';
 
-/** National route shell: theme, session, and site chrome around the page outlet. */
+/** National route shell: Pawehe session around the page outlet (chrome from AppChromeLayout). */
 export function NationalLayout() {
   return (
     <NationalProviders>
