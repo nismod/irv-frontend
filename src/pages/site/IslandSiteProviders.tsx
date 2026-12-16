@@ -7,6 +7,7 @@ import { SiteWordmark } from '@/pages/site/SiteWordmark';
 import { useIslandNavLinks } from '@/pages/site/useIslandNavLinks';
 
 import '@/lib/jadapt/jadapt.css';
+import '@/pages/site/legacyImgHeight.css';
 
 type IslandSiteProvidersProps = {
   children: ReactNode;
