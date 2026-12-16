@@ -5,7 +5,7 @@ import {
   nationalIso3Href,
   parseNationalIso3,
 } from '@/pages/national/nationalIso3';
-import type { NationalSearchParams } from '@/pages/national/nationalSessionSeed';
+import { nationalSearchParamsFromUrl } from '@/pages/national/nationalSessionSeed';
 import { NationalStage } from '@/pages/national/NationalStage';
 
 /** Country stage route. Invalid or mis-cased ISO3 redirects to a canonical URL. */
@@ -13,7 +13,7 @@ export function NationalIso3Page() {
   const { iso3: raw } = useParams();
   const [searchParams] = useSearchParams();
   const parsed = parseNationalIso3(raw);
-  const search = searchParamsToRecord(searchParams);
+  const search = nationalSearchParamsFromUrl(searchParams);
   const query = searchParams.toString();
 
   if (!parsed) {
@@ -25,15 +25,4 @@ export function NationalIso3Page() {
   }
 
   return <NationalStage iso3={parsed} initialSearch={search} />;
-}
-
-function searchParamsToRecord(searchParams: URLSearchParams): NationalSearchParams {
-  const search: NationalSearchParams = {};
-
-  for (const key of new Set(searchParams.keys())) {
-    const all = searchParams.getAll(key);
-    search[key] = all.length <= 1 ? (all[0] ?? undefined) : all;
-  }
-
-  return search;
 }

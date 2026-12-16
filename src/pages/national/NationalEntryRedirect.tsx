@@ -1,30 +1,35 @@
 import { useAtomValue } from 'jotai';
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { usePaweheStore } from '@/lib/pawehe/session/routeSessionParamAtoms';
 
 import { nationalIso3Href } from '@/pages/national/nationalIso3';
 import { nationalLastIso3Atom } from '@/pages/national/nationalLastIso3Atom';
-import { nationalSessionSearchFromStore } from '@/pages/national/nationalSessionSeed';
+import {
+  nationalEntrySearch,
+  nationalSearchParamsFromUrl,
+} from '@/pages/national/nationalSessionSeed';
 
 /**
  * Bare `/national` → last session ISO3 plus National-scoped query.
- * Shareable URLs are `/national/{iso3}?drawer=&layers=&admin=`. Restores
- * country from `nationalLastIso3Atom` and drawer/layers/admin from the
- * Pawehe store so site-nav round-trips do not land on a queryless URL that
- * live hydrate could treat as Overview. Request query is ignored so other
- * surfaces' overlapping `?drawer=` cannot leak.
+ * Shareable URLs are `/national/{iso3}?drawer=&layers=&admin=`. When the
+ * request has any of those keys, they replace leftover session and the
+ * country URL is serialized from that request. Queryless `/national`
+ * restores leftover drawer/layers/admin so a site-nav round-trip does not
+ * land on a URL that live hydrate would treat as Overview. Unknown query
+ * keys are dropped.
  */
 export function NationalEntryRedirect() {
   const navigate = useNavigate();
   const store = usePaweheStore();
   const iso3 = useAtomValue(nationalLastIso3Atom);
+  const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    const search = nationalSessionSearchFromStore(store);
+    const search = nationalEntrySearch(nationalSearchParamsFromUrl(searchParams), store);
     navigate(nationalIso3Href(iso3, search), { replace: true });
-  }, [iso3, navigate, store]);
+  }, [iso3, navigate, searchParams, store]);
 
   return null;
 }

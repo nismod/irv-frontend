@@ -1,6 +1,7 @@
 import type { PaweheStore } from '@/lib/pawehe/session/paweheStore';
 import {
   getRouteSessionParam,
+  seedPaweheStore,
   type RouteSessionSeed,
 } from '@/lib/pawehe/session/routeSessionParamAtoms';
 import {
@@ -27,9 +28,24 @@ export const NATIONAL_SESSION_PARAMS: readonly RouteSessionParamListItem[] = [
 ];
 
 /**
+ * Request search as a National record. Repeated keys stay arrays so a later
+ * reader can take the first value.
+ */
+export function nationalSearchParamsFromUrl(searchParams: URLSearchParams): NationalSearchParams {
+  const search: NationalSearchParams = {};
+
+  for (const key of new Set(searchParams.keys())) {
+    const all = searchParams.getAll(key);
+    search[key] = all.length <= 1 ? (all[0] ?? undefined) : all;
+  }
+
+  return search;
+}
+
+/**
  * Seeds for the first paint when the request has session keys.
  * Null when those keys are absent — leftover session stays until URL sync
- * or a store-backed entry redirect rewrites the query.
+ * or a queryless entry redirect rewrites the query from the store.
  */
 export function nationalMountSeeds(search: NationalSearchParams): RouteSessionSeed[] | null {
   if (!nationalSearchHasSessionKeys(search)) {
@@ -41,13 +57,28 @@ export function nationalMountSeeds(search: NationalSearchParams): RouteSessionSe
 
 /**
  * Query string for the leftover National session in `store`.
- * Uses National-scoped values only — never request/Global search params —
- * so Global's `?drawer=` cannot leak into `/national/{iso3}`.
+ * Serializes National-scoped values only — never request/Global search
+ * params — so Global's `?drawer=` cannot leak into `/national/{iso3}`.
  */
 export function nationalSessionSearchFromStore(store: PaweheStore): string {
   return buildRouteSessionParamsSearch(NATIONAL_SESSION_PARAMS, (def) =>
     getRouteSessionParam(NATIONAL_SCOPE, def.key, def.defaultValue, store),
   );
+}
+
+/**
+ * Query for `/national` → `/national/{iso3}`.
+ * Present `drawer`, `layers`, or `admin` wins: seed `store` from the request
+ * (absent keys become defaults) and serialize that session. Queryless
+ * requests restore leftover National session. Unknown keys are ignored.
+ */
+export function nationalEntrySearch(search: NationalSearchParams, store: PaweheStore): string {
+  const seeds = nationalMountSeeds(search);
+  if (seeds) {
+    seedPaweheStore(store, seeds);
+  }
+
+  return nationalSessionSearchFromStore(store);
 }
 
 /** True when the request has `drawer`, `layers`, or `admin`. */
