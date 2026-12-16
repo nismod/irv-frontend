@@ -46,7 +46,15 @@ export function createDocsMarkdownLoaderFromGlob(
     }
 
     const pending = loader()
-      .then((markdown) => splitDocTitle(markdown))
+      .then((markdown) => {
+        if (typeof markdown !== 'string') {
+          throw new Error(
+            `Documentation file did not load as text: ${normalized} (got ${typeof markdown}). ` +
+              'Plain .md notes need Vite `?raw` and must not be compiled as MDX.',
+          );
+        }
+        return splitDocTitle(markdown);
+      })
       .catch((error: unknown) => {
         markdownCache.delete(normalized);
         throw error;

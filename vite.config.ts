@@ -25,9 +25,11 @@ const devProxy = proxyTable.devProxy;
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
+    // Articles use `.mdx`. Methodology docs are plain `.md` loaded with `?raw`
+    // for react-markdown — do not compile those as MDX.
     {
       enforce: 'pre',
-      ...mdx({}),
+      ...mdx({ include: /\.mdx$/ }),
     },
     react(),
     // Processes island CSS (`jadapt.css`) when something imports it.
