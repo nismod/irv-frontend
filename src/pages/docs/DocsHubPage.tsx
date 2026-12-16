@@ -9,15 +9,14 @@ import { SurfaceTitle } from '@/lib/mukhda/components/bespoke/typography/Surface
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
-import { DOC_HUB_DESCRIPTION, DOC_NATIONAL_SCOPE_HREF } from '@/pages/docs/docCatalogue';
+import { DOC_HUB_DESCRIPTION } from '@/pages/docs/docCatalogue';
 import { docsKit } from '@/pages/docs/docsKit';
-import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
-/** Documentation hub — methodology sections for the island product surface. */
+/** Documentation hub — Guide and Metrics scopes. */
 export function DocsHubPage() {
-  const national = docsKit.getSections('national');
+  const scopes = docsKit.getScopes();
   const tree = docsKit.getDocsNavTree();
-  const adjacent = docsAdjacentLinks(tree, '/docs');
+  const adjacent = docsAdjacentLinks(tree, docsKit.hubHref);
 
   return (
     <DocsProse>
@@ -26,22 +25,24 @@ export function DocsHubPage() {
         <TypeText as="p" {...siteProseBodyType}>
           {DOC_HUB_DESCRIPTION}
         </TypeText>
-        <section className="flex flex-col items-start gap-(--muk-size-space-xs)">
-          <SurfaceTitle level="primary" as="h2">
-            <Link
-              href={DOC_NATIONAL_SCOPE_HREF}
-              className={cn(siteFocusRingClassName, 'hover:text-(--muk-text-link-hover-fg)')}
-            >
-              {PRODUCT_SURFACE_NAME}
-            </Link>
-          </SurfaceTitle>
-          <DocsPageList
-            pages={national.map((section) => ({
-              href: section.href,
-              title: section.title,
-            }))}
-          />
-        </section>
+        {scopes.map((scope) => (
+          <section key={scope.id} className="flex flex-col items-start gap-(--muk-size-space-xs)">
+            <SurfaceTitle level="primary" as="h2">
+              <Link
+                href={scope.href}
+                className={cn(siteFocusRingClassName, 'hover:text-(--muk-text-link-hover-fg)')}
+              >
+                {scope.label}
+              </Link>
+            </SurfaceTitle>
+            <DocsPageList
+              pages={scope.sections.map((section) => ({
+                href: section.href,
+                title: section.title,
+              }))}
+            />
+          </section>
+        ))}
       </div>
       <DocsPager prev={adjacent.prev} next={adjacent.next} />
     </DocsProse>

@@ -18,7 +18,12 @@ export type DocsPageDef = {
   hasMarkdown?: boolean;
 };
 
-/** One section hub with child pages. */
+/**
+ * One section in the catalogue.
+ * An empty `pages` list is a leaf article at the section URL. Markdown then
+ * lives at `{section}.md` or `{scope}/{section}.md`.
+ * A non-empty `pages` list is a section hub with child articles.
+ */
 export type DocsSectionDef = {
   id: string;
   title: string;
@@ -29,7 +34,8 @@ export type DocsSectionDef = {
 
 /**
  * Optional URL prefix above sections (e.g. `/docs/national`).
- * File paths mirror the URL after the hub: `{scope}/{section}/{page}.md`.
+ * Nested articles: `{scope}/{section}/{page}.md`.
+ * Leaf sections: `{scope}/{section}.md`.
  */
 export type DocsScopeDef = {
   id: string;
@@ -42,7 +48,8 @@ export type DocsScopeDef = {
 
 /**
  * Loads a docs markdown file by relative kit path
- * (`{section}/{page}.md` or `{scope}/{section}/{page}.md`).
+ * (`{section}.md`, `{section}/{page}.md`, `{scope}/{section}.md`, or
+ * `{scope}/{section}/{page}.md`).
  * Apps inject this — typically via `createDocsMarkdownLoaderFromGlob`.
  */
 export type DocsMarkdownLoader = (relativePath: string) => Promise<DocSource>;
@@ -62,13 +69,19 @@ export type DocsKitHubConfig = {
   loadMarkdown: DocsMarkdownLoader;
 };
 
-/** Unscoped tree: `/docs/{section}/{page}`. */
+/**
+ * Unscoped tree: `/docs/{section}/{page}`, or `/docs/{section}` when the
+ * section has no child pages.
+ */
 export type DocsKitUnscopedConfig = DocsKitHubConfig & {
   sections: readonly DocsSectionDef[];
   scopes?: never;
 };
 
-/** Scoped tree: `/docs/{scope}/{section}/{page}`. */
+/**
+ * Scoped tree: `/docs/{scope}/{section}/{page}`, or `/docs/{scope}/{section}`
+ * when the section has no child pages.
+ */
 export type DocsKitScopedConfig = DocsKitHubConfig & {
   scopes: readonly DocsScopeDef[];
   sections?: never;
@@ -105,9 +118,15 @@ export type LoadedDocScope = {
   sections: LoadedDocSection[];
 };
 
-/** Coordinates for a leaf page inside the kit. */
+/** Coordinates for a nested article inside the kit. */
 export type DocsPageRef = {
   scopeId?: string;
   section: string;
   page: string;
+};
+
+/** Coordinates for a leaf section article inside the kit. */
+export type DocsSectionRef = {
+  scopeId?: string;
+  section: string;
 };

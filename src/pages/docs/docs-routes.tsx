@@ -1,5 +1,46 @@
 import type { RouteObject } from 'react-router';
 
+function docsScopeRoute(path: string): RouteObject {
+  return {
+    path,
+    children: [
+      {
+        index: true,
+        lazy: async () => {
+          const { DocsScopeHubPage } = await import('./DocsScopeHubPage');
+          const { docsScopeHubLoader } = await import('./docsScopeHubLoader');
+          return {
+            Component: DocsScopeHubPage,
+            loader: docsScopeHubLoader,
+          };
+        },
+      },
+      {
+        path: ':section/:page',
+        lazy: async () => {
+          const { DocsArticlePage } = await import('./DocsArticlePage');
+          const { docsArticleLoader } = await import('./docsArticleLoader');
+          return {
+            Component: DocsArticlePage,
+            loader: docsArticleLoader,
+          };
+        },
+      },
+      {
+        path: ':section',
+        lazy: async () => {
+          const { DocsSectionPage } = await import('./DocsSectionPage');
+          const { docsSectionLoader } = await import('./docsSectionLoader');
+          return {
+            Component: DocsSectionPage,
+            loader: docsSectionLoader,
+          };
+        },
+      },
+    ],
+  };
+}
+
 export const docsRoute: RouteObject = {
   path: '/docs',
   lazy: async () => {
@@ -18,39 +59,7 @@ export const docsRoute: RouteObject = {
         return { Component: DocsHubPage };
       },
     },
-    {
-      path: 'national',
-      children: [
-        {
-          index: true,
-          lazy: async () => {
-            const { DocsNationalHubPage } = await import('./DocsNationalHubPage');
-            return { Component: DocsNationalHubPage };
-          },
-        },
-        {
-          path: ':section/:page',
-          lazy: async () => {
-            const { DocsNationalArticlePage } = await import('./DocsNationalArticlePage');
-            const { docsNationalArticleLoader } = await import('./docsNationalArticleLoader');
-            return {
-              Component: DocsNationalArticlePage,
-              loader: docsNationalArticleLoader,
-            };
-          },
-        },
-        {
-          path: ':section',
-          lazy: async () => {
-            const { DocsNationalSectionPage } = await import('./DocsNationalSectionPage');
-            const { docsNationalSectionLoader } = await import('./docsNationalSectionLoader');
-            return {
-              Component: DocsNationalSectionPage,
-              loader: docsNationalSectionLoader,
-            };
-          },
-        },
-      ],
-    },
+    docsScopeRoute('guide'),
+    docsScopeRoute('national'),
   ],
 };

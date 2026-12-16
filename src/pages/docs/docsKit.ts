@@ -2,6 +2,9 @@ import { createDocsKit } from '@/lib/mukhda/components/bespoke/site/docs/content
 import { createDocsMarkdownLoaderFromGlob } from '@/lib/mukhda/components/bespoke/site/docs/content/docsLoadMarkdown';
 
 import {
+  DOC_GUIDE_SCOPE_DESCRIPTION,
+  DOC_GUIDE_SCOPE_HREF,
+  DOC_GUIDE_SECTIONS,
   DOC_NATIONAL_SCOPE_DESCRIPTION,
   DOC_NATIONAL_SCOPE_HREF,
   DOC_PAGES,
@@ -18,8 +21,8 @@ const loadMarkdown = createDocsMarkdownLoaderFromGlob(
 );
 
 /**
- * Methodology docs under `/docs` (scope id `national`; UI label from
- * `PRODUCT_SURFACE_NAME`). Markdown is bundled via Vite glob from
+ * Documentation under `/docs`: Guide (`guide`) then Metrics (`national`; UI
+ * label from `PRODUCT_SURFACE_NAME`). Markdown is bundled via Vite glob from
  * `src/content/docs/`.
  */
 export const docsKit = createDocsKit({
@@ -27,6 +30,17 @@ export const docsKit = createDocsKit({
   hubLabel: 'Documentation',
   loadMarkdown,
   scopes: [
+    {
+      id: 'guide',
+      label: 'Guide',
+      href: DOC_GUIDE_SCOPE_HREF,
+      description: DOC_GUIDE_SCOPE_DESCRIPTION,
+      sections: DOC_GUIDE_SECTIONS.map((section) => ({
+        id: section.id,
+        title: section.title,
+        pages: [],
+      })),
+    },
     {
       id: 'national',
       label: PRODUCT_SURFACE_NAME,

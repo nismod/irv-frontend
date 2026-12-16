@@ -9,12 +9,29 @@ import { siteProseBodyType } from '@/lib/mukhda/components/bespoke/site/siteRead
 import { SurfaceTitle } from '@/lib/mukhda/components/bespoke/typography/SurfaceTitle';
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 
+import { DocsArticleView } from '@/pages/docs/DocsArticleView';
 import { docsKit } from '@/pages/docs/docsKit';
-import type { docsNationalSectionLoader } from '@/pages/docs/docsNationalSectionLoader';
+import type { docsSectionLoader } from '@/pages/docs/docsSectionLoader';
 
-/** National methodology section hub (drawer family). */
-export function DocsNationalSectionPage() {
-  const { section } = useLoaderData() as Awaited<ReturnType<typeof docsNationalSectionLoader>>;
+/**
+ * Section route. Child pages make this a hub. No child pages make this the
+ * article.
+ */
+export function DocsSectionPage() {
+  const loaded = useLoaderData() as Awaited<ReturnType<typeof docsSectionLoader>>;
+
+  if (loaded.kind === 'article') {
+    return (
+      <DocsArticleView
+        doc={loaded.doc}
+        href={loaded.href}
+        navTitle={loaded.navTitle}
+        headings={loaded.headings}
+      />
+    );
+  }
+
+  const { section } = loaded;
   const tree = docsKit.getDocsNavTree();
   const adjacent = docsAdjacentLinks(tree, section.href);
   const trail = docsKit.docsTrail(section.href, {

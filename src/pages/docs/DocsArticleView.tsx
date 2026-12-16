@@ -1,5 +1,7 @@
-import { useLoaderData } from 'react-router-dom';
-
+import type {
+  DocHeading,
+  DocSource,
+} from '@/lib/mukhda/components/bespoke/site/docs/content/parseDocMarkdown';
 import { docsAdjacentLinks } from '@/lib/mukhda/components/bespoke/site/docs/docsAdjacentLinks';
 import { DocsArticle } from '@/lib/mukhda/components/bespoke/site/docs/DocsArticle';
 import { DocsOutline } from '@/lib/mukhda/components/bespoke/site/docs/DocsOutline';
@@ -9,13 +11,16 @@ import { DocsTrail } from '@/lib/mukhda/components/bespoke/site/docs/DocsTrail';
 import { SurfaceTitle } from '@/lib/mukhda/components/bespoke/typography/SurfaceTitle';
 
 import { docsKit } from '@/pages/docs/docsKit';
-import type { docsNationalArticleLoader } from '@/pages/docs/docsNationalArticleLoader';
 
-/** National methodology article page. */
-export function DocsNationalArticlePage() {
-  const { doc, href, navTitle, headings } = useLoaderData() as Awaited<
-    ReturnType<typeof docsNationalArticleLoader>
-  >;
+type DocsArticleViewProps = {
+  doc: DocSource;
+  href: string;
+  navTitle: string;
+  headings: DocHeading[];
+};
+
+/** Shared article layout: trail, title, body, pager, and outline. */
+export function DocsArticleView({ doc, href, navTitle, headings }: DocsArticleViewProps) {
   const tree = docsKit.getDocsNavTree();
   const adjacent = docsAdjacentLinks(tree, href);
   const trail = docsKit.docsTrail(href, { currentLabel: navTitle });

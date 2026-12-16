@@ -25,7 +25,25 @@ import {
 import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
 /** Docs root hub blurb — `/docs`. */
-export const DOC_HUB_DESCRIPTION = `Technical documentation of the data and methods used in ${PRODUCT_SURFACE_NAME}.`;
+export const DOC_HUB_DESCRIPTION = `Concepts and terminology for the GRI Risk Viewer, and technical documentation of the data and methods used in ${PRODUCT_SURFACE_NAME}.`;
+
+/** Guide scope hub path — `/docs/guide`. */
+export const DOC_GUIDE_SCOPE_HREF = '/docs/guide';
+
+/** Hub blurb under the Guide scope title. */
+export const DOC_GUIDE_SCOPE_DESCRIPTION =
+  'This page introduces key concepts and terminology used throughout the GRI Risk Viewer.';
+
+/**
+ * Guide sections. Each section is a leaf article at `/docs/guide/{section}`.
+ * Markdown lives at `src/content/docs/guide/{section}.md`.
+ * The glossary rail / hub label is Glossary; the article title comes from
+ * the markdown `#` heading.
+ */
+export const DOC_GUIDE_SECTIONS = [
+  { id: 'risk-analysis', title: 'Risk analysis' },
+  { id: 'glossary', title: 'Glossary' },
+] as const;
 
 /** Scope hub path — `/docs/national` (id stays national; UI label is product copy). */
 export const DOC_NATIONAL_SCOPE_HREF = '/docs/national';
@@ -201,15 +219,6 @@ export const DOC_SECTION_COPY = {
   },
 } as const satisfies Record<DocSectionId, DocSectionCopy>;
 
-export function parseDocSectionId(value: string): DocSectionId | null {
-  return DOC_SECTION_ORDER.find((section) => section === value) ?? null;
-}
-
-export function parseDocPageId(section: DocSectionId, value: string): DocPageId | null {
-  const entry = DOC_PAGES.find((item) => item.section === section && item.page === value);
-  return entry?.page ?? null;
-}
-
 /** `/docs/national/{section}` — safe for client components (no async kit). */
 export function docSectionHref(section: DocSectionId): string {
   return `${DOC_NATIONAL_SCOPE_HREF}/${section}`;
@@ -225,13 +234,4 @@ export function docPageHref(page: DocPageId): string {
     throw new Error(`No methodology page for ${page}.`);
   }
   return `${DOC_NATIONAL_SCOPE_HREF}/${entry.section}/${entry.page}`;
-}
-
-/** Short label for docs chrome — not the article H1. */
-export function docPageNavTitle(page: DocPageId): string {
-  const entry = DOC_PAGES.find((item) => item.page === page);
-  if (entry == null) {
-    throw new Error(`No methodology page for ${page}.`);
-  }
-  return entry.navTitle;
 }
