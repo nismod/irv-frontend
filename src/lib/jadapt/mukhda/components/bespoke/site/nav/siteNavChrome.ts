@@ -34,7 +34,7 @@ export const mobileNavAccordionContentClassName =
 export function siteDesktopNavTriggerStyle(className?: string) {
   return cn(
     navigationMenuTriggerStyle(),
-    'rounded-none bg-transparent hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent',
+    'rounded-none bg-transparent hover:bg-transparent focus:bg-transparent data-popup-open:bg-transparent data-popup-open:hover:bg-transparent data-open:bg-transparent data-open:hover:bg-transparent data-open:focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent tracking-[-1px]',
     className,
   );
 }
