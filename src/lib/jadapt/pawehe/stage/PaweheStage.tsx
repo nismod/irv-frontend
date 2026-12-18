@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { useTheme } from '@/lib/mukhda/components/bespoke/site/theme/ThemeProvider';
 import { StageDashboard } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/StageDashboard';
@@ -7,6 +7,7 @@ import type {
   NavRailItem,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/rail/NavRail';
 import { hasOpaquePaneContent } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/opaque/OpaquePaneShell';
+import { SplitPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/SplitPanel';
 import { AttributionOverlay } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/attribution/AttributionOverlay';
 import type { AttributionEntry } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/attribution/attributionTypes';
 import type { SlotFrameSlots } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/SlotFrame';
@@ -37,7 +38,11 @@ import {
   type MapChroma,
 } from '@/lib/portolano/base/styles/bundledStyle';
 import { defaultBundledDefinition } from '@/lib/portolano/base/styles/defaultBundledDefinition';
-import { useOpeningBoundsFit } from '@/lib/portolano/camera/useOpeningBoundsFit';
+import {
+  openingBoundsChanged,
+  openingBoundsKey,
+  useOpeningBoundsFit,
+} from '@/lib/portolano/camera/useOpeningBoundsFit';
 import { DeckLayers } from '@/lib/portolano/deck/DeckLayers';
 import type { DeckCursorState } from '@/lib/portolano/deck/DeckOverlay';
 import { resolveCollectedHoverCursor } from '@/lib/portolano/interaction/resolveMapCursor';
@@ -83,7 +88,8 @@ type PaweheStageBaseProps<T extends string> = SlotFrameSlots & {
   mapRef: BaseMapRef;
   /**
    * When false, ignore the stored view and fit `initialBounds`.
-   * Default true. The caller clears the slot when geography changes.
+   * Default true. A live `initialBounds` value change also fits, even when
+   * restore is true. The caller clears the slot when geography changes.
    */
   restoreCamera?: boolean;
   /**
@@ -110,7 +116,7 @@ type PaweheStageBaseProps<T extends string> = SlotFrameSlots & {
   fitBounds?: StageFitBoundsTarget;
   /**
    * Injected place search for the default control stack. Pass `searchPlaces`
-   * (Nominatim adapter) or a product proxy. Omit to hide place search.
+   * (Nominatim adapter), a product proxy, or a story mock. Omit to hide search.
    * Ignored when `topLeft` replaces the stack.
    */
   searchPlaces?: PlaceSearchFn;
@@ -227,33 +233,54 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
   } = props;
 
   const hasOpaquePane = hasOpaquePaneContent(opaque, opaqueHeader);
-  const { dashboard, mapPadding, holePadding, measuredMapPadding, mapPaddingReady, pane } =
-    usePaweheStage({
-      scope,
-      drawerParam,
-      scrollDrawers,
-      mapRef,
-      hasOpaquePane,
-      opaquePaneDefaults,
-      initialDrawerOpen,
-      cameraLayout,
-    });
+  const {
+    dashboard,
+    slotViewportRef,
+    mapPadding,
+    holePadding,
+    measuredMapPadding,
+    mapPaddingReady,
+    pane,
+  } = usePaweheStage({
+    scope,
+    drawerParam,
+    scrollDrawers,
+    mapRef,
+    hasOpaquePane,
+    opaquePaneDefaults,
+    initialDrawerOpen,
+    cameraLayout,
+  });
   const viewport = useStageViewportChrome(pane.placement);
   const initialBounds = 'initialBounds' in props ? props.initialBounds : undefined;
   const initialBoundsMaxZoom =
     'initialBoundsMaxZoom' in props ? props.initialBoundsMaxZoom : undefined;
   const overlayActive = dashboard.presentation === 'overlay';
   const layoutAware = cameraLayout === 'layout-aware';
+  const initialBoundsKey = initialBounds === undefined ? null : openingBoundsKey(initialBounds);
+  const [fittedBoundsKey, setFittedBoundsKey] = useState(initialBoundsKey);
+  const openingBoundsStale = openingBoundsChanged(fittedBoundsKey, initialBoundsKey);
+
+  if (initialBoundsKey === null && fittedBoundsKey !== null) {
+    setFittedBoundsKey(null);
+  }
+
   const { restoredViewState } = useDashboardCamera({
     scope,
     mapRef,
     active: overlayActive,
     restore: restoreCamera,
   });
-  const openingBounds = restoredViewState === undefined ? initialBounds : undefined;
+  // Same geography restores. A live bounds change ignores the stored camera
+  // until the new hole fit settles.
+  const ignoreStoredCamera = !restoreCamera || openingBoundsStale;
+  const openingBounds =
+    initialBounds !== undefined && (ignoreStoredCamera || restoredViewState === undefined)
+      ? initialBounds
+      : undefined;
   // Layout-aware only: hide until the hole fit settles. Agnostic keeps the
   // constructor camera (`initialViewState` / `initialBounds`) and stays visible.
-  const { hiddenClassName } = useOpeningBoundsFit({
+  const { hiddenClassName, settled } = useOpeningBoundsFit({
     mapRef,
     bounds: layoutAware ? openingBounds : undefined,
     measuredPadding: measuredMapPadding,
@@ -262,6 +289,10 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
     maxZoom: initialBoundsMaxZoom,
     minZoom: initialBoundsMinZoom,
   });
+
+  if (openingBoundsStale && (!layoutAware || (settled && openingBounds !== undefined))) {
+    setFittedBoundsKey(initialBoundsKey);
+  }
   const { background, showLabels } = useDashboardBasemap(scope);
   const onHoverHits = useDashboardDeckHover(scope, {
     mapRef,
@@ -286,7 +317,7 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
   };
 
   const cameraInit: ResolveBaseMapInitialViewStateInput =
-    restoredViewState !== undefined
+    restoreCamera && !openingBoundsStale && restoredViewState !== undefined
       ? { initialViewState: restoredViewState }
       : 'initialBounds' in props && props.initialBounds !== undefined
         ? {
@@ -332,54 +363,67 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
   return (
     <StageDashboard
       position={position}
-      {...dashboard}
+      presentation={dashboard.presentation}
+      activeDrawer={dashboard.activeDrawer}
+      drawerOpen={dashboard.drawerOpen}
+      animate={dashboard.animate}
+      onDrawerChange={dashboard.onDrawerChange}
       stage={<div className={cn('absolute inset-0', hiddenClassName)}>{map}</div>}
       primaryScrollPanel={primaryScrollPanel ?? null}
       groups={groups}
       pinnedItems={pinnedItems}
       drawer={resolveDrawer(drawer, dashboard.activeDrawer)}
-      opaque={opaque}
-      opaqueHeader={opaqueHeader}
-      opaqueOpen={hasOpaquePane && pane.open}
-      placement={viewport.placement}
-      opaqueWidthPx={pane.widthPx}
-      opaqueMinWidthPx={opaqueMinWidthPx}
-      opaqueHeightPx={pane.heightPx}
-      onOpaqueWidthChange={pane.setWidthPx}
-      onOpaqueHeightChange={pane.setHeightPx}
-      topLeft={
-        topLeft ?? (
-          <StageMapControlPanel
-            scope={scope}
-            mapRef={mapRef}
-            paneControls={hasOpaquePane}
-            activeDrawer={dashboard.activeDrawer}
-            drawerOpen={dashboard.drawerOpen}
-            onDrawerChange={dashboard.onDrawerChange}
-            fitBounds={fitBounds}
-            searchPlaces={searchPlaces}
-            {...cameraFraming}
+      overlayBesideSidebar={
+        overlayActive ? (
+          <SplitPanel
+            className="min-h-0 flex-1"
+            animate={dashboard.animate}
+            slotViewportRef={slotViewportRef}
+            opaque={opaque}
+            opaqueHeader={opaqueHeader}
+            opaqueOpen={hasOpaquePane && pane.open}
+            placement={viewport.placement}
+            opaqueWidthPx={pane.widthPx}
+            opaqueMinWidthPx={opaqueMinWidthPx}
+            opaqueHeightPx={pane.heightPx}
+            onOpaqueWidthChange={pane.setWidthPx}
+            onOpaqueHeightChange={pane.setHeightPx}
+            topLeft={
+              topLeft ?? (
+                <StageMapControlPanel
+                  scope={scope}
+                  mapRef={mapRef}
+                  paneControls={hasOpaquePane}
+                  activeDrawer={dashboard.activeDrawer}
+                  drawerOpen={dashboard.drawerOpen}
+                  onDrawerChange={dashboard.onDrawerChange}
+                  fitBounds={fitBounds}
+                  searchPlaces={searchPlaces}
+                  {...cameraFraming}
+                />
+              )
+            }
+            topRight={topRight}
+            bottomLeft={bottomLeft ?? <AttributionOverlay entries={attributionEntries} />}
+            bottomRight={bottomRight}
+            center={center}
           />
-        )
+        ) : undefined
       }
-      topRight={topRight}
-      bottomLeft={bottomLeft ?? <AttributionOverlay entries={attributionEntries} />}
-      bottomRight={bottomRight}
-      center={center}
     />
   );
 }
 
 /**
- * Batteries-included stage join for incubated products.
+ * Stage join for spatial dashboards.
  *
- * Composes mukhda `StageDashboard` + portolano `BaseMap` with session drawer
- * chrome, bundled basemap resolve, and the two portolano camera cells
- * (`executeCameraCommand` LayoutAware / LayoutAgnostic). Requires a parent
- * `PaweheProvider` (jotai session) and mukhda `ThemeProvider` (UI theme
- * drives map chroma; satellite stays dark). Query comes from the app or
- * Storybook preview. Callers fill slots — not jotai,
- * style JSON, padding, or shell wiring. Omit `primaryScrollPanel` on
+ * Composes mukhda `StageDashboard` + `SplitPanel` (`overlayBesideSidebar`) +
+ * portolano `BaseMap` with session drawer chrome, bundled basemap resolve, and
+ * the two portolano camera cells (`executeCameraCommand` LayoutAware /
+ * LayoutAgnostic). Requires a parent `PaweheProvider` (jotai session) and
+ * mukhda `ThemeProvider` (UI theme drives map chroma; satellite stays dark).
+ * Query comes from the app or Storybook preview. Callers fill slots — not
+ * jotai, style JSON, padding, or shell wiring. Omit `primaryScrollPanel` on
  * overlay-only routes.
  *
  * `cameraLayout` (default `layout-aware`) chooses the cell:
@@ -412,10 +456,11 @@ function PaweheStageView<T extends string>(props: Omit<PaweheStageProps<T>, 'syn
  * `opaquePaneDefaults` seeds pane open/size for this scope before the first
  * write so sibling chrome (`StageMapControlPanel`) shares the same fallback.
  *
- * `layout-aware` `initialBounds` jumps once into the measured hole after the
- * map mounts when there is no stored view (or `restoreCamera` is false). A
- * stored view restores instead. The canvas stays hidden until an opening fit
- * settles. `initialBoundsPadding` is not added on top of the hole inset.
+ * `layout-aware` `initialBounds` jumps into the measured hole after the map
+ * mounts when there is no stored view (or `restoreCamera` is false). A stored
+ * view restores instead. A live `initialBounds` value change fits again on the
+ * same map. The canvas stays hidden until an opening fit settles.
+ * `initialBoundsPadding` is not added on top of the hole inset.
  * `layout-agnostic` leaves the constructor camera alone and does not hide.
  * `minZoom` / `maxZoom` lock pinch only.
  * `initialBoundsMinZoom` / `initialBoundsMaxZoom` clamp the live opening fit only.

@@ -11,15 +11,15 @@ import type { ResolvedBandChartOrientation } from '@/lib/playfair/charts/band/sh
 import { BandValueLabelLayer } from '@/lib/playfair/charts/band/shared/BandValueLabelLayer';
 import type { PreparedBandChartRow } from '@/lib/playfair/charts/band/shared/prepareBandChartRows';
 import type { BandChartScales } from '@/lib/playfair/charts/band/shared/useBandChartScales';
+import type { BarItem } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { Bar } from '@/lib/playfair/charts/shared/visxComposedExports';
 import {
   CHART_BAR_COLOR,
   CHART_COLORED_BAR_OPACITY,
   CHART_NEGATIVE_DELTA_COLOR,
   CHART_NEUTRAL_BAR_OPACITY,
   CHART_POSITIVE_DELTA_COLOR,
-} from '@/lib/playfair/charts/legend/chartLegendColors';
-import type { BarItem } from '@/lib/playfair/charts/shared/interaction/chartTypes';
-import { Bar } from '@/lib/playfair/charts/shared/visxComposedExports';
+} from '@/lib/playfair/legend/panel/chartLegendColors';
 
 type BarLayerProps = {
   orientation: ResolvedBandChartOrientation;

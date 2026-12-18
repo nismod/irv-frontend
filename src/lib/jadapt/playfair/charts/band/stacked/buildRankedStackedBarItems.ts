@@ -5,8 +5,8 @@ import {
   type RankingDirection,
   type RankingExpandKind,
 } from '@/lib/playfair/charts/band/bar/rankingWindow';
-import { chartSegmentColor } from '@/lib/playfair/charts/legend/chartLegendColors';
 import type { StackedBarItem } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { chartSegmentColor } from '@/lib/playfair/legend/panel/chartLegendColors';
 
 import { sharePartsToHundred } from './sharePartsToHundred';
 

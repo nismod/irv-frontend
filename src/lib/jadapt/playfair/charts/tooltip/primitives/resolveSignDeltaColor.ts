@@ -1,7 +1,7 @@
 import {
   CHART_NEGATIVE_DELTA_COLOR,
   CHART_POSITIVE_DELTA_COLOR,
-} from '@/lib/playfair/charts/legend/chartLegendColors';
+} from '@/lib/playfair/legend/panel/chartLegendColors';
 
 /** Sign-colored swatch fill for diverging deltas when the row has no explicit `color`. */
 export function resolveSignDeltaColor(value: number): string {

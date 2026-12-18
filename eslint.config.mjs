@@ -70,7 +70,7 @@ export function createEslintConfig({ typeAware = true } = {}) {
       },
     },
 
-    // jadapt island: allow `@/lib/*` and `@/.storybook/*`; block app `@/` imports.
+    // jadapt libraries: allow `@/lib/*` and `@/.storybook/*`; block app `@/` imports.
     {
       files: ['src/lib/jadapt/**/*.{js,mjs,cjs,jsx,mjsx,ts,tsx,mtsx}'],
       rules: {
@@ -80,7 +80,7 @@ export function createEslintConfig({ typeAware = true } = {}) {
             patterns: [
               {
                 regex: '^@/(?!lib(?:/|$)|\\.storybook(?:/|$))',
-                message: 'jadapt island code cannot import application code.',
+                message: 'jadapt library code cannot import application code.',
               },
             ],
           },

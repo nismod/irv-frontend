@@ -25,7 +25,7 @@ export const Card = ({ title, href, image, text }) => (
         <Typography variant="h2" sx={{ color: '#222', p: 2, m: 0 }}>
           {title}
         </Typography>
-        <img src={image} alt={title} width="100%" height="auto" style={{ display: 'block' }} />
+        <img src={image} alt={title} width="100%" style={{ display: 'block' }} />
         <Box
           sx={{
             height: 165,

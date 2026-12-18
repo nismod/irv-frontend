@@ -142,7 +142,7 @@ function NavigationMenuLink({
       data-slot="navigation-menu-link"
       closeOnClick={closeOnClick}
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded-lg p-2 text-[length:var(--muk-type-size-body)] transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-muted/50 data-active:hover:bg-muted data-active:focus:bg-muted [&_svg:not([class*='size-'])]:size-4",
+        "flex cursor-pointer items-center gap-2 rounded-lg p-2 text-[length:var(--muk-type-size-body)] transition-all outline-none hover:bg-(--muk-menu-item-hover-bg) focus:bg-(--muk-menu-item-hover-bg) focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-(--muk-menu-item-active-bg) data-active:hover:bg-(--muk-menu-item-active-bg) data-active:focus:bg-(--muk-menu-item-active-bg) [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

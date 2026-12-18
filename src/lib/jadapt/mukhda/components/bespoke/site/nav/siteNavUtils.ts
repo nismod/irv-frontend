@@ -1,8 +1,15 @@
 import type { SiteNavLink } from '@/lib/mukhda/components/bespoke/site/nav/siteNavLink';
 
-/** Exact path match — leaf links in dropdowns and mobile accordion. */
-export function isExactNavLink(pathname: string, linkPath: string) {
-  return pathname === linkPath;
+/** Split `href` into pathname + search (search includes a leading `?` when present). */
+export function splitNavHref(href: string): { pathname: string; search: string } {
+  const questionIndex = href.indexOf('?');
+  if (questionIndex === -1) {
+    return { pathname: href, search: '' };
+  }
+  return {
+    pathname: href.slice(0, questionIndex),
+    search: href.slice(questionIndex),
+  };
 }
 
 /** Prefix match for top-level routes; `/` is exact-only. */
@@ -14,7 +21,76 @@ export function isActiveNavLink(pathname: string, linkPath: string) {
   return pathname === linkPath || pathname.startsWith(`${linkPath}/`);
 }
 
-export function isNavBranchActive(pathname: string, link: SiteNavLink) {
+function hrefSearchParams(href: string): URLSearchParams {
+  return new URLSearchParams(splitNavHref(href).search);
+}
+
+function pathMatchesLeaf(pathname: string, link: SiteNavLink, hrefPath: string): boolean {
+  if (pathname === hrefPath) {
+    return true;
+  }
+  return hrefPath === link.pathname && isActiveNavLink(pathname, link.pathname);
+}
+
+function hrefParamsMatchCurrent(href: string, search: string): boolean {
+  const wanted = hrefSearchParams(href);
+  if (wanted.size === 0) {
+    return true;
+  }
+  const current = new URLSearchParams(search);
+  for (const [key, value] of wanted) {
+    if (current.get(key) !== value) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Leaf active state for dropdown / mobile accordion children.
+ * Supports path-only hrefs and query hrefs (`?drawer=`). When `href` has no
+ * search, the leaf wins only if no sibling with a non-empty search is a
+ * stronger param match (Overview vs `?drawer=hazard`).
+ */
+export function isNavLeafActive(
+  pathname: string,
+  search: string,
+  link: SiteNavLink,
+  siblings: readonly SiteNavLink[] = [],
+): boolean {
+  if (link.openInNewTab) {
+    return false;
+  }
+
+  const href = getNavHref(link);
+  const { pathname: hrefPath } = splitNavHref(href);
+  if (!pathMatchesLeaf(pathname, link, hrefPath)) {
+    return false;
+  }
+
+  const wanted = hrefSearchParams(href);
+  if (wanted.size > 0) {
+    return hrefParamsMatchCurrent(href, search);
+  }
+
+  const siblingTakesSearch = siblings.some((sibling) => {
+    if (sibling === link || sibling.openInNewTab) {
+      return false;
+    }
+    const siblingHref = getNavHref(sibling);
+    if (hrefSearchParams(siblingHref).size === 0) {
+      return false;
+    }
+    const { pathname: siblingPath } = splitNavHref(siblingHref);
+    return (
+      pathMatchesLeaf(pathname, sibling, siblingPath) && hrefParamsMatchCurrent(siblingHref, search)
+    );
+  });
+
+  return !siblingTakesSearch;
+}
+
+export function isNavBranchActive(pathname: string, search: string, link: SiteNavLink) {
   if (link.openInNewTab) {
     return false;
   }
@@ -23,13 +99,23 @@ export function isNavBranchActive(pathname: string, link: SiteNavLink) {
     return true;
   }
 
-  return link.children?.some((child) => isExactNavLink(pathname, child.pathname)) ?? false;
+  const siblings = link.children ?? [];
+  return siblings.some((child) => isNavLeafActive(pathname, search, child, siblings));
 }
 
-export function getActiveBranchPathnames(navLinks: SiteNavLink[], pathname: string) {
+export function getActiveBranchPathnames(
+  navLinks: SiteNavLink[],
+  pathname: string,
+  search: string,
+) {
   return navLinks
-    .filter((link) => link.children?.length && isNavBranchActive(pathname, link))
+    .filter((link) => link.children?.length && isNavBranchActive(pathname, search, link))
     .map((link) => link.pathname);
+}
+
+/** Anchor destination. `href` overrides `pathname` when the click target differs. */
+export function getNavHref(link: SiteNavLink) {
+  return link.href ?? link.pathname;
 }
 
 export function getLinkProps(link: SiteNavLink) {

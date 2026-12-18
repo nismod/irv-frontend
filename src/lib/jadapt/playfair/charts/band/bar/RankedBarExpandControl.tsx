@@ -35,9 +35,9 @@ export function RankedBarExpandControl({
   return (
     <div className="flex w-full justify-center">
       <Button
-        variant="ghost"
+        variant="plain"
         className={cn(
-          'h-auto rounded-none px-0 py-0 text-[length:var(--play-type-size-body)] font-normal text-muted-foreground underline underline-offset-4 hover:bg-transparent aria-expanded:bg-transparent aria-expanded:text-muted-foreground',
+          'h-auto rounded-none px-0 py-0 text-[length:var(--play-type-size-body)] font-normal text-muted-foreground underline underline-offset-4 aria-expanded:text-muted-foreground',
           chartInteractiveMutedLabelHoverClassName,
         )}
         aria-expanded={expanded}

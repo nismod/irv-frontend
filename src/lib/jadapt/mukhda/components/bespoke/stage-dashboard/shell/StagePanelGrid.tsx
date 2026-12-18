@@ -19,10 +19,8 @@ type StagePanelGridProps = {
  * stretch to a shared height. A panel that wraps fills the next line so a
  * short card is never left beside a tall one.
  *
- * National figure charts use `NationalFigureMosaic` → mukhda `StageMasonry`
- * (height-aware densify, stable tile identity); Overview figure controls are
- * a masonry tile, not a StagePanel strip. Keep StagePanelGrid for section
- * chrome (intros, LayerIntro).
+ * Figure charts use `StageMasonry` (height-aware densify, stable tile
+ * identity). Keep `StagePanelGrid` for section chrome (intros, strips).
  */
 export function StagePanelGrid({ children }: StagePanelGridProps) {
   if (!hasRenderableContent(children)) {

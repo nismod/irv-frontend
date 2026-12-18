@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { CircleAlert } from 'lucide-react';
 
 import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from './field';
 import { Input } from './input';
@@ -30,6 +31,20 @@ export const Vertical = {
         <FieldContent>
           <Input id="field-email" aria-invalid defaultValue="not-an-email" />
           <FieldError>Enter a valid email address.</FieldError>
+        </FieldContent>
+      </Field>
+    </FieldGroup>
+  ),
+} satisfies Story;
+
+export const WithIcon = {
+  render: () => (
+    <FieldGroup className="max-w-sm">
+      <Field data-invalid>
+        <FieldLabel htmlFor="field-title">Title</FieldLabel>
+        <FieldContent>
+          <Input id="field-title" aria-invalid defaultValue="" />
+          <FieldError icon={CircleAlert}>Enter a title.</FieldError>
         </FieldContent>
       </Field>
     </FieldGroup>

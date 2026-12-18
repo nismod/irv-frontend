@@ -5,7 +5,9 @@ import { LabeledField } from '@/lib/mukhda/components/bespoke/field/LabeledField
 
 import { MarkedSlider } from './MarkedSlider';
 import { clampSliderIndex } from './markedSliderLayout';
-import { sliderFieldReadoutClassName } from './sliderFieldStyles';
+import { sliderFieldReadoutClassName, type SliderFieldPresentation } from './sliderFieldStyles';
+
+export type { SliderFieldPresentation };
 
 type DiscreteSliderFieldProps = FieldInfoProps & {
   id?: string;
@@ -31,6 +33,12 @@ type DiscreteSliderFieldProps = FieldInfoProps & {
   description?: ReactNode;
   error?: ReactNode;
   invalid?: boolean;
+  /**
+   * Track-label density under the slider.
+   * Default is the dashboard `data` step. `reading` uses `label`.
+   * The header readout stays on the `label` step.
+   */
+  presentation?: SliderFieldPresentation;
 };
 
 /**
@@ -68,6 +76,7 @@ export function DiscreteSliderField({
   error,
   invalid,
   srLabel,
+  presentation = 'default',
 }: DiscreteSliderFieldProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
@@ -103,6 +112,7 @@ export function DiscreteSliderField({
           ariaValueText={valueReadout}
           ariaLabelledBy={labelId}
           invalid={isInvalid}
+          presentation={presentation}
         />
       )}
     </LabeledField>

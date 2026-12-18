@@ -46,6 +46,7 @@ type Story = StoryObj<Meta<SiteNavBarStoryArgs>>;
 
 export const Default = {} satisfies Story;
 
+/** Nested page. Reference is the current section. */
 export const ActiveChildRoute = {
   args: {
     pathname: '/reference/ui',

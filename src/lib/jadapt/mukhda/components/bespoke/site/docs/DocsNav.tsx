@@ -258,8 +258,8 @@ function panelTopLinkClassName(current: boolean) {
     'flex w-full items-center px-4 py-3 transition-colors',
     siteFocusRingClassName,
     current
-      ? 'bg-foreground/10 text-primary'
-      : 'text-muted-foreground hover:bg-foreground/5 hover:text-foreground',
+      ? 'bg-(--muk-menu-item-active-bg) text-primary'
+      : 'text-muted-foreground hover:bg-(--muk-menu-item-hover-bg) hover:text-foreground',
   );
 }
 
@@ -279,8 +279,9 @@ function navClassName(current: boolean, step: 'label' | 'body', depth: number) {
     'block w-full rounded-md px-(--muk-size-space-sm) py-(--muk-size-space-xs) transition-colors',
     siteFocusRingClassName,
     depthPadding(depth),
-    // Foreground wash: darker on the muted rail in light mode, lighter in dark
-    // (stronger than `bg-muted` on `docsNavSurfaceClassName`).
-    current ? 'bg-foreground/10 text-primary' : 'hover:bg-foreground/5 hover:text-foreground',
+    // Shared menu-item washes: hover is the lighter fill, current is stronger.
+    current
+      ? 'bg-(--muk-menu-item-active-bg) text-primary'
+      : 'hover:bg-(--muk-menu-item-hover-bg) hover:text-foreground',
   );
 }

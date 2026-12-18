@@ -7,6 +7,7 @@
  * - Routes /api/pixel-driller/* to localhost:8888 (your local backend)
  * - Routes all other /api/* to the live server
  * - Routes /vector and /extract to live server
+ * - Routes /national-api to the live National metrics under /api
  *
  * Useful for testing pixel-driller locally while using live tiles/features API
  */
@@ -30,5 +31,10 @@ export const devProxy = {
   '/extract': {
     target: 'https://global.infrastructureresilience.org:443',
     changeOrigin: true,
+  },
+  '/national-api': {
+    target: 'https://global.infrastructureresilience.org:443',
+    changeOrigin: true,
+    rewrite: (path) => path.replace(/^\/national-api/, '/api'),
   },
 };

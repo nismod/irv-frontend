@@ -68,7 +68,7 @@ export type BuildRankedBarItemsOptions = {
   expanded?: boolean;
   /**
    * Soft cap on expanded paint. Omit for uncapped expand (Storybook).
-   * National rankings pass a fixed expand limit (e.g. 100).
+   * Callers may pass a fixed expand limit (e.g. 100).
    */
   expandLimit?: number;
   /**

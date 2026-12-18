@@ -2,8 +2,8 @@ import type { Color } from '@deck.gl/core';
 
 /**
  * Story-only fixture — not a portolano default.
- * Same-origin `/vector/data` path. Storybook and product Vite proxy via
- * `dev-proxy/proxy-table.ts` (copy a `*.example.ts` when the table is empty).
+ * Same-origin `/vector/data` is proxied by Storybook when
+ * `ARM_MAP_DEMO_ORIGIN` is set.
  */
 export const DEMO_MVT_LINE_TILE_JSON_URL = '/vector/data/power_transmission.json';
 

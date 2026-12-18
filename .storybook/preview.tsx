@@ -18,7 +18,7 @@ function storyPathname(context: { args: unknown; parameters: unknown }): string 
 }
 
 /**
- * Storybook-only react-query client for island stories that call `useQuery`
+ * Storybook-only react-query client for stories that call `useQuery`
  * (e.g. portolano terracotta colormaps). Does not replace the app QueryClient.
  */
 function StorybookQueryClient({ children }: { children: ReactNode }) {
@@ -38,7 +38,7 @@ function StorybookQueryClient({ children }: { children: ReactNode }) {
  * Theme toolbar (`siteTheme`) remounts an in-memory ThemeProvider so light/dark
  * applies across stories without fighting localStorage. MemoryRouter is keyed by
  * story pathname for AppLink / useLocation chrome. StorybookQueryClient covers
- * island stories that call `useQuery` (portolano terracotta). Non-fullscreen
+ * stories that call `useQuery` (portolano terracotta). Non-fullscreen
  * stories get padded canvas chrome so semantic background/foreground show the
  * active theme. `docs.autodocs: 'tag'` builds Docs for `tags: ['autodocs']`;
  * `a11y.test: 'todo'` runs the a11y addon without failing the suite yet.

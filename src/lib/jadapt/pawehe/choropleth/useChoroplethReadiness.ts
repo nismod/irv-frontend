@@ -18,7 +18,7 @@ export type UseChoroplethReadinessArgs<T> = {
   fill: ChoroplethLiveFill<T> | null;
   outlineRows: readonly T[];
   /**
-   * Encoding-domain identity for the paint hold (e.g. country + admin grain).
+   * Encoding-domain identity for the paint hold (e.g. region + boundary level).
    * Changing it clears the hold so the previous join is not kept while a new
    * geography loads. Same-domain metric pending still holds so the legend
    * slot does not collapse.
@@ -32,7 +32,10 @@ export type UseChoroplethReadinessArgs<T> = {
  * Uses {@link useHeldWhilePending}: ready/empty capture the live paint;
  * pending and error prefer that hold when present; outline clears. Callers
  * build `holdKey` from dims that change the join identity — not from dims
- * that only swap rows under the same encoding (e.g. return period).
+ * that only swap rows under the same encoding (e.g. a time slice).
+ *
+ * Live paint is memoized on query flags + join payloads so ephemeral flag
+ * object identity from callers cannot churn the hold bag every render.
  */
 export function useChoroplethReadiness<T>({
   fillActive,
@@ -43,8 +46,52 @@ export function useChoroplethReadiness<T>({
   holdKey,
 }: UseChoroplethReadinessArgs<T>): ChoroplethReadiness<T> {
   const live = useMemo(
-    () => resolveChoroplethLiveReadiness({ fillActive, boundaries, geography, fill }, outlineRows),
-    [fillActive, boundaries, geography, fill, outlineRows],
+    () =>
+      resolveChoroplethLiveReadiness(
+        {
+          fillActive,
+          boundaries,
+          geography: {
+            isFetching: geography.isFetching,
+            isPlaceholderData: geography.isPlaceholderData,
+            isPending: geography.isPending,
+            isError: geography.isError,
+          },
+          fill:
+            fill == null
+              ? null
+              : {
+                  data: fill.data,
+                  scale: fill.scale,
+                  formatValue: fill.formatValue,
+                  noDataLabel: fill.noDataLabel,
+                  isFetching: fill.isFetching,
+                  isPlaceholderData: fill.isPlaceholderData,
+                  isPending: fill.isPending,
+                  isError: fill.isError,
+                },
+        },
+        outlineRows,
+      ),
+    // Flag/payload fields only — not the `fill` / `geography` bag identity.
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- see above
+    [
+      fillActive,
+      boundaries,
+      outlineRows,
+      geography.isFetching,
+      geography.isPlaceholderData,
+      geography.isPending,
+      geography.isError,
+      fill?.data,
+      fill?.scale,
+      fill?.formatValue,
+      fill?.noDataLabel,
+      fill?.isFetching,
+      fill?.isPlaceholderData,
+      fill?.isPending,
+      fill?.isError,
+    ],
   );
 
   const preferHold = live.status === 'pending' || live.status === 'error';

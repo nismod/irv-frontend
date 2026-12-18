@@ -2,7 +2,7 @@ import type { SiteFooterSponsor } from './SiteFooterSponsors';
 
 /**
  * Tiny SVG data-URI marks for SiteFooter Storybook only.
- * Avoids network fetches and product `public/brands` paths.
+ * Avoids network fetches and local brand asset paths.
  */
 function markDataUri(label: string, fill: string): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="0 0 160 48" role="img"><rect width="160" height="48" rx="4" fill="${fill}"/><text x="80" y="30" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="14">${label}</text></svg>`;
@@ -13,8 +13,8 @@ const STORY_COLUMNS = [
   {
     title: 'Explore',
     links: [
-      { href: '/global', label: 'Global' },
-      { href: '/national', label: 'National' },
+      { href: '/overview', label: 'Overview' },
+      { href: '/guides', label: 'Guides' },
       { href: '/docs', label: 'Documentation' },
     ],
   },

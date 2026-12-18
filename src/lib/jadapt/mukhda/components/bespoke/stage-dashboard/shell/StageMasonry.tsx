@@ -51,9 +51,8 @@ type StageMasonryProps = {
  * style-only.
  *
  * Why not CSS `columns` + `column-fill: balance`: one tall tile can leave an
- * empty third track as “more balanced.” Why not `StageMosaic`: that is a
- * static span grid, not densifying stacks. No virtualization by design —
- * figure mosaics are small (a handful of panels).
+ * empty third track as “more balanced.” No virtualization by design — figure
+ * layouts are small (a handful of panels).
  */
 export function StageMasonry({ items, minColumnRem, maxColumns, maxColumnRem }: StageMasonryProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -224,7 +223,7 @@ export function StageMasonry({ items, minColumnRem, maxColumns, maxColumnRem }: 
 /**
  * Merge fresh measurements into the height map. Keeps prior values when
  * `readHeight` returns undefined (partial ResizeObserver batches). Drops ids
- * that left the mosaic.
+ * that left the layout.
  */
 function mergeMeasuredHeights(
   prev: ReadonlyMap<string, number>,

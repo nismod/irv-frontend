@@ -3,12 +3,12 @@ import { Fragment, type ReactNode } from 'react';
 
 import { CountBadge } from '@/lib/mukhda/components/bespoke/badge/CountBadge';
 import { SelectField } from '@/lib/mukhda/components/bespoke/select/SelectField';
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
 import {
   navRailItemAriaLabel,
   type NavRailGroup,
   type NavRailItem,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/rail/NavRail';
-import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/generic/ControlButton';
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { ScrollArea } from '@/lib/mukhda/components/shadcn/scroll-area';
 import {

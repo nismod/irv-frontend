@@ -16,6 +16,10 @@ type SiteLayoutProps = {
 /**
  * Page shell with SiteNavBar, main content region, and optional footer slot.
  *
+ * Paints `bg-background text-foreground` on the shell so light/dark follow
+ * mukhda tokens even when a host app (e.g. MUI CssBaseline) keeps `body`
+ * on a fixed palette.
+ *
  * Sticky footer when `footer` is passed here (sibling of `main` under
  * `min-h-screen`). Map/stage apps often omit it on the root layout and mount
  * `SiteFooter` inside a document route group instead — that inner layout must
@@ -31,7 +35,7 @@ export function SiteLayout({
   brandHref,
 }: SiteLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteNavBar
         brand={brand}
         brandHref={brandHref}

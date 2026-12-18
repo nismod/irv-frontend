@@ -10,7 +10,7 @@ type TileFeatures = Feature[];
 
 const filterExtension = new DataFilterExtension({ filterSize: 1 });
 
-/** Halo expands resting stroke/radius by this factor (IRV parity). */
+/** Halo expands resting stroke/radius by this factor. */
 const MVT_EMPHASIS_HALO_SCALE = 3;
 
 type TileFilter = {

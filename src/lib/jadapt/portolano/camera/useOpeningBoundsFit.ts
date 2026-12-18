@@ -90,8 +90,17 @@ function toBoundingBoxLike(bounds: LngLatBoundsLike): BoundingBoxLike {
   ];
 }
 
-function openingBoundsKey(bounds: LngLatBoundsLike): string {
+/** Stable value key for opening bounds. Array identity is not geography. */
+export function openingBoundsKey(bounds: LngLatBoundsLike): string {
   return JSON.stringify(toBoundingBoxLike(bounds));
+}
+
+/**
+ * True when live opening bounds moved from one geography to another.
+ * First mount and dropping bounds are not a geography change.
+ */
+export function openingBoundsChanged(previousKey: string | null, nextKey: string | null): boolean {
+  return previousKey !== null && nextKey !== null && previousKey !== nextKey;
 }
 
 function readOpeningMap(mapRef: BaseMapRef): OpeningBoundsMap | null {
@@ -111,7 +120,8 @@ function readOpeningMap(mapRef: BaseMapRef): OpeningBoundsMap | null {
  * `resolveBoundsCameraCommand` through `executeCameraCommand` with
  * `framing: "map-surface"` and duration 0. A zero measure means the hole is the
  * full map: the constructor camera is revealed and no command is sent.
- * Later padding changes do not refit.
+ * Later padding changes do not refit. A new `bounds` value fits again.
+ * Omitting `bounds` drops the fitted latch so a later opening fit can run.
  */
 export function useOpeningBoundsFit({
   mapRef,
@@ -122,7 +132,11 @@ export function useOpeningBoundsFit({
   maxZoom,
   minZoom,
   center,
-}: UseOpeningBoundsFitOptions): { hiddenClassName: string | undefined } {
+}: UseOpeningBoundsFitOptions): {
+  hiddenClassName: string | undefined;
+  /** True when there is no opening fit to run, or the current bounds have settled. */
+  settled: boolean;
+} {
   const boundsKey = bounds === undefined ? null : openingBoundsKey(bounds);
   const [revealedKey, setRevealedKey] = useState<string | null>(null);
   const [fitAttempt, setFitAttempt] = useState(0);
@@ -134,6 +148,12 @@ export function useOpeningBoundsFit({
     if (!active) {
       setRevealedKey(null);
     }
+  }
+
+  // Restore can omit bounds after a fit. Drop the latch so those bounds can
+  // fit again if they return on the same hook.
+  if (boundsKey === null && revealedKey !== null) {
+    setRevealedKey(null);
   }
 
   // Full-map hole: accept the constructor camera here so the effect sends no command.
@@ -250,8 +270,10 @@ export function useOpeningBoundsFit({
   ]);
 
   const hidden = boundsKey !== null && (revealedKey !== boundsKey || !active);
+  const settled = boundsKey === null || revealedKey === boundsKey;
 
   return {
     hiddenClassName: hidden ? OPENING_BOUNDS_HIDDEN_CLASS_NAME : undefined,
+    settled,
   };
 }

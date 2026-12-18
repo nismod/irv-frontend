@@ -10,14 +10,16 @@ export const labelWithInfoInlineRowClassName =
 
 /**
  * Default inline tip trigger (`infoIconAlign="center"`).
- * Matches edge: hug-row `items-center`, no translate. Use for field labels
- * and surface/label titles where a 2px nudge reads as “low”.
+ * Matches edge: hug-row `items-center`, no translate. Margin uses the same
+ * `0.35em` breath as iconWithTextStyles. Use for field labels, DescriptionList
+ * tips, and surface/label titles where a 2px nudge reads as “low”.
  */
-export const labelWithInfoInlineIconClassName = 'ml-1.5 shrink-0';
+export const labelWithInfoInlineIconClassName = 'ml-[0.35em] shrink-0';
 
 /**
  * Optical inline tip (`infoIconAlign="optical"`).
  * Fixed tip hit-box vs meta/small type: 2px down matches the Lucide glyph
- * to the x-height. Prefer for dense meta labels (e.g. StatCell); not for fields.
+ * to the x-height. Prefer for playfair meta (e.g. StatCell); not for body
+ * labels or DescriptionList tips (those use `center`).
  */
-export const labelWithInfoInlineIconOpticalClassName = 'ml-1.5 shrink-0 translate-y-[2px]';
+export const labelWithInfoInlineIconOpticalClassName = 'ml-[0.35em] shrink-0 translate-y-[2px]';

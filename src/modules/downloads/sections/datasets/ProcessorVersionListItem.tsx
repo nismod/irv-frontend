@@ -10,7 +10,7 @@ import { useCallback, useRef } from 'react';
 
 import { firstNonEmptyString } from '@/lib/helpers';
 
-import { globalStyleVariables } from '@/theme';
+import { stickyHeaderOffsetPx, stickyHeaderOffsetSx } from '@/pages/site/stickyHeaderOffset';
 
 import { DatasetDetails } from './dataset-details/DatasetDetails';
 import { DatasetStatusIndicator } from './dataset-indicator/DatasetStatusIndicator';
@@ -73,7 +73,7 @@ export function ProcessorVersionListItem({
         sx={{
           flexDirection: 'column',
           borderTop: '1px solid gainsboro',
-          scrollMarginTop: globalStyleVariables.navbarHeight,
+          scrollMarginTop: stickyHeaderOffsetSx(),
         }}
       >
         <Stack
@@ -130,7 +130,7 @@ export function ProcessorVersionListItem({
 function scrollIntoViewIfNeeded(elem: HTMLElement) {
   const { top } = elem.getBoundingClientRect();
 
-  if (top < globalStyleVariables.navbarHeight) {
+  if (top < stickyHeaderOffsetPx()) {
     elem.scrollIntoView({
       behavior: 'smooth',
       block: 'start',

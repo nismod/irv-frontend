@@ -9,6 +9,12 @@
   /* IRV house nav — deep green bar; white wash for active/hover leaves. */
   --muk-color-shell-navbar-light: #172617;
   --muk-color-navbar-active-light: rgb(255 255 255 / 0.12);
+  /* Top accent stripe on SiteNavBar (house green; not a chart color import). */
+  --muk-color-shell-navbar-accent-light: #59a14f;
+  --muk-size-shell-navbar-accent: 6px;
+  /* Popover / catalogue row washes. Mix with `--foreground` so light and dark follow the surface. */
+  --muk-color-menu-item-hover: color-mix(in oklch, var(--foreground) 5%, transparent);
+  --muk-color-menu-item-active: color-mix(in oklch, var(--foreground) 10%, transparent);
   --muk-color-foreground-panel-inset-light: oklch(0.96 0 0);
   --muk-size-space-xs: 0.5rem;
   --muk-size-space-sm: 0.75rem;
@@ -126,6 +132,10 @@
   --muk-header-height: var(--muk-size-header-height);
   --muk-shell-navbar-bg: var(--muk-color-shell-navbar-light);
   --muk-navbar-active-bg: var(--muk-color-navbar-active-light);
+  --muk-shell-navbar-accent: var(--muk-color-shell-navbar-accent-light);
+  --muk-shell-navbar-accent-width: var(--muk-size-shell-navbar-accent);
+  --muk-menu-item-hover-bg: var(--muk-color-menu-item-hover);
+  --muk-menu-item-active-bg: var(--muk-color-menu-item-active);
   /*
    * Max width of the chrome inner row (nav brand/links, footer columns).
    * Default `none` = flush full-bleed (map dashboards). Set a length
@@ -245,6 +255,7 @@
   /* ── primitives (dark) ── */
   --muk-color-shell-navbar-dark: oklch(0.145 0 0);
   --muk-color-navbar-active-dark: oklch(0.17764 0 0);
+  --muk-color-shell-navbar-accent-dark: color-mix(in srgb, #59a14f 55%, transparent);
   --muk-color-foreground-panel-inset-dark: oklch(0.17764 0 0);
   --muk-color-chip-border-dark: oklch(0.269 0 0);
   --muk-color-chip-bg-dark: oklch(0.269 0 0 / 0.3);
@@ -266,6 +277,7 @@
   /* ── clients (dark) ── */
   --muk-shell-navbar-bg: var(--muk-color-shell-navbar-dark);
   --muk-navbar-active-bg: var(--muk-color-navbar-active-dark);
+  --muk-shell-navbar-accent: var(--muk-color-shell-navbar-accent-dark);
   --muk-foreground-panel-inset-bg: var(--muk-color-foreground-panel-inset-dark);
   --muk-chip-border: var(--muk-color-chip-border-dark);
   --muk-chip-bg: var(--muk-color-chip-bg-dark);
@@ -290,4 +302,13 @@
   --muk-color-delta-positive: var(--muk-color-delta-positive-dark);
   --muk-color-delta-negative: var(--muk-color-delta-negative-dark);
   --muk-color-delta-neutral: var(--muk-color-delta-neutral-dark);
+
+  /*
+   * Link colours alias the theme foreground. A var() inside a custom
+   * property is resolved where that property is declared, so a nested
+   * `.dark` subtree keeps the light-theme hover colour unless these are
+   * declared again here.
+   */
+  --muk-text-link-fg: var(--muted-foreground);
+  --muk-text-link-hover-fg: var(--foreground);
 }

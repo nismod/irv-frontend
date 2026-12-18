@@ -3,14 +3,14 @@ import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { siteChromeMutedLabelType } from '@/lib/mukhda/components/bespoke/site/chrome/siteChromeType';
-import { siteHeaderIconButtonClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteHeaderIconButtonClassName';
+import { docsMobileCatalogueSheetClassName } from '@/lib/mukhda/components/bespoke/site/docs/docsChrome';
 import { DocsNav } from '@/lib/mukhda/components/bespoke/site/docs/DocsNav';
 import {
   docsNavActiveLabel,
   type DocsNavNode,
 } from '@/lib/mukhda/components/bespoke/site/docs/docsNavNode';
 import { docsReadingRowClassName } from '@/lib/mukhda/components/bespoke/site/docs/docsReadingPad';
-import { mobileNavSheetContentClassName } from '@/lib/mukhda/components/bespoke/site/nav/siteNavChrome';
+import { Button } from '@/lib/mukhda/components/shadcn/button';
 import {
   Sheet,
   SheetContent,
@@ -50,11 +50,20 @@ export function DocsShell({ tree, footer, children }: DocsShellProps) {
     <div className="flex w-full flex-col">
       <div className="sticky top-(--muk-header-height) z-40 flex items-center gap-(--muk-size-space-sm) border-b border-border bg-background px-(--muk-padding-comfortable) py-(--muk-size-space-xs) md:hidden">
         <Sheet open={catalogueOpen} onOpenChange={setCatalogueOpen}>
-          <SheetTrigger className={siteHeaderIconButtonClassName} render={<button type="button" />}>
+          <SheetTrigger
+            render={
+              <Button
+                type="button"
+                variant="plain"
+                size="icon-lg"
+                className="rounded-none text-muted-foreground"
+              />
+            }
+          >
             <Menu className="size-5" aria-hidden />
             <span className="sr-only">Open documentation menu</span>
           </SheetTrigger>
-          <SheetContent side="left" className={mobileNavSheetContentClassName}>
+          <SheetContent side="left" className={docsMobileCatalogueSheetClassName}>
             <SheetTitle className="sr-only">Documentation</SheetTitle>
             <DocsNav tree={tree} variant="panel" onNavigate={() => setCatalogueOpen(false)} />
           </SheetContent>

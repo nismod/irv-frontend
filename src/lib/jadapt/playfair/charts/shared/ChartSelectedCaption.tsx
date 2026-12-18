@@ -8,8 +8,8 @@ type ChartSelectedCaptionProps = {
   valueSuffix?: string;
   /**
    * Idle copy when there is no pin. Default `None` for true no-home pins
-   * (e.g. place rankings). Metric-home charts pass the sidebar home name
-   * (`Average Annual Exposure`, `Total`, `Facility Count`, …).
+   * (e.g. place rankings). Metric-home charts pass the chart’s home label
+   * (`Total`, measure name, …).
    */
   emptyLabel?: string;
   /**
