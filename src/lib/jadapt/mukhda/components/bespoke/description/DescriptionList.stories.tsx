@@ -60,3 +60,18 @@ export const LongValue = {
     ],
   },
 } satisfies Story;
+
+/** Inline info tip beside a label. */
+export const WithInfo = {
+  args: {
+    rows: [
+      {
+        label: 'Code',
+        value: 'NW-12',
+        info: 'Internal site identifier used in exports.',
+      },
+      { label: 'Kind', value: 'Warehouse' },
+      { label: 'Name', value: 'North site' },
+    ],
+  },
+} satisfies Story;

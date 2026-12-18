@@ -6,6 +6,8 @@
 // status icons keep destructive/warning.
 // mukhda-policy: plain mark "triangle" uses items-baseline + translate-y-[0.1em].
 // plain mark "circle" centres the icon.
+// mukhda-policy: plain uses em gap (0.35em) + default unset SVG size-[1em]
+// (iconWithText recipe); boxed callouts keep gap-x-2 / size-4.
 // callouts keep stock top-align + translate-y-0.5.
 
 import { cva, type VariantProps } from 'class-variance-authority';
@@ -30,8 +32,9 @@ const alertVariants = cva(
         // Mukhda: composition only — no border/fill/tint; host owns type via
         // className. Body stays foreground (not muted); links tint themselves.
         // Alignment lives on `mark`, so a circle is not nudged like a triangle.
+        // Em gap + 1em glyph match iconWithTextStyles (attention row recipe).
         plain:
-          'rounded-none border-0 bg-transparent p-0 text-foreground shadow-none *:data-[slot=alert-description]:text-foreground *:[svg]:row-span-1 *:[svg]:text-current',
+          "rounded-none border-0 bg-transparent p-0 text-foreground shadow-none has-[>svg]:gap-x-[0.35em] *:data-[slot=alert-description]:text-foreground *:[svg]:row-span-1 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-[1em]",
       },
       /**
        * Optical alignment of the caller's icon on `plain` only.

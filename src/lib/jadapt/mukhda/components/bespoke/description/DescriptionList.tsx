@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { LabelWithInfo } from '@/lib/mukhda/components/bespoke/label/LabelWithInfo';
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 import { typeClassName } from '@/lib/mukhda/utils/typography/typeClassName';
@@ -7,6 +8,8 @@ import { typeClassName } from '@/lib/mukhda/utils/typography/typeClassName';
 export type DescriptionListRow = {
   label: string;
   value: string;
+  /** Optional info tip beside the label. */
+  info?: ReactNode;
 };
 
 type DescriptionListProps =
@@ -33,7 +36,8 @@ const ROW_CLASS =
  * Label and value rows for a definition list.
  * Use in a pane body or any stacked readout — not a field control and not a scroller.
  * Values wrap in place (`min-w-0` + overflow-wrap) so a long URL does not
- * shift the label column.
+ * shift the label column. Rows may pass optional `info` for an inline tip
+ * beside the label (`LabelWithInfo`, centre align on muted `dt` type).
  *
  * Pass `labels` and `status` while the values are not known. The labels
  * stay, each value cell is blank, and the status is shown once where the
@@ -43,7 +47,9 @@ const ROW_CLASS =
  */
 export function DescriptionList(props: DescriptionListProps) {
   const pending = props.rows === undefined;
-  const rows = pending ? props.labels.map((label) => ({ label, value: '' })) : props.rows;
+  const rows: readonly DescriptionListRow[] = pending
+    ? props.labels.map((label) => ({ label, value: '' }))
+    : props.rows;
 
   if (rows.length === 0) {
     return null;
@@ -55,7 +61,12 @@ export function DescriptionList(props: DescriptionListProps) {
         {rows.map((row) => (
           <div key={row.label} className={ROW_CLASS}>
             <TypeText as="dt" step="body" emphasis="muted" className="min-w-0">
-              {row.label}
+              <LabelWithInfo
+                label={row.label}
+                info={row.info}
+                infoLayout="inline"
+                infoIconAlign="center"
+              />
             </TypeText>
             <dd
               className={cn(

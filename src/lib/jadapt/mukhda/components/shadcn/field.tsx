@@ -1,9 +1,16 @@
 // mukhda-policy: --muk-field-label-fg on FieldLabel.
 // mukhda-policy: vertical label-to-control gap is 4px (gap-1), not upstream gap-2.
+// mukhda-policy: FieldError optional `icon` uses iconWithTextStyles (em gap,
+// 1em glyph, center align).
 
 import { cva, type VariantProps } from 'class-variance-authority';
+import type { LucideIcon } from 'lucide-react';
 import { useMemo } from 'react';
 
+import {
+  iconWithTextGlyphClassName,
+  iconWithTextRowClassName,
+} from '@/lib/mukhda/components/bespoke/icon/iconWithTextStyles';
 import { Label } from '@/lib/mukhda/components/shadcn/label';
 import { Separator } from '@/lib/mukhda/components/shadcn/separator';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
@@ -173,9 +180,12 @@ function FieldError({
   className,
   children,
   errors,
+  icon: Icon,
   ...props
 }: React.ComponentProps<'div'> & {
   errors?: Array<{ message?: string } | undefined>;
+  /** Optional Lucide icon beside the message (em-scaled, centre-aligned). */
+  icon?: LucideIcon;
 }) {
   const content = useMemo(() => {
     if (children) {
@@ -209,11 +219,19 @@ function FieldError({
       data-slot="field-error"
       className={cn(
         'text-[length:var(--muk-type-size-body)] font-normal text-destructive',
+        Icon ? iconWithTextRowClassName('center') : null,
         className,
       )}
       {...props}
     >
-      {content}
+      {Icon ? (
+        <>
+          <Icon className={iconWithTextGlyphClassName} aria-hidden />
+          <span className="min-w-0">{content}</span>
+        </>
+      ) : (
+        content
+      )}
     </div>
   );
 }
