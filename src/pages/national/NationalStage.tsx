@@ -104,6 +104,7 @@ type NationalStageProps = {
 /**
  * National metrics chrome.
  * `iso3` comes from the page path — session does not own the country.
+ * One dashboard camera. Country change discards it and fits the current hole.
  * Present query keys hydrate the app store before the first child read so a
  * map drawer does not paint Overview. Seeding runs in layout effect — never
  * during render — so URL sync is not updated while this component renders.
@@ -226,7 +227,7 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- layerBusy/layerError close over geography + layers
   }, [activeLayer, choropleth, fills, geographyError, geographyPending, layers]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (lastIso3 !== iso3) {
       clearDashboardCamera(NATIONAL_SCOPE);
       clearDashboardHover(NATIONAL_SCOPE);
@@ -270,7 +271,6 @@ function NationalStageView({ iso3 }: { iso3: NationalIso3 }) {
           maxZoom: NATIONAL_MAX_ZOOM,
           minZoom: NATIONAL_OPENING_MIN_ZOOM,
         }}
-        restoreCamera={lastIso3 === iso3}
         groups={nationalRailGroups}
         getCursor={({ isHovering }) => resolveMapCursor(isHovering, 'pointer')}
         additionalAttributions={NATIONAL_GEOBOUNDARIES_ATTRIBUTIONS}
