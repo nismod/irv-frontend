@@ -26,8 +26,8 @@ export type SiteFooterLink = {
   href: string;
   label: string;
   /**
-   * Opens in a new tab when true. Renders a leading external mark, matching
-   * TextLink rows. Footer columns stay chrome text, not TextLink controls.
+   * Opens in a new tab when true. Draws a trailing external mark so the
+   * column label stays left-aligned. Footer columns stay chrome text.
    */
   external?: boolean;
 };
@@ -133,8 +133,15 @@ function FooterLink({ link }: { link: SiteFooterLink }) {
         target="_blank"
         rel="noreferrer noopener"
       >
-        <ExternalLink aria-hidden className={textLinkIconClassName({ flow: 'row' })} />
-        <span>{link.label}</span>
+        {link.label}
+        {/* Lucide ExternalLink sits low in its canvas. */}
+        <ExternalLink
+          aria-hidden
+          className={textLinkIconClassName({
+            flow: 'row',
+            className: '-translate-y-[1.5px]',
+          })}
+        />
       </a>
     );
   }
