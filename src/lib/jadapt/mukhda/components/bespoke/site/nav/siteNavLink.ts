@@ -1,14 +1,3 @@
-export type SiteNavIconId =
-  | 'home'
-  | 'map'
-  | 'chart-column'
-  | 'book-open'
-  | 'newspaper'
-  | 'download'
-  | 'info'
-  | 'database'
-  | 'library';
-
 /** Primary nav config entry; optional `children` renders as a desktop dropdown and mobile accordion branch. */
 export type SiteNavLink = {
   name: string;
@@ -27,7 +16,5 @@ export type SiteNavLink = {
    */
   href?: string;
   openInNewTab?: boolean;
-  /** String id resolved to a Lucide icon in `SiteNavBar` (keeps nav config serializable). */
-  icon?: SiteNavIconId;
   children?: SiteNavLink[];
 };

@@ -1,4 +1,4 @@
-import { Menu, type LucideIcon } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -20,7 +20,6 @@ import {
   siteDesktopNavMenuContentClassName,
   siteDesktopNavMenuLinkClassName,
 } from '@/lib/mukhda/components/bespoke/site/nav/siteNavChrome';
-import { resolveSiteNavIcon } from '@/lib/mukhda/components/bespoke/site/nav/siteNavIcons';
 import type { SiteNavLink } from '@/lib/mukhda/components/bespoke/site/nav/siteNavLink';
 import {
   getActiveBranchPathnames,
@@ -64,14 +63,6 @@ type SiteNavBarProps = {
    */
   brandHref?: string;
 };
-
-function MobileNavIcon({ icon: Icon }: { icon?: LucideIcon }) {
-  if (!Icon) {
-    return null;
-  }
-
-  return <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />;
-}
 
 type SiteDesktopNavItemProps = {
   link: SiteNavLink;
@@ -206,10 +197,7 @@ function SiteMobileNav({ navLinks, pathname, search, onNavigate }: SiteMobileNav
                   )}
                   aria-current={branchActive ? 'true' : undefined}
                 >
-                  <span className="flex min-w-0 flex-1 items-center gap-3">
-                    <MobileNavIcon icon={resolveSiteNavIcon(link.icon)} />
-                    <span className="truncate">{link.name}</span>
-                  </span>
+                  <span className="min-w-0 flex-1 truncate">{link.name}</span>
                 </AccordionTrigger>
                 <AccordionContent className={mobileNavAccordionContentClassName}>
                   {siblings.map((child) => {
@@ -247,7 +235,6 @@ function SiteMobileNav({ navLinks, pathname, search, onNavigate }: SiteMobileNav
             onClick={() => onNavigate?.()}
             {...getLinkProps(link)}
           >
-            <MobileNavIcon icon={resolveSiteNavIcon(link.icon)} />
             <span className="truncate">{link.name}</span>
           </Link>
         );
@@ -307,7 +294,7 @@ export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: Si
                   type="button"
                   variant="plain"
                   size="icon-lg"
-                  className="rounded-none text-muted-foreground"
+                  className="rounded-none text-foreground"
                 />
               }
             >

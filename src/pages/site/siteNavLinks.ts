@@ -38,14 +38,13 @@ function metricsNavChild(basePath: string, drawer: NationalDrawerId): SiteNavLin
  * `metricsNavChildren` when the country base changes (see `useSiteNavLinks`).
  */
 export const siteNavLinks: SiteNavLink[] = [
-  { name: 'Home', pathname: '/', icon: 'home' },
-  { name: 'About', pathname: '/about', icon: 'info' },
-  { name: 'Articles', pathname: '/articles', icon: 'newspaper' },
+  { name: 'Home', pathname: '/' },
+  { name: 'About', pathname: '/about' },
+  { name: 'Articles', pathname: '/articles' },
   {
     name: 'Map',
     pathname: '/view',
     href: '/view/hazard',
-    icon: 'map',
     children: [
       { name: 'Hazard', pathname: '/view/hazard' },
       { name: 'Exposure', pathname: '/view/exposure' },
@@ -58,10 +57,9 @@ export const siteNavLinks: SiteNavLink[] = [
     name: PRODUCT_SURFACE_NAME,
     pathname: '/national',
     href: '/national?drawer=overview',
-    icon: 'chart-column',
     children: metricsNavChildren('/national'),
   },
-  { name: 'Sources', pathname: '/data', icon: 'database' },
-  { name: 'Downloads', pathname: '/downloads', icon: 'download' },
-  { name: 'Documentation', pathname: '/docs', icon: 'library' },
+  { name: 'Sources', pathname: '/data' },
+  { name: 'Downloads', pathname: '/downloads' },
+  { name: 'Documentation', pathname: '/docs' },
 ];

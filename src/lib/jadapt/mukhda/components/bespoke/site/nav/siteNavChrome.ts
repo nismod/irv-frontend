@@ -59,7 +59,7 @@ export function getMobileNavLinkClassName(isActive: boolean, variant: 'top' | 'c
   const layout =
     variant === 'top'
       ? `flex w-full items-center gap-3 px-4 py-3 ${typeClassName({ step: 'label', presentation: 'comfortable' })}`
-      : `block py-1.5 pr-4 pl-11 ${typeClassName({ step: 'body' })}`;
+      : `block py-1.5 pr-4 pl-8 ${typeClassName({ step: 'body' })}`;
 
   let selected: string;
   if (!isActive) {
