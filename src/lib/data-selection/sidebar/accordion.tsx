@@ -32,11 +32,11 @@ export const AccordionSummary = styled((props: AccordionSummaryProps) => (
 
 export const AccordionDetails = styled(MuiAccordionDetails)({});
 
-export const AccordionTitle = ({ title, actions }) => {
+export const AccordionTitle = ({ title, actions, bold = false }) => {
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
       <Box sx={{ flexGrow: 1 }}>
-        <Typography>{title}</Typography>
+        <Typography sx={bold ? { fontWeight: 600 } : undefined}>{title}</Typography>
       </Box>
       <Box>{actions}</Box>
     </Box>
