@@ -21,7 +21,9 @@ export type SiteNavLink = {
   /**
    * Click destination when it differs from `pathname` — hash, query
    * (`?drawer=`), or another path. Leaf active matching uses this href’s
-   * path + search (see `isNavLeafActive`).
+   * path + search (see `isNavLeafActive`). On a branch with `children`, the
+   * desktop label links here and the dropdown still opens; the mobile sheet
+   * label only toggles the children.
    */
   href?: string;
   openInNewTab?: boolean;

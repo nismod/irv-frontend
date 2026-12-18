@@ -89,6 +89,11 @@ function SiteDesktopNavItem({ link, pathname, search }: SiteDesktopNavItemProps)
         <NavigationMenuTrigger
           className={getDesktopNavLinkClassName(isActive)}
           aria-current={isActive ? 'true' : undefined}
+          {...(link.href && {
+            // Label navigates on click; hover and ArrowDown still open the dropdown.
+            render: <Link href={link.href} {...getLinkProps(link)} />,
+            nativeButton: false,
+          })}
         >
           {link.name}
         </NavigationMenuTrigger>

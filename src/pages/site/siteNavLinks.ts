@@ -31,7 +31,9 @@ function metricsNavChild(basePath: string, drawer: NationalDrawerId): SiteNavLin
 }
 
 /**
- * Site nav. Map children match `/view/:view`.
+ * Site nav. Map children match `/view/:view`. On desktop, Map and Metrics
+ * labels link to their `href` and their dropdowns still open on hover; in the
+ * mobile sheet they only open their children.
  * Metrics children are drawer deep-links; rebuild hrefs with
  * `metricsNavChildren` when the country base changes (see `useSiteNavLinks`).
  */
@@ -42,6 +44,7 @@ export const siteNavLinks: SiteNavLink[] = [
   {
     name: 'Map',
     pathname: '/view',
+    href: '/view/hazard',
     icon: 'map',
     children: [
       { name: 'Hazard', pathname: '/view/hazard' },
@@ -54,6 +57,7 @@ export const siteNavLinks: SiteNavLink[] = [
   {
     name: PRODUCT_SURFACE_NAME,
     pathname: '/national',
+    href: '/national?drawer=overview',
     icon: 'chart-column',
     children: metricsNavChildren('/national'),
   },
