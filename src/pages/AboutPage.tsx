@@ -14,6 +14,7 @@ import {
   MiniBar,
 } from './ui/ArticleContainer';
 import { HeadingBox, HeadingBoxText } from './ui/HeadingBox';
+import { PartnerLogo } from './ui/PartnerLogo';
 
 function dateNowString() {
   const d = new Date(Date.now());
@@ -167,8 +168,8 @@ export const AboutPage = () => (
           }}
         >
           <ExtLink href="https://resilient-planet-data.org/">
-            <img
-              height="80"
+            <PartnerLogo
+              height={80}
               src="/logo-resilient-planet.png"
               style={{ marginTop: '2rem' }}
               alt="Resilient Planet Data Hub"
@@ -188,22 +189,22 @@ export const AboutPage = () => (
           }}
         >
           <ExtLink href="https://ukcgfi.org/">
-            <img height="60" src="/logo-cgfi.png" alt="CGFI" />
+            <PartnerLogo height={60} src="/logo-cgfi.png" alt="CGFI" />
           </ExtLink>
           <ExtLink href="https://resilientinvestment.org/">
-            <img height="80" src="/logo-ccri.png" alt="CCRI" />
+            <PartnerLogo height={80} src="/logo-ccri.png" alt="CCRI" />
           </ExtLink>
           <ExtLink href="https://www.cdri.world/">
-            <img height="70" src="/logo-cdri.png" alt="CDRI" />
+            <PartnerLogo height={70} src="/logo-cdri.png" alt="CDRI" />
           </ExtLink>
           <ExtLink href="https://www.globalquakemodel.org/who-we-are">
-            <img height="55" src="/logo-gem.png" alt="GEM" />
+            <PartnerLogo height={55} src="/logo-gem.png" alt="GEM" />
           </ExtLink>
           <ExtLink href="https://www.insdevforum.org/">
-            <img height="40" src="/logo-idf.png" alt="IDF" />
+            <PartnerLogo height={40} src="/logo-idf.png" alt="IDF" />
           </ExtLink>
           <ExtLink href="https://www.undrr.org/">
-            <img height="50" src="/logo-undrr.png" alt="UNDRR" />
+            <PartnerLogo height={50} src="/logo-undrr.png" alt="UNDRR" />
           </ExtLink>
         </Stack>
 
@@ -226,22 +227,22 @@ export const AboutPage = () => (
           }}
         >
           <ExtLink href="https://www.ukri.org/councils/nerc/">
-            <img height="60" src="/logo-nerc.png" alt="NERC" />
+            <PartnerLogo height={60} src="/logo-nerc.png" alt="NERC" />
           </ExtLink>
           <ExtLink href="https://www.worldbank.org/en/home">
-            <img height="40" src="/logo-wbg.png" alt="World Bank Group" />
+            <PartnerLogo height={40} src="/logo-wbg.png" alt="World Bank Group" />
           </ExtLink>
           <ExtLink href="https://www.insdevforum.org/">
-            <img height="40" src="/logo-idf.png" alt="IDF" />
+            <PartnerLogo height={40} src="/logo-idf.png" alt="IDF" />
           </ExtLink>
           <ExtLink href="https://www.gov.uk/international/international-aid-and-development">
-            <img height="100" src="/logo-uk-aid.png" alt="UK Aid" />
+            <PartnerLogo height={100} src="/logo-uk-aid.png" alt="UK Aid" />
           </ExtLink>
           <ExtLink href="https://climatecompatiblegrowth.com/">
-            <img height="100" src="/logo-ccg.png" alt="Climate Compatible Growth" />
+            <PartnerLogo height={100} src="/logo-ccg.png" alt="Climate Compatible Growth" />
           </ExtLink>
           <ExtLink href="https://gca.org/">
-            <img height="80" src="/logo-gca.png" alt="Global Centre on Adaptation" />
+            <PartnerLogo height={80} src="/logo-gca.png" alt="Global Centre on Adaptation" />
           </ExtLink>
         </Stack>
 

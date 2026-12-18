@@ -7,7 +7,6 @@ import { SiteWordmark } from '@/pages/site/SiteWordmark';
 import { useSiteNavLinks } from '@/pages/site/useSiteNavLinks';
 
 import '@/lib/jadapt/jadapt.css';
-import '@/pages/site/legacyImgHeight.css';
 
 /**
  * Pathless parent: one mukhda site shell for Root, National, and Docs routes.
