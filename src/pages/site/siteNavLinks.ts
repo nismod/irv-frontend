@@ -12,16 +12,21 @@ import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 /**
  * Metrics drawer leaves for one national base path (`/national` or
  * `/national/:iso3`). `pathname` stays `/national` for prefix active matching.
+ * Queryless `/national` restores the last drawer, so Overview keeps
+ * `?drawer=overview` on that entry. Country Overview stays off the query.
  */
 export function metricsNavChildren(basePath: string): SiteNavLink[] {
   return NATIONAL_DRAWER_IDS.map((drawer) => metricsNavChild(basePath, drawer));
 }
 
 function metricsNavChild(basePath: string, drawer: NationalDrawerId): SiteNavLink {
+  // Omit the default drawer only on a country path. `/national` must name Overview.
+  const defaultDrawer = basePath === '/national' ? undefined : nationalDrawerParam.defaultValue;
+
   return {
     name: nationalDrawerLabels[drawer],
     pathname: '/national',
-    href: drawerParamHref(basePath, drawer, nationalDrawerParam.defaultValue),
+    href: drawerParamHref(basePath, drawer, defaultDrawer),
   };
 }
 
