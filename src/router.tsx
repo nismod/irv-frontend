@@ -9,7 +9,6 @@ import { ArticlesIndexPage } from './pages/articles/ArticlesIndexPage';
 import { loader as articleSlugLoader, ArticleSlugPage } from './pages/articles/ArticleSlugPage';
 import { DataSourcesPage } from './pages/DataSourcesPage';
 import { docsRoute } from './pages/docs/docs-routes';
-import { GuidePage } from './pages/GuidePage';
 import { IntroPage } from './pages/IntroPage';
 import { nationalRoute } from './pages/national/national-routes';
 import { RootErrorRoute, RootRoute } from './pages/root';
@@ -41,7 +40,7 @@ const rootChildren: RouteObject[] = [
   },
   {
     path: '/guide',
-    element: <GuidePage />,
+    loader: () => redirect('/docs/guide'),
   },
   {
     path: '/data',

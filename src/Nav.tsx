@@ -102,7 +102,7 @@ const secondaryNavItems = [
     title: 'About',
   },
   {
-    to: '/guide',
+    to: '/docs/guide',
     title: 'Guide',
   },
   {

@@ -33,7 +33,6 @@ function metricsNavChild(basePath: string, drawer: NationalDrawerId): SiteNavLin
 export const islandNavLinks: SiteNavLink[] = [
   { name: 'Home', pathname: '/', icon: 'home' },
   { name: 'About', pathname: '/about', icon: 'info' },
-  { name: 'Guide', pathname: '/guide', icon: 'book-open' },
   { name: 'Articles', pathname: '/articles', icon: 'newspaper' },
   {
     name: 'Map',
