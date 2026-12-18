@@ -1,12 +1,12 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchRiverFlooding } from '@/pages/national/hazard/river-flooding/fetchRiverFlooding';
 import type {
   RiverFloodMetric,
   RiverFloodReturnPeriod,
 } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /** River flooding values for one country, grain, return period, and metric. */
 export function useRiverFloodingMetrics(

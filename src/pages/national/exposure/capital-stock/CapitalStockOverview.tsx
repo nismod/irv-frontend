@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { CapitalStockControlsPanel } from '@/pages/national/exposure/capital-stock/CapitalStockControlsPanel';
 import { CapitalStockFiguresBody } from '@/pages/national/exposure/capital-stock/CapitalStockFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Country capital stock overview: controls as the first masonry tile, then

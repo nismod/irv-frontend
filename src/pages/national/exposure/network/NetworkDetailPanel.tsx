@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
 import { NetworkFiguresBody } from '@/pages/national/exposure/network/NetworkFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 type NetworkDetailPanelProps = {
   card: NetworkCard;

@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { nationalIso3Href, type NationalIso3 } from '@/pages/national/nationalIso3';
+import { nationalIso3Href, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 /** Push `/national/{iso3}` and keep the current query. */
 export function useNationalIso3Navigation(iso3: NationalIso3) {

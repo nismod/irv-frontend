@@ -1,7 +1,7 @@
 import { fetchNationalJson } from '@/pages/national/api/nationalApi';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { AbsolutePercentageMode } from '@/pages/national/shared/controls/absolutePercentage';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';

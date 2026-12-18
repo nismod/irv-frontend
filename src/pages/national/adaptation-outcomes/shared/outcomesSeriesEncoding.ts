@@ -6,7 +6,7 @@ import type {
   OutcomeWealthGroup,
 } from '@/pages/national/adaptation-outcomes/outcome-metric/outcomeMetric';
 import type { OutcomesCardId } from '@/pages/national/adaptation-outcomes/shared/outcomesCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 export type OutcomesPublishedMetric =
   | 'area_dry_proofed'

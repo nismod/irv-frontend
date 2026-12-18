@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RiskCapitalStockCurveBlock } from '@/pages/national/risk/capital-stock/RiskCapitalStockCurveBlock';
 import { RiskCapitalStockRankingChart } from '@/pages/national/risk/capital-stock/RiskCapitalStockRankingChart';
 import { RiskCapitalStockSectorDetailChart } from '@/pages/national/risk/capital-stock/RiskCapitalStockSectorDetailChart';

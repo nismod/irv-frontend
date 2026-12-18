@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 
-import { DEFAULT_NATIONAL_ISO3, type NationalIso3 } from '@/pages/national/nationalIso3';
+import { DEFAULT_NATIONAL_ISO3, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 /**
  * Session-only last visited ISO3 for bare `/national`.

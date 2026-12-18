@@ -4,10 +4,10 @@ import {
 } from '@/pages/national/adaptation-potential/flood/fetchFlood';
 import type { FloodCardId } from '@/pages/national/adaptation-potential/flood/floodCard';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 
 /** Flood-protection choropleth series for one card encoding. */
 export function useFloodMetrics(

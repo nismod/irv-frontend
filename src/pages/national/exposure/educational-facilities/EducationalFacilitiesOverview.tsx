@@ -1,7 +1,7 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useEducationalFacilitiesLayerControls } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesAtoms';
 import { FacilityControlsPanel } from '@/pages/national/exposure/facility/FacilityControlsPanel';
 import { FacilityFiguresBody } from '@/pages/national/exposure/facility/FacilityFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Country educational facilities: controls as the first masonry tile (metric,

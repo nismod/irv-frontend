@@ -1,4 +1,4 @@
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 /** Adaptation Outcomes layer ids that share the outcomes metrics shell. */
 export type OutcomesCardId =

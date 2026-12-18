@@ -1,4 +1,4 @@
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { DirectDamageClassChart } from '@/pages/national/risk/infrastructure-network/DirectDamageClassChart';
 import {
   directDamageHazardLabel,

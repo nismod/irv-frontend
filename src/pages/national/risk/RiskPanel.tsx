@@ -1,7 +1,7 @@
 import { DrawerSection } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/drawer/DrawerSection';
 import { DrawerSectionSeparator } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/drawer/DrawerSectionSeparator';
 
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { RiskCapitalStockCard } from '@/pages/national/risk/capital-stock/RiskCapitalStockCard';
 import { InfrastructureNetworkCards } from '@/pages/national/risk/infrastructure-network/InfrastructureNetworkCards';
 import { RiskPopulationCard } from '@/pages/national/risk/population/RiskPopulationCard';

@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchNetworkProfile } from '@/pages/national/exposure/network/fetchNetwork';
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Absolute network length for one admin unit (country ISO3 or pin).

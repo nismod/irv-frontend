@@ -1,13 +1,16 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import {
   populationMixSegmentCaption,
   populationMixTotalSummary,
 } from '@/pages/national/exposure/population/populationShare';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import { useRiskPopulationLayerControls } from '@/pages/national/risk/population/riskPopulationAtoms';
 import {
   RISK_POPULATION_MIX_TOTAL_LABEL,

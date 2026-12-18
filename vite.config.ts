@@ -32,7 +32,7 @@ export default defineConfig({
       ...mdx({ include: /\.mdx$/ }),
     },
     react(),
-    // Processes island CSS (`jadapt.css`) when something imports it.
+    // Processes `jadapt.css` when something imports it.
     tailwindcss(),
     svgrPlugin(),
     qrcode({
@@ -49,7 +49,7 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
     alias: {
-      // Island libs resolve before the catch-all `@` → `src` mapping.
+      // jadapt libs resolve before the catch-all `@` → `src` mapping.
       '@/lib/mukhda': fileURLToPath(new URL('./src/lib/jadapt/mukhda', import.meta.url)),
       '@/lib/playfair': fileURLToPath(new URL('./src/lib/jadapt/playfair', import.meta.url)),
       '@/lib/portolano': fileURLToPath(new URL('./src/lib/jadapt/portolano', import.meta.url)),

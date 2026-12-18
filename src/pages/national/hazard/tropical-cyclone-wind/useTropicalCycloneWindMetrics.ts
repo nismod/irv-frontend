@@ -1,4 +1,6 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchTropicalCycloneWind } from '@/pages/national/hazard/tropical-cyclone-wind/fetchTropicalCycloneWind';
 import type {
   WindDisplayMode,
@@ -6,8 +8,6 @@ import type {
   WindThreshold,
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /** Wind values for one country, grain, RP, threshold, and display mode. */
 export function useTropicalCycloneWindMetrics(

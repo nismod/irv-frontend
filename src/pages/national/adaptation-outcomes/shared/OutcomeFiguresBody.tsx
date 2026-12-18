@@ -37,8 +37,8 @@ import {
 } from '@/pages/national/adaptation-outcomes/shared/outcomesStackedRows';
 import type { OutcomesFill } from '@/pages/national/adaptation-outcomes/shared/useOutcomesFill';
 import { useOutcomesProfile } from '@/pages/national/adaptation-outcomes/shared/useOutcomesProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { useNationalLayerSeriesEnabled } from '@/pages/national/catalogue/nationalLayers';
 import { PlaceStackedBenefitsChart } from '@/pages/national/shared/composition/PlaceStackedBenefitsChart';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 import { compactUsdFormatter, USD_PER_YEAR_LABEL } from '@/pages/national/shared/format/usdFormat';

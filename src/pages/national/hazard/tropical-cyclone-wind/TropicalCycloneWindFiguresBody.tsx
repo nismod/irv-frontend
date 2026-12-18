@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useTropicalCycloneWindLayerControls } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindAtoms';
 import { TROPICAL_CYCLONE_WIND_EMPTY } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { TropicalCycloneWindCurveBlock } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindCurveBlock';
@@ -9,7 +10,6 @@ import { TropicalCycloneWindExposedAreaChart } from '@/pages/national/hazard/tro
 import { TropicalCycloneWindRankingChart } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindRankingChart';
 import { useTropicalCycloneWindLadder } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindLadder';
 import { useTropicalCycloneWindProfile } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';
 

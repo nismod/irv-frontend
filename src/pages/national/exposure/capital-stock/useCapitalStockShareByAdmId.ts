@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useCapitalStockLayerControls } from '@/pages/national/exposure/capital-stock/capitalStockAtoms';
 import { capitalStockQueryDisplayMode } from '@/pages/national/exposure/capital-stock/fetchCapitalStock';
 import { useCapitalStockMetrics } from '@/pages/national/exposure/capital-stock/useCapitalStockMetrics';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { absoluteByAdmId } from '@/pages/national/shared/ranking/absoluteByAdmId';
 import { EMPTY_NATIONAL_REGIONS } from '@/pages/national/shared/series/emptyNationalRegions';
 

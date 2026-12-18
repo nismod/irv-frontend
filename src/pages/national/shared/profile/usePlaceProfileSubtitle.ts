@@ -1,9 +1,9 @@
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
 import {
   ADMIN_LEVEL_0_LABEL,
   nationalAdminLevelReadout,
-} from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
+} from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { placeScopeSubtitle } from '@/pages/national/shared/profile/profileBlockTitle';
 
 /**

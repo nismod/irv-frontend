@@ -7,7 +7,7 @@ import {
 } from '@/pages/national/adaptation-potential/nbs/fetchNbs';
 import type { NbsCardId } from '@/pages/national/adaptation-potential/nbs/nbsCard';
 import { useNbsProfile } from '@/pages/national/adaptation-potential/nbs/useNbsProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 type NbsCostClassScope = Pick<NbsSeriesDims, 'landUse' | 'shoreline'>;
 

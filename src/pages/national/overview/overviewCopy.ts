@@ -1,3 +1,6 @@
+/** Country heading subtitle on the Overview scroll panel. */
+export const OVERVIEW_SUBTITLE = 'National climate risk summary';
+
 /** Sticky on-this-page label — shorter than the section / drawer title. */
 export const OVERVIEW_NAV_ADAPTATION_LABEL = 'Adaptation';
 

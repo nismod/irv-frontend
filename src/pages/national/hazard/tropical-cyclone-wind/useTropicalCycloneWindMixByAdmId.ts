@@ -2,6 +2,8 @@ import { useMemo } from 'react';
 
 import type { RankedStackPart } from '@/lib/playfair/charts/band/stacked/buildRankedStackedBarItems';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useTropicalCycloneWindLayerControls } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindAtoms';
 import {
   windMixSegmentsForThreshold,
@@ -18,8 +20,6 @@ import {
   useTropicalCycloneWindThresholdLadder,
   type WindThresholdLadder,
 } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindThresholdLadder';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   mixPartsByAdmId,
   type MixFromMetricQueries,

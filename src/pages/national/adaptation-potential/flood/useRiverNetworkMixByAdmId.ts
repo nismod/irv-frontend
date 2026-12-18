@@ -5,9 +5,9 @@ import {
   FLOOD_URBANISATION_BANDS,
 } from '@/pages/national/adaptation-potential/flood/floodCopy';
 import { useFloodMetrics } from '@/pages/national/adaptation-potential/flood/useFloodMetrics';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import {
   mixFromMetricQueries,
   type MixFromMetricQueries,

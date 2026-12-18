@@ -1,13 +1,16 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import {
   capitalStockMixSegmentCaption,
   capitalStockMixTotalSummary,
 } from '@/pages/national/exposure/capital-stock/capitalStockShare';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import { useRiskCapitalStockLayerControls } from '@/pages/national/risk/capital-stock/riskCapitalStockAtoms';
 import {
   RISK_CAPITAL_STOCK_MIX_TOTAL_LABEL,

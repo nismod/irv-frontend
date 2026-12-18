@@ -1,7 +1,7 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RoadsClassChart } from '@/pages/national/exposure/roads/RoadsClassChart';
 import { buildRoadsClassRows } from '@/pages/national/exposure/roads/roadsProfile';
 import { useRoadsProfile } from '@/pages/national/exposure/roads/useRoadsProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';
 import { usePlaceProfileSubtitle } from '@/pages/national/shared/profile/usePlaceProfileSubtitle';
 

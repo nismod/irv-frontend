@@ -1,5 +1,5 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { NetworkFiguresBody } from '@/pages/national/exposure/network/NetworkFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Country rail: Top 10 by length with the national Total on the ranking.

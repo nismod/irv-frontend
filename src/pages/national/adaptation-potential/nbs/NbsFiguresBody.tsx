@@ -25,8 +25,8 @@ import {
 import { useRiverCatchmentRestorationLayerControls } from '@/pages/national/adaptation-potential/river-catchment-restoration/riverCatchmentRestorationAtoms';
 import { useSlopeVegetationLayerControls } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationAtoms';
 import type { LandUse } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationCopy';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 import {
   isCategoryOptionId,

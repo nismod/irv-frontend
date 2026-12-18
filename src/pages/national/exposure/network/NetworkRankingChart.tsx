@@ -19,6 +19,9 @@ import { StatCell } from '@/lib/playfair/figure/StatCell';
 import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 
 import { useNationalGeography } from '@/pages/national/boundaries/useNationalGeography';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
 import { networkTotalCellInfo } from '@/pages/national/exposure/network/networkCopy';
 import {
@@ -29,9 +32,6 @@ import {
 import { useNetworkFill } from '@/pages/national/exposure/network/useNetworkFill';
 import { useNetworkProfile } from '@/pages/national/exposure/network/useNetworkProfile';
 import { isNationalQueryPending } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import { profileAdmId } from '@/pages/national/shared/profile/profileAdmId';
 import {
   chartSubtitle,

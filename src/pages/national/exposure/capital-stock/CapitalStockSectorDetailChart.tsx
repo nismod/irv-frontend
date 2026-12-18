@@ -1,8 +1,8 @@
 import { barMarkValue } from '@/lib/playfair/charts/band/bar/barMarkValue';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useCapitalStockLayerControls } from '@/pages/national/exposure/capital-stock/capitalStockAtoms';
 import { useCapitalStockProfile } from '@/pages/national/exposure/capital-stock/useCapitalStockProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { buildCapitalStockSectorRows } from '@/pages/national/shared/composition/capitalStockComposition';
 import { CapitalStockSectorChart } from '@/pages/national/shared/composition/CapitalStockSectorChart';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';

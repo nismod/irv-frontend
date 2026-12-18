@@ -1,6 +1,6 @@
 import { NbsDetailPanel } from '@/pages/national/adaptation-potential/nbs/NbsDetailPanel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 /** Opaque-pane body for Slope Vegetation. */
 export function SlopeVegetationDetailPanel({ iso3 }: { iso3: NationalIso3 }) {

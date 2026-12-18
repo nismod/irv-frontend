@@ -4,6 +4,7 @@ import { ChartSection } from '@/lib/playfair/charts/shared/ChartSection';
 import { ChartSelectedCaption } from '@/lib/playfair/charts/shared/ChartSelectedCaption';
 import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useTropicalCycloneWindLayerControls } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindAtoms';
 import {
   TROPICAL_CYCLONE_WIND_EXPOSED_AREA_TITLE,
@@ -15,7 +16,6 @@ import {
 import { buildTropicalCycloneWindReturnPeriodSeries } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCurve';
 import { tropicalCycloneWindValueFormatter } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindFormat';
 import { useTropicalCycloneWindLadder } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindLadder';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   formatReturnPeriodTooltipX,
   nextAllowedReturnPeriodSelection,

@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchDirectDamageProfile } from '@/pages/national/risk/infrastructure-network/fetchDirectDamage';
 import type {
   InfrastructureType,

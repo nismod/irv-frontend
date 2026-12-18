@@ -21,11 +21,14 @@ import {
 import type { FloodFill } from '@/pages/national/adaptation-potential/flood/useFloodFill';
 import { useFloodProfile } from '@/pages/national/adaptation-potential/flood/useFloodProfile';
 import { useRiverNetworkMixByAdmId } from '@/pages/national/adaptation-potential/flood/useRiverNetworkMixByAdmId';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import { roadsMixSegmentCaption } from '@/pages/national/exposure/roads/roadsShare';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import { profileAdmId } from '@/pages/national/shared/profile/profileAdmId';
 import {
   chartSubtitle,

@@ -3,7 +3,7 @@ import type { SegmentedControlOption } from '@/lib/mukhda/components/bespoke/tog
 import type {
   NationalAdminLevel,
   NationalAdminLevelOptionId,
-} from '@/pages/national/nationalAdminLevel';
+} from '@/pages/national/catalogue/nationalAdminLevel';
 
 /** Field chrome for country + admin grain. */
 export const COUNTRY_LABEL = 'Country';

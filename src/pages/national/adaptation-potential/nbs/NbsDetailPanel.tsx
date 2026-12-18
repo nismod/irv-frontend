@@ -1,6 +1,6 @@
 import type { NbsCardId } from '@/pages/national/adaptation-potential/nbs/nbsCard';
 import { NbsFiguresBody } from '@/pages/national/adaptation-potential/nbs/NbsFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 type NbsDetailPanelProps = {
   iso3: NationalIso3;

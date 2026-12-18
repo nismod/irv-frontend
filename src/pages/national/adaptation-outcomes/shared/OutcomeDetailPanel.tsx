@@ -5,8 +5,8 @@ import type { OutcomesScenarioDims } from '@/pages/national/adaptation-outcomes/
 import { OutcomeFiguresBody } from '@/pages/national/adaptation-outcomes/shared/OutcomeFiguresBody';
 import type { OutcomesCardId } from '@/pages/national/adaptation-outcomes/shared/outcomesCard';
 import { useOutcomesFill } from '@/pages/national/adaptation-outcomes/shared/useOutcomesFill';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 type OutcomeDetailPanelProps = {
   iso3: NationalIso3;

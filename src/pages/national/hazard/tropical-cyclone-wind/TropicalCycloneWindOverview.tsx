@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { TropicalCycloneWindControlsPanel } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindControlsPanel';
 import { TropicalCycloneWindFiguresBody } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Country tropical cyclone wind overview: controls as the first masonry tile,

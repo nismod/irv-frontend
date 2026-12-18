@@ -3,10 +3,10 @@ import { useLocation } from 'react-router-dom';
 
 import type { SiteNavLink } from '@/lib/mukhda/components/bespoke/site/nav/siteNavLink';
 
-import { islandNavLinks, metricsNavChildren } from '@/pages/site/islandNavLinks';
+import { metricsNavChildren, siteNavLinks } from '@/pages/site/siteNavLinks';
 
 /** `/national` or `/national/:iso3` when the current path is under a country. */
-export function nationalMetricsBasePath(pathname: string): string {
+function nationalMetricsBasePath(pathname: string): string {
   const match = /^\/national\/([^/]+)/.exec(pathname);
   return match ? `/national/${match[1]}` : '/national';
 }
@@ -16,16 +16,16 @@ function isMetricsNavBranch(link: SiteNavLink): boolean {
 }
 
 /**
- * Island nav with Metrics drawer hrefs pointed at the current country base
+ * Site nav with Metrics drawer hrefs pointed at the current country base
  * when browsing `/national/:iso3`.
  */
-export function useIslandNavLinks(): SiteNavLink[] {
+export function useSiteNavLinks(): SiteNavLink[] {
   const { pathname } = useLocation();
   const metricsBase = nationalMetricsBasePath(pathname);
 
   return useMemo(
     () =>
-      islandNavLinks.map((link) => {
+      siteNavLinks.map((link) => {
         if (!isMetricsNavBranch(link)) {
           return link;
         }

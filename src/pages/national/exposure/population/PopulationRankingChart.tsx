@@ -1,5 +1,8 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { usePopulationLayerControls } from '@/pages/national/exposure/population/populationAtoms';
 import {
   POPULATION_MIX_SEGMENTS,
@@ -11,9 +14,6 @@ import {
 } from '@/pages/national/exposure/population/populationShare';
 import { usePopulationFill } from '@/pages/national/exposure/population/usePopulationFill';
 import { usePopulationMixByAdmId } from '@/pages/national/exposure/population/usePopulationMixByAdmId';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import { demographicGroupLabel } from '@/pages/national/shared/controls/demographicGroups';
 import {
   chartSubtitle,

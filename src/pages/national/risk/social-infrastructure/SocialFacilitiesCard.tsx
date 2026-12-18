@@ -3,8 +3,10 @@ import type { ReactNode } from 'react';
 import { ExpandableCardSections } from '@/lib/mukhda/components/bespoke/card/expandable/ExpandableCardSections';
 import { VisibilityCard } from '@/lib/mukhda/components/bespoke/card/expandable/VisibilityCard';
 
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useSocialFacilitiesLayerControls } from '@/pages/national/risk/social-infrastructure/socialFacilitiesAtoms';
 import {
   SOCIAL_FACILITIES_DESCRIPTION,
@@ -13,6 +15,7 @@ import {
 import { SocialFacilitiesFields } from '@/pages/national/risk/social-infrastructure/SocialFacilitiesFields';
 import { useSocialInfrastructureScenarioControls } from '@/pages/national/risk/social-infrastructure/socialInfrastructureScenarioAtoms';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 /**
  * Facility Damage card. Facility type and flood RP are shared with Disrupted

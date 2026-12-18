@@ -3,8 +3,10 @@ import type { ReactNode } from 'react';
 import { ExpandableCardSections } from '@/lib/mukhda/components/bespoke/card/expandable/ExpandableCardSections';
 import { VisibilityCard } from '@/lib/mukhda/components/bespoke/card/expandable/VisibilityCard';
 
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useDirectDamageLayerControls } from '@/pages/national/risk/infrastructure-network/directDamageAtoms';
 import {
   DIRECT_DAMAGE_DESCRIPTION,
@@ -13,6 +15,7 @@ import {
 import { DirectDamageFields } from '@/pages/national/risk/infrastructure-network/DirectDamageFields';
 import { useInfrastructureNetworkRiskControls } from '@/pages/national/risk/infrastructure-network/infrastructureNetworkRiskAtoms';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 /**
  * Direct Damage card. Hazard and infrastructure type are shared with

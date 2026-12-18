@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RiskPopulationAgeDetailChart } from '@/pages/national/risk/population/RiskPopulationAgeChart';
 import { useRiskPopulationLayerControls } from '@/pages/national/risk/population/riskPopulationAtoms';
 import { RiskPopulationConcentrationCurve } from '@/pages/national/risk/population/RiskPopulationConcentrationCurve';

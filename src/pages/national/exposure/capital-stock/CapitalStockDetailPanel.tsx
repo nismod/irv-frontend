@@ -1,5 +1,5 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { CapitalStockFiguresBody } from '@/pages/national/exposure/capital-stock/CapitalStockFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 type CapitalStockDetailPanelProps = {
   iso3: NationalIso3;

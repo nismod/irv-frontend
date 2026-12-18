@@ -2,7 +2,7 @@ import { useChartFeatureInteraction } from '@/lib/pawehe/session/useChartFeature
 import { useChartHighlight } from '@/lib/playfair/charts/shared/interaction/useChartHighlight';
 
 import { NATIONAL_GEOGRAPHY_LAYER_ID } from '@/pages/national/boundaries/useNationalGeography';
-import { NATIONAL_SCOPE } from '@/pages/national/nationalDrawers';
+import { NATIONAL_SCOPE } from '@/pages/national/catalogue/nationalDrawers';
 import { useNationalFigureMode } from '@/pages/national/shared/profile/nationalFigureScope';
 import {
   NATIONAL_OVERVIEW_RANKING_LIMIT,

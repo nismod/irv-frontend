@@ -15,28 +15,28 @@ import { drawerParamHref } from '@/lib/pawehe/session/drawerParam';
 import { docSectionHref } from '@/pages/docs/docCatalogue';
 import { ADAPTATION_OUTCOMES_DRAWER_TITLE } from '@/pages/national/adaptation-outcomes/AdaptationOutcomesPanelCopy';
 import { ADAPTATION_POTENTIAL_DRAWER_TITLE } from '@/pages/national/adaptation-potential/AdaptationPotentialPanelCopy';
-import { EXPOSURE_DRAWER_TITLE } from '@/pages/national/exposure/ExposurePanelCopy';
-import { HAZARD_DRAWER_TITLE } from '@/pages/national/hazard/HazardPanelCopy';
-import {
-  LAYER_RESOURCE_DOCUMENTATION_LABEL,
-  LAYER_RESOURCE_MAP_LABEL,
-} from '@/pages/national/layerResourceCopy';
 import {
   nationalAdminLevelOptionId,
   parseNationalAdminLevel,
   useNationalAdminLevel,
-} from '@/pages/national/nationalAdminLevel';
-import { nationalDrawerParam, type NationalDrawerId } from '@/pages/national/nationalDrawers';
+} from '@/pages/national/catalogue/nationalAdminLevel';
+import {
+  nationalDrawerParam,
+  type NationalDrawerId,
+} from '@/pages/national/catalogue/nationalDrawers';
 import {
   ADMIN_LEVEL_LABEL,
   COUNTRY_LABEL,
   NATIONAL_ADMIN_LEVEL_OPTIONS,
-} from '@/pages/national/nationalGeographyCopy';
+} from '@/pages/national/catalogue/nationalGeographyCopy';
 import {
   NATIONAL_ISO3_IDS,
   NATIONAL_ISO3_LABELS,
   type NationalIso3,
-} from '@/pages/national/nationalIso3';
+} from '@/pages/national/catalogue/nationalIso3';
+import { useNationalIso3Navigation } from '@/pages/national/catalogue/useNationalIso3Navigation';
+import { EXPOSURE_DRAWER_TITLE } from '@/pages/national/exposure/ExposurePanelCopy';
+import { HAZARD_DRAWER_TITLE } from '@/pages/national/hazard/HazardPanelCopy';
 import { AdaptationOutcomesSection } from '@/pages/national/overview/AdaptationOutcomesSection';
 import { AdaptationPotentialSection } from '@/pages/national/overview/AdaptationPotentialSection';
 import { ExposureSection } from '@/pages/national/overview/ExposureSection';
@@ -50,14 +50,18 @@ import {
   OVERVIEW_NAV_OUTCOMES_LABEL,
   OVERVIEW_NAV_TOP_LABEL,
   OVERVIEW_RISK_DESCRIPTION,
+  OVERVIEW_SUBTITLE,
   OVERVIEW_VULNERABILITY_DESCRIPTION,
 } from '@/pages/national/overview/overviewCopy';
 import { useOverviewSectionShown } from '@/pages/national/overview/overviewDeferredBody';
 import { RiskSection } from '@/pages/national/overview/RiskSection';
-import { useNationalIso3Navigation } from '@/pages/national/overview/useNationalIso3Navigation';
 import { VulnerabilitySection } from '@/pages/national/overview/VulnerabilitySection';
 import { RISK_DRAWER_TITLE } from '@/pages/national/risk/RiskPanelCopy';
 import { NationalFigureScope } from '@/pages/national/shared/profile/nationalFigureScope';
+import {
+  LAYER_RESOURCE_DOCUMENTATION_LABEL,
+  LAYER_RESOURCE_MAP_LABEL,
+} from '@/pages/national/stage/layerResourceCopy';
 import { VULNERABILITY_DRAWER_TITLE } from '@/pages/national/vulnerability/VulnerabilityPanelCopy';
 
 import '@/pages/national/shared/detail/nationalStagePacking.css';
@@ -242,6 +246,14 @@ export function NationalOverview({ iso3 }: { iso3: NationalIso3 }) {
               <SurfaceTitle level="display" className="leading-none">
                 {NATIONAL_ISO3_LABELS[iso3]}
               </SurfaceTitle>
+              <TypeText
+                as="p"
+                step="body"
+                emphasis="muted"
+                className="mt-(--muk-stage-opaque-pane-title-subtitle-gap)"
+              >
+                {OVERVIEW_SUBTITLE}
+              </TypeText>
             </div>
             <div className="flex max-w-full flex-wrap items-end gap-(--muk-size-space-base)">
               <div className="w-96 max-w-full">

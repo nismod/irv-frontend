@@ -4,6 +4,12 @@ import { buildSequentialColorScale } from '@/lib/playfair/scales/channels/color/
 import type { SequentialColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useRoadsLayerControls } from '@/pages/national/exposure/roads/roadsAtoms';
 import {
   ROADS_MEASURE_TITLE,
@@ -15,9 +21,6 @@ import { useRoadsMetrics } from '@/pages/national/exposure/roads/useRoadsMetrics
 import { useRoadsShareByAdmId } from '@/pages/national/exposure/roads/useRoadsShareByAdmId';
 import { nationalFillQueryPending } from '@/pages/national/loading/nationalFillQueryPending';
 import type { NationalQueryPendingInput } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import { compactKmFormatter, kmFormatter } from '@/pages/national/shared/format/kmFormat';
 import { NO_DATA_LABEL } from '@/pages/national/shared/profile/profileCellLabels';
 import { EMPTY_NATIONAL_REGIONS } from '@/pages/national/shared/series/emptyNationalRegions';

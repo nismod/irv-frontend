@@ -1,6 +1,6 @@
 import { ChartSelectedCaption } from '@/lib/playfair/charts/shared/ChartSelectedCaption';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { DamagedFacilitiesChart } from '@/pages/national/risk/social-infrastructure/DamagedFacilitiesChart';
 import { useSocialFacilitiesLayerControls } from '@/pages/national/risk/social-infrastructure/socialFacilitiesAtoms';
 import {

@@ -21,10 +21,10 @@ import type { ContinuousColorScale } from '@/lib/playfair/scales/channels/color/
 
 import type { OutcomesFill } from '@/pages/national/adaptation-outcomes/shared/useOutcomesFill';
 import { useNationalGeography } from '@/pages/national/boundaries/useNationalGeography';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { isNationalQueryPending } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   chartSubtitle,
   placeScopeSubtitle,

@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { populationQueryDisplayMode } from '@/pages/national/exposure/population/fetchPopulation';
 import { usePopulationLayerControls } from '@/pages/national/exposure/population/populationAtoms';
 import { usePopulationMetrics } from '@/pages/national/exposure/population/usePopulationMetrics';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { AbsolutePercentageMode } from '@/pages/national/shared/controls/absolutePercentage';
 import { absoluteByAdmId } from '@/pages/national/shared/ranking/absoluteByAdmId';
 import { EMPTY_NATIONAL_REGIONS } from '@/pages/national/shared/series/emptyNationalRegions';

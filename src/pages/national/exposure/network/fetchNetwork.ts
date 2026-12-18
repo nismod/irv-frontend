@@ -1,8 +1,8 @@
 import { fetchNationalJson } from '@/pages/national/api/nationalApi';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';
 
 export type NetworkResponse = {

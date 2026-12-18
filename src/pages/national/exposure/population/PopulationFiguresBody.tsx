@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { PopulationAgeDetailChart } from '@/pages/national/exposure/population/PopulationAgeChart';
 import { PopulationRankingChart } from '@/pages/national/exposure/population/PopulationRankingChart';
 import { PopulationSexDetailChart } from '@/pages/national/exposure/population/PopulationSexChart';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 
 type PopulationFiguresBodyProps = {

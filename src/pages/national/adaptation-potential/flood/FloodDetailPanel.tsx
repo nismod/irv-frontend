@@ -1,6 +1,6 @@
 import type { FloodCardId } from '@/pages/national/adaptation-potential/flood/floodCard';
 import { FloodFiguresBody } from '@/pages/national/adaptation-potential/flood/FloodFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 type FloodDetailPanelProps = {
   iso3: NationalIso3;

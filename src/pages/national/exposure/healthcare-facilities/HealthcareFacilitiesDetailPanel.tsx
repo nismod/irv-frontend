@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { FacilityDetailPanel } from '@/pages/national/exposure/facility/FacilityDetailPanel';
 import { useHealthcareFacilitiesLayerControls } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesAtoms';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Opaque-pane body for Healthcare Facilities — closes over that card's session.

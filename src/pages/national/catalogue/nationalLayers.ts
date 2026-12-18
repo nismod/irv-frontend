@@ -13,7 +13,7 @@ import {
   NATIONAL_SCOPE,
   nationalDrawerParam,
   type NationalDrawerId,
-} from '@/pages/national/nationalDrawers';
+} from '@/pages/national/catalogue/nationalDrawers';
 import { useNationalFigureMode } from '@/pages/national/shared/profile/nationalFigureScope';
 
 /** Ids for the national layer cards. */

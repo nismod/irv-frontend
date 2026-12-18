@@ -70,7 +70,7 @@ const config: StorybookConfig = {
   ],
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   framework: '@storybook/react-vite',
-  // Serve `public/` so island CSS can load `/fonts/Inter*.woff2`.
+  // Serve `public/` so `jadapt.css` can load `/fonts/Inter*.woff2`.
   staticDirs: ['../public'],
   async viteFinal(viteConfig) {
     return mergeConfig(viteConfig, {

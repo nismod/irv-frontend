@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useEducationalFacilitiesLayerControls } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesAtoms';
 import { FacilityDetailPanel } from '@/pages/national/exposure/facility/FacilityDetailPanel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Opaque-pane body for Educational Facilities — closes over that card's session.

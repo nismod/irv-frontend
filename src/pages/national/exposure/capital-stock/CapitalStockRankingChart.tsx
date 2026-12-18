@@ -1,5 +1,8 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useCapitalStockLayerControls } from '@/pages/national/exposure/capital-stock/capitalStockAtoms';
 import {
   capitalStockMixSegmentCaption,
@@ -7,9 +10,6 @@ import {
 } from '@/pages/national/exposure/capital-stock/capitalStockShare';
 import { useCapitalStockFill } from '@/pages/national/exposure/capital-stock/useCapitalStockFill';
 import { useCapitalStockMixByAdmId } from '@/pages/national/exposure/capital-stock/useCapitalStockMixByAdmId';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   CAPITAL_STOCK_MIX_SEGMENTS,
   capitalStockAllowsRankingMix,

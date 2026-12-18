@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import {
   type WindDisplayMode,
   type WindReturnPeriod,
@@ -8,8 +10,6 @@ import {
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { WIND_THRESHOLD_LADDER } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindExclusiveBands';
 import { useTropicalCycloneWindMetrics } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindMetrics';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { absoluteByAdmId } from '@/pages/national/shared/ranking/absoluteByAdmId';
 
 export type WindThresholdLadder = {

@@ -9,9 +9,12 @@ import {
   RIVER_CATCHMENT_RESTORATION_TITLE,
 } from '@/pages/national/adaptation-potential/river-catchment-restoration/riverCatchmentRestorationCopy';
 import { RiverCatchmentRestorationFields } from '@/pages/national/adaptation-potential/river-catchment-restoration/RiverCatchmentRestorationFields';
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 export function RiverCatchmentRestorationCard({
   legend,

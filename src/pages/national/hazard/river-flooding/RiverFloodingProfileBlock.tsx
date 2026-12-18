@@ -1,10 +1,10 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRiverFloodingLayerControls } from '@/pages/national/hazard/river-flooding/riverFloodingAtoms';
 import {
   buildRiverFloodingProfileCells,
   riverFloodingProfilePendingCells,
 } from '@/pages/national/hazard/river-flooding/riverFloodingProfile';
 import { useRiverFloodingProfile } from '@/pages/national/hazard/river-flooding/useRiverFloodingProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { returnPeriodLabel } from '@/pages/national/shared/controls/returnPeriod';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';
 import {

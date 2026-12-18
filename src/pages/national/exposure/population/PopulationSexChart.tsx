@@ -2,6 +2,7 @@ import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { CompositionMarkCaption } from '@/lib/playfair/charts/band/bar/CompositionMarkCaption';
 import { StatCell } from '@/lib/playfair/figure/StatCell';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { usePopulationLayerControls } from '@/pages/national/exposure/population/populationAtoms';
 import {
   POPULATION_AGE_SHARE_EMPTY,
@@ -20,7 +21,6 @@ import {
   type PopulationChildbearingMetric,
 } from '@/pages/national/exposure/population/populationProfile';
 import { usePopulationProfile } from '@/pages/national/exposure/population/usePopulationProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   compositionCenterTotal,
   CompositionDoughnutCenter,

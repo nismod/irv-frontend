@@ -15,7 +15,7 @@ import {
 } from '@/pages/national/adaptation-outcomes/shared/appraisal';
 import type { OutcomesProfileResponse } from '@/pages/national/adaptation-outcomes/shared/fetchOutcomes';
 import type { OutcomesCardId } from '@/pages/national/adaptation-outcomes/shared/outcomesCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 /** Live cost / appraisal knobs used to derive BCR and CER for one place. */
 export type OutcomesAppraisalSession = {

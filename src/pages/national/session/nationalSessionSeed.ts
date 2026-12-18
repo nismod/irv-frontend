@@ -10,9 +10,9 @@ import {
   type RouteSessionParamListItem,
 } from '@/lib/pawehe/session/routeSessionParamSyncLogic';
 
-import { nationalAdminLevelParam } from '@/pages/national/nationalAdminLevel';
-import { NATIONAL_SCOPE, nationalDrawerParam } from '@/pages/national/nationalDrawers';
-import { nationalLayersParam } from '@/pages/national/nationalLayers';
+import { nationalAdminLevelParam } from '@/pages/national/catalogue/nationalAdminLevel';
+import { NATIONAL_SCOPE, nationalDrawerParam } from '@/pages/national/catalogue/nationalDrawers';
+import { nationalLayersParam } from '@/pages/national/catalogue/nationalLayers';
 
 /** Request search params. Absent keys are omitted. */
 export type NationalSearchParams = Record<string, string | string[] | undefined>;

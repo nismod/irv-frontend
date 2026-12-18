@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RiverFloodingCurveBlock } from '@/pages/national/hazard/river-flooding/RiverFloodingCurveBlock';
 import { RiverFloodingProfileBlock } from '@/pages/national/hazard/river-flooding/RiverFloodingProfileBlock';
 import { RiverFloodingRankingChart } from '@/pages/national/hazard/river-flooding/RiverFloodingRankingChart';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 
 type RiverFloodingFiguresBodyProps = {

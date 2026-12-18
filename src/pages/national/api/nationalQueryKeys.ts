@@ -7,6 +7,9 @@ import type { ShorelineCondition } from '@/pages/national/adaptation-potential/m
 import type { NbsCardId } from '@/pages/national/adaptation-potential/nbs/nbsCard';
 import type { UrbanisationClass } from '@/pages/national/adaptation-potential/river-network-context/riverNetworkContextCopy';
 import type { LandUse } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationCopy';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import type { FacilityCard } from '@/pages/national/exposure/facility/facilityCard';
 import type { FacilityMetric } from '@/pages/national/exposure/facility/facilityMetric';
 import type {
@@ -18,9 +21,6 @@ import type {
   WindReturnPeriod,
   WindThreshold,
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 import type { CapitalStockRiskMetric } from '@/pages/national/risk/capital-stock/riskCapitalStockCopy';
 import type {
   InfrastructureType,

@@ -12,7 +12,7 @@ including full-bleed stage-dashboard chrome and the site docs kit.
   `loadMarkdown` (optional `createDocsMarkdownLoaderFromGlob` for apps that
   ship markdown). A section with no child pages is the article; markdown then
   lives at `{section}.md` or `{scope}/{section}.md`.
-- Design tokens under `--muk-*` (consumed via island `jadapt.css`, not a
+- Design tokens under `--muk-*` (consumed via `jadapt.css`, not a
   separate app-wide stylesheet). Semantic shadcn vars live in `jadapt.css`.
 - Stage-toolbar catalog buttons are presentational chrome (pawehe wires them)
 

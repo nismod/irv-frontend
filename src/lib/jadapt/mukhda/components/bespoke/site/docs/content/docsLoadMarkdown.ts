@@ -12,7 +12,7 @@ function normalizeRelativePath(relativePath: string): string {
  * Builds a {@link DocsMarkdownLoader} from a Vite `import.meta.glob` map of
  * raw markdown modules (typically under a product `markdown/` folder with
  * `query: '?raw'`). Call this in the app or Storybook that ships the files —
- * the island kit does not bundle a markdown tree.
+ * the kit does not bundle a markdown tree.
  */
 export function createDocsMarkdownLoaderFromGlob(
   markdownModules: Record<string, () => Promise<string>>,

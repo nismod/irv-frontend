@@ -2,12 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchTropicalCycloneWindLadder } from '@/pages/national/hazard/tropical-cyclone-wind/fetchTropicalCycloneWind';
 import type {
   WindDisplayMode,
   WindThreshold,
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Return-period ladder for one admin unit, threshold, and display mode

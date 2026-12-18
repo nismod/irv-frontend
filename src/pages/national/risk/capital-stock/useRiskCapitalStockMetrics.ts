@@ -1,7 +1,7 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { fetchRiskCapitalStock } from '@/pages/national/risk/capital-stock/fetchRiskCapitalStock';
 import type { CapitalStockRiskMetric } from '@/pages/national/risk/capital-stock/riskCapitalStockCopy';
 import type { CapitalStockSector } from '@/pages/national/shared/controls/capitalStockSectors';

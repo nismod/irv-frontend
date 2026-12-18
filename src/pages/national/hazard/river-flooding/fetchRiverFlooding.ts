@@ -1,11 +1,11 @@
 import { fetchNationalJson } from '@/pages/national/api/nationalApi';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type {
   RiverFloodMetric,
   RiverFloodReturnPeriod,
 } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { FLOOD_RETURN_PERIOD_YEARS } from '@/pages/national/shared/controls/returnPeriod';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';
 

@@ -1,7 +1,7 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { FacilityCard } from '@/pages/national/exposure/facility/facilityCard';
 import { FacilityFiguresBody } from '@/pages/national/exposure/facility/FacilityFiguresBody';
 import type { FacilityMetric } from '@/pages/national/exposure/facility/facilityMetric';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
 
 type FacilityDetailPanelProps = {

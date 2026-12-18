@@ -3,13 +3,13 @@ import { LAYERS_PARAM_KEY, parseVisibleLayers } from '@/lib/pawehe/session/layer
 import { serializeRouteSessionParamForUrl } from '@/lib/pawehe/session/routeSessionParamSyncLogic';
 import { replaceSearchParams } from '@/lib/pawehe/session/searchParamUrl';
 
-import { nationalDrawerParam } from '@/pages/national/nationalDrawers';
+import { nationalDrawerParam } from '@/pages/national/catalogue/nationalDrawers';
 import {
   nationalDrawerForLayer,
   nationalLayersParam,
   nationalLayerVisibilityPolicy,
   type NationalLayerId,
-} from '@/pages/national/nationalLayers';
+} from '@/pages/national/catalogue/nationalLayers';
 
 /**
  * Href that opens the layer’s overlay drawer and selects it in `?layers=`.

@@ -1,7 +1,7 @@
 import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 import { mapInlineUnit } from '@/lib/playfair/legend/panel/choroplethLegendUnits';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRiskAccessibilityLayerControls } from '@/pages/national/risk/social-infrastructure/riskAccessibilityAtoms';
 import {
   buildRiskAccessibilityGroupRows,

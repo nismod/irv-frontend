@@ -1,5 +1,7 @@
 import { StagePanelGrid } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/StagePanelGrid';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import {
   CAPITAL_STOCK_DESCRIPTION,
   CAPITAL_STOCK_TITLE,
@@ -26,8 +28,6 @@ import { RAIL_DESCRIPTION, RAIL_TITLE } from '@/pages/national/exposure/rail/rai
 import { RailOverview } from '@/pages/national/exposure/rail/RailOverview';
 import { ROADS_DESCRIPTION, ROADS_TITLE } from '@/pages/national/exposure/roads/roadsCopy';
 import { RoadsOverview } from '@/pages/national/exposure/roads/RoadsOverview';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 import { LayerIntro } from '@/pages/national/overview/LayerIntro';
 
 /**

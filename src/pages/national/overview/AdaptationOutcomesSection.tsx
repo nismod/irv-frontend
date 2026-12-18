@@ -15,8 +15,8 @@ import {
   RELOCATION_TITLE,
 } from '@/pages/national/adaptation-outcomes/relocation/relocationCopy';
 import { RelocationOverview } from '@/pages/national/adaptation-outcomes/relocation/RelocationOverview';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { LayerIntro } from '@/pages/national/overview/LayerIntro';
 
 /**

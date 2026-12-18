@@ -20,7 +20,7 @@ const FOOTER_SPONSOR_SQUARE_IMG_CLASS_NAME =
   'h-14 w-14 object-contain sm:h-16 sm:w-16 md:h-20 md:w-20';
 
 /**
- * Footer columns for document-scroll island routes that mount `SiteFooter`.
+ * Footer columns for document-scroll routes that mount `SiteFooter`.
  * Explore / Resources / Project groups — not a second primary nav. Home stays
  * on the wordmark. Stage navigation stays in the header; stage routes omit
  * this footer.

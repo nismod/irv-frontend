@@ -4,9 +4,9 @@ import {
   DEFAULT_NATIONAL_ISO3,
   nationalIso3Href,
   parseNationalIso3,
-} from '@/pages/national/nationalIso3';
-import { nationalSearchParamsFromUrl } from '@/pages/national/nationalSessionSeed';
-import { NationalStage } from '@/pages/national/NationalStage';
+} from '@/pages/national/catalogue/nationalIso3';
+import { nationalSearchParamsFromUrl } from '@/pages/national/session/nationalSessionSeed';
+import { NationalStage } from '@/pages/national/stage/NationalStage';
 
 /** Country stage route. Invalid or mis-cased ISO3 redirects to a canonical URL. */
 export function NationalIso3Page() {

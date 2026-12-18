@@ -6,6 +6,10 @@ import { MANGROVES_TITLE } from '@/pages/national/adaptation-potential/mangroves
 import { RIVER_CATCHMENT_RESTORATION_TITLE } from '@/pages/national/adaptation-potential/river-catchment-restoration/riverCatchmentRestorationCopy';
 import { RIVER_NETWORK_CONTEXT_TITLE } from '@/pages/national/adaptation-potential/river-network-context/riverNetworkContextCopy';
 import { SLOPE_VEGETATION_TITLE } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationCopy';
+import {
+  NATIONAL_LAYER_IDS,
+  type NationalLayerId,
+} from '@/pages/national/catalogue/nationalLayers';
 import { CAPITAL_STOCK_TITLE } from '@/pages/national/exposure/capital-stock/capitalStockCopy';
 import { EDUCATIONAL_FACILITIES_TITLE } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesCopy';
 import { HEALTHCARE_FACILITIES_TITLE } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesCopy';
@@ -15,7 +19,6 @@ import { RAIL_TITLE } from '@/pages/national/exposure/rail/railCopy';
 import { ROADS_TITLE } from '@/pages/national/exposure/roads/roadsCopy';
 import { RIVER_FLOODING_TITLE } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
 import { TROPICAL_CYCLONE_WIND_TITLE } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
-import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
 import { RISK_CAPITAL_STOCK_TITLE } from '@/pages/national/risk/capital-stock/riskCapitalStockCopy';
 import { DIRECT_DAMAGE_TITLE } from '@/pages/national/risk/infrastructure-network/directDamageCopy';
 import { INDIRECT_IMPACTS_TITLE } from '@/pages/national/risk/infrastructure-network/indirectImpactsCopy';

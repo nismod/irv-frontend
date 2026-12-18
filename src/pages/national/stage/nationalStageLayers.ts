@@ -25,6 +25,11 @@ import { RiverCatchmentRestorationDetailPanel } from '@/pages/national/adaptatio
 import { RiverNetworkContextDetailPanel } from '@/pages/national/adaptation-potential/river-network-context/RiverNetworkContextDetailPanel';
 import { SlopeVegetationDetailPanel } from '@/pages/national/adaptation-potential/slope-vegetation/SlopeVegetationDetailPanel';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  type NationalLayerId,
+} from '@/pages/national/catalogue/nationalLayers';
 import { CapitalStockDetailPanel } from '@/pages/national/exposure/capital-stock/CapitalStockDetailPanel';
 import { useCapitalStockFill } from '@/pages/national/exposure/capital-stock/useCapitalStockFill';
 import { EducationalFacilitiesDetailPanel } from '@/pages/national/exposure/educational-facilities/EducationalFacilitiesDetailPanel';
@@ -45,8 +50,6 @@ import { useRiverFloodingFill } from '@/pages/national/hazard/river-flooding/use
 import { TropicalCycloneWindDetailPanel } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindDetailPanel';
 import { useTropicalCycloneWindFill } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindFill';
 import type { NationalQueryPendingInput } from '@/pages/national/loading/nationalQueryPending';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
 import { RiskCapitalStockDetailPanel } from '@/pages/national/risk/capital-stock/RiskCapitalStockDetailPanel';
 import { useRiskCapitalStockFill } from '@/pages/national/risk/capital-stock/useRiskCapitalStockFill';
 import { DirectDamageDetailPanel } from '@/pages/national/risk/infrastructure-network/DirectDamageDetailPanel';

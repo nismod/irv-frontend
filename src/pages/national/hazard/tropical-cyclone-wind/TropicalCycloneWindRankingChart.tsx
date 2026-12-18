@@ -1,5 +1,8 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useTropicalCycloneWindLayerControls } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindAtoms';
 import {
   windMixSegmentsForThreshold,
@@ -12,9 +15,6 @@ import {
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindTooltipCopy';
 import { useTropicalCycloneWindFill } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindFill';
 import { useTropicalCycloneWindMixByAdmId } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindMixByAdmId';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import { returnPeriodLabel } from '@/pages/national/shared/controls/returnPeriod';
 import {
   chartSubtitle,

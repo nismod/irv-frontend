@@ -19,12 +19,12 @@ import { formatRankSuffix } from '@/lib/playfair/charts/tooltip/presets/formatRa
 import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 
 import { useNationalGeography } from '@/pages/national/boundaries/useNationalGeography';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRiverFloodingLayerControls } from '@/pages/national/hazard/river-flooding/riverFloodingAtoms';
 import { useRiverFloodingFill } from '@/pages/national/hazard/river-flooding/useRiverFloodingFill';
 import { isNationalQueryPending } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import { returnPeriodLabel } from '@/pages/national/shared/controls/returnPeriod';
 import {
   chartSubtitle,

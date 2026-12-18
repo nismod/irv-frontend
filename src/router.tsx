@@ -68,9 +68,9 @@ const rootRoute: RouteObject = {
 };
 
 /**
- * Island chrome wraps the whole app by default.
- * Legacy MUI chrome on Root only: Root sits outside AppChrome so bars do not stack;
- * National/Docs keep AppChrome.
+ * Mukhda site chrome wraps the whole app by default.
+ * When `SHOW_LEGACY_MUI_CHROME` is true, Root sits outside AppChrome so bars
+ * do not stack; National and Docs keep AppChrome.
  */
 const routes: RouteObject[] = SHOW_LEGACY_MUI_CHROME
   ? [rootRoute, { element: <AppChromeLayout />, children: [nationalRoute, docsRoute] }]

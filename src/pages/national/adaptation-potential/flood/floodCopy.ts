@@ -4,7 +4,7 @@ import {
   URBANISATION_CLASS_OPTIONS,
   type UrbanisationClass,
 } from '@/pages/national/adaptation-potential/river-network-context/riverNetworkContextCopy';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { KM_LABEL } from '@/pages/national/shared/format/kmFormat';
 
 /** Map / ranking measure noun (Protection Standard by Region). */

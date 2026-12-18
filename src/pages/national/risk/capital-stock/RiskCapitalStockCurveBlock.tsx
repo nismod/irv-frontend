@@ -3,7 +3,7 @@ import { ReturnPeriodCurveChart } from '@/lib/playfair/charts/line/return-period
 import { ChartSection } from '@/lib/playfair/charts/shared/ChartSection';
 import { ChartSelectedCaption } from '@/lib/playfair/charts/shared/ChartSelectedCaption';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRiskCapitalStockLayerControls } from '@/pages/national/risk/capital-stock/riskCapitalStockAtoms';
 import {
   RISK_CAPITAL_STOCK_ANNUAL_SLICE,

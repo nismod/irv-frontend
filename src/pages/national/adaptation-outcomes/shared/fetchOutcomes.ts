@@ -6,9 +6,9 @@ import type { OutcomesSeriesEncoding } from '@/pages/national/adaptation-outcome
 import type { UrbanisationThreshold } from '@/pages/national/adaptation-outcomes/urbanisation-threshold/urbanisationThreshold';
 import { fetchNationalJson } from '@/pages/national/api/nationalApi';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import type { DesignFlood } from '@/pages/national/shared/controls/returnPeriod';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';
 

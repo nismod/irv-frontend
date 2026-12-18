@@ -1,5 +1,5 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RoadsFiguresBody } from '@/pages/national/exposure/roads/RoadsFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 type RoadsDetailPanelProps = {
   iso3: NationalIso3;

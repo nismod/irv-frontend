@@ -1,8 +1,8 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
 import { fetchBoundaries } from '@/pages/national/boundaries/fetchBoundaries';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Shared admin polygons. One key per country and grain — not a card.

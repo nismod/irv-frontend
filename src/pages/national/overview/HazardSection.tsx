@@ -1,5 +1,7 @@
 import { StagePanelGrid } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/StagePanelGrid';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import {
   RIVER_FLOODING_DESCRIPTION,
   RIVER_FLOODING_TITLE,
@@ -10,8 +12,6 @@ import {
   TROPICAL_CYCLONE_WIND_TITLE,
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindCopy';
 import { TropicalCycloneWindOverview } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindOverview';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 import { LayerIntro } from '@/pages/national/overview/LayerIntro';
 
 /**

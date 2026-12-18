@@ -5,8 +5,8 @@ import { URBANISATION_THRESHOLD_CODE } from '@/pages/national/adaptation-outcome
 import type { UrbanisationThreshold } from '@/pages/national/adaptation-outcomes/urbanisation-threshold/urbanisationThreshold';
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import {
   fetchConcentration,
   type ConcentrationQuery,

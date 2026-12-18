@@ -4,6 +4,12 @@ import { buildSequentialColorScale } from '@/lib/playfair/scales/channels/color/
 import type { SequentialColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useRiverFloodingLayerControls } from '@/pages/national/hazard/river-flooding/riverFloodingAtoms';
 import {
   riverFloodSizeLegendLabel,
@@ -18,9 +24,6 @@ import {
 import { useRiverFloodingMetrics } from '@/pages/national/hazard/river-flooding/useRiverFloodingMetrics';
 import { nationalFillQueryPending } from '@/pages/national/loading/nationalFillQueryPending';
 import type { NationalQueryPendingInput } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import { NO_DATA_LABEL } from '@/pages/national/shared/profile/profileCellLabels';
 import { absoluteByAdmId } from '@/pages/national/shared/ranking/absoluteByAdmId';
 import type { NationalFillSizeDualReadout } from '@/pages/national/shared/series/nationalFillCaptions';

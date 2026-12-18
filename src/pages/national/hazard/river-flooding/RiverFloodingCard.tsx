@@ -3,15 +3,18 @@ import type { ReactNode } from 'react';
 import { ExpandableCardSections } from '@/lib/mukhda/components/bespoke/card/expandable/ExpandableCardSections';
 import { VisibilityCard } from '@/lib/mukhda/components/bespoke/card/expandable/VisibilityCard';
 
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useRiverFloodingLayerControls } from '@/pages/national/hazard/river-flooding/riverFloodingAtoms';
 import {
   RIVER_FLOODING_DESCRIPTION,
   RIVER_FLOODING_TITLE,
 } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
 import { RiverFloodingFields } from '@/pages/national/hazard/river-flooding/RiverFloodingFields';
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 export function RiverFloodingCard({
   legend,

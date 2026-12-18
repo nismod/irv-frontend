@@ -2,8 +2,8 @@ import { useFloodProtectionLayerControls } from '@/pages/national/adaptation-out
 import { FloodProtectionControlsPanel } from '@/pages/national/adaptation-outcomes/flood-protection/FloodProtectionControlsPanel';
 import { OutcomeFiguresBody } from '@/pages/national/adaptation-outcomes/shared/OutcomeFiguresBody';
 import { useOutcomesFill } from '@/pages/national/adaptation-outcomes/shared/useOutcomesFill';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 /**
  * Overview flood-protection: one controls tile matching `FloodProtectionCard`,

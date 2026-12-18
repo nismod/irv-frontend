@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RoadsClassDetailChart } from '@/pages/national/exposure/roads/RoadsClassDetailChart';
 import { RoadsRankingChart } from '@/pages/national/exposure/roads/RoadsRankingChart';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 
 type RoadsFiguresBodyProps = {

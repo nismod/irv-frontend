@@ -3,7 +3,7 @@
 Integration layer for spatial dashboards — session, URL sync, stage joins, and
 recipes that compose mukhda, playfair, and portolano.
 
-Import as `@/lib/pawehe/...` (resolves to this island folder).
+Import as `@/lib/pawehe/...` (resolves to this folder).
 
 ## Owns
 

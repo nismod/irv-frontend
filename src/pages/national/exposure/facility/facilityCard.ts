@@ -1,4 +1,7 @@
-import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  type NationalLayerId,
+} from '@/pages/national/catalogue/nationalLayers';
 
 /**
  * Exposure facility cards that share ``exposure_facilities`` (dim ``card``).

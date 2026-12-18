@@ -1,5 +1,6 @@
 import { CompositionMarkCaption } from '@/lib/playfair/charts/band/bar/CompositionMarkCaption';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { usePopulationLayerControls } from '@/pages/national/exposure/population/populationAtoms';
 import {
   POPULATION_AGE_BANDS,
@@ -13,7 +14,6 @@ import {
   populationAgePendingSlots,
 } from '@/pages/national/exposure/population/populationProfile';
 import { usePopulationProfile } from '@/pages/national/exposure/population/usePopulationProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   compositionCenterTotal,
   CompositionDoughnutCenter,

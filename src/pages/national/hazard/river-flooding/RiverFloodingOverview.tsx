@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RiverFloodingControlsPanel } from '@/pages/national/hazard/river-flooding/RiverFloodingControlsPanel';
 import { RiverFloodingFiguresBody } from '@/pages/national/hazard/river-flooding/RiverFloodingFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Country river flooding overview: controls as the first masonry tile, then

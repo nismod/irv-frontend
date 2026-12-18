@@ -4,6 +4,9 @@ import { buildSequentialColorScale } from '@/lib/playfair/scales/channels/color/
 import type { SequentialColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { useNationalLayerSeriesEnabled } from '@/pages/national/catalogue/nationalLayers';
 import { useEducationalFacilitiesLayerControls } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesAtoms';
 import {
   FACILITY_LAYER_ID,
@@ -21,9 +24,6 @@ import { useFacilityMetrics } from '@/pages/national/exposure/facility/useFacili
 import { useHealthcareFacilitiesLayerControls } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesAtoms';
 import { nationalFillQueryPending } from '@/pages/national/loading/nationalFillQueryPending';
 import type { NationalQueryPendingInput } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
 import { NO_DATA_LABEL } from '@/pages/national/shared/profile/profileCellLabels';
 import { EMPTY_NATIONAL_REGIONS } from '@/pages/national/shared/series/emptyNationalRegions';

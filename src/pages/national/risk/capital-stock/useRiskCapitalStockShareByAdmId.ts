@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRiskCapitalStockLayerControls } from '@/pages/national/risk/capital-stock/riskCapitalStockAtoms';
 import { useRiskCapitalStockMetrics } from '@/pages/national/risk/capital-stock/useRiskCapitalStockMetrics';
 import { absoluteByAdmId } from '@/pages/national/shared/ranking/absoluteByAdmId';

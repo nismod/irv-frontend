@@ -5,15 +5,15 @@ import { LinkRow } from '@/lib/mukhda/components/bespoke/link/LinkRow';
 import { TextLink } from '@/lib/mukhda/components/bespoke/link/TextLink';
 
 import { docPageHref } from '@/pages/docs/docCatalogue';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { parseNationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import type { NationalLayerId } from '@/pages/national/catalogue/nationalLayers';
 import {
   LAYER_RESOURCE_DOCUMENTATION_LABEL,
   LAYER_RESOURCE_DOWNLOAD_LABEL,
   LAYER_RESOURCE_MAP_LABEL,
-} from '@/pages/national/layerResourceCopy';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { parseNationalIso3 } from '@/pages/national/nationalIso3';
-import type { NationalLayerId } from '@/pages/national/nationalLayers';
-import { nationalMetricsDownloadHref } from '@/pages/national/nationalMetricsDownload';
+} from '@/pages/national/stage/layerResourceCopy';
+import { nationalMetricsDownloadHref } from '@/pages/national/stage/nationalMetricsDownload';
 
 type NationalLayerResourceLinksProps = {
   /** Layer card this row belongs to. Indirect impacts has no methodology page. */

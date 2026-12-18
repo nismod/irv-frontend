@@ -4,9 +4,9 @@ import { StagePanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/shel
 import { SurfaceTitle } from '@/lib/mukhda/components/bespoke/typography/SurfaceTitle';
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 
-import { nationalLayerOverlayHref } from '@/pages/national/nationalLayerOverlayHref';
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import type { NationalLayerId } from '@/pages/national/nationalLayers';
+import type { NationalLayerId } from '@/pages/national/catalogue/nationalLayers';
+import { nationalLayerOverlayHref } from '@/pages/national/session/nationalLayerOverlayHref';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 type LayerIntroProps = {
   title: string;

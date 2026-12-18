@@ -6,12 +6,12 @@ import {
   type NationalAdminRow,
 } from '@/pages/national/boundaries/fetchBoundaries';
 import { useNationalBoundaries } from '@/pages/national/boundaries/useNationalBoundaries';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import {
   nationalQueryPendingFromResult,
   type NationalQueryPendingInput,
 } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /** Deck slot for the country choropleth — outline or one active fill. */
 export const NATIONAL_GEOGRAPHY_LAYER_ID = 'geography';

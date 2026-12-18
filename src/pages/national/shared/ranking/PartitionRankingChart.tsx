@@ -29,9 +29,9 @@ import type { ContinuousColorScale } from '@/lib/playfair/scales/channels/color/
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
 import { useNationalGeography } from '@/pages/national/boundaries/useNationalGeography';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { isNationalQueryPending } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { peoplePercentFormatter } from '@/pages/national/shared/format/peopleFormat';
 import { rankingChartTitle } from '@/pages/national/shared/profile/profileBlockTitle';
 import { rankedMixEndLabel } from '@/pages/national/shared/ranking/rankedMixEndLabel';

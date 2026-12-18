@@ -3,8 +3,10 @@ import type { ReactNode } from 'react';
 import { ExpandableCardSections } from '@/lib/mukhda/components/bespoke/card/expandable/ExpandableCardSections';
 import { VisibilityCard } from '@/lib/mukhda/components/bespoke/card/expandable/VisibilityCard';
 
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useRiskPopulationLayerControls } from '@/pages/national/risk/population/riskPopulationAtoms';
 import {
   RISK_POPULATION_DESCRIPTION,
@@ -12,6 +14,7 @@ import {
 } from '@/pages/national/risk/population/riskPopulationCopy';
 import { RiskPopulationFields } from '@/pages/national/risk/population/RiskPopulationFields';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 /**
  * Population Exposure card. Fields live in `RiskPopulationFields`, shared

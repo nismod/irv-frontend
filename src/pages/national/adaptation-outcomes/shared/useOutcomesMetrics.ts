@@ -17,8 +17,8 @@ import { outcomesDisplayEncodings } from '@/pages/national/adaptation-outcomes/s
 import type { UrbanisationThreshold } from '@/pages/national/adaptation-outcomes/urbanisation-threshold/urbanisationThreshold';
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { DesignFlood } from '@/pages/national/shared/controls/returnPeriod';
 
 export type OutcomesMetricSession = {

@@ -6,7 +6,7 @@ import {
   nationalDrawerLabels,
   nationalDrawerParam,
   type NationalDrawerId,
-} from '@/pages/national/nationalDrawers';
+} from '@/pages/national/catalogue/nationalDrawers';
 import { PRODUCT_SURFACE_NAME } from '@/pages/site/productCopy';
 
 /**
@@ -26,11 +26,11 @@ function metricsNavChild(basePath: string, drawer: NationalDrawerId): SiteNavLin
 }
 
 /**
- * Island site nav (`/national`, `/docs`). Map children match `/view/:view`.
+ * Site nav. Map children match `/view/:view`.
  * Metrics children are drawer deep-links; rebuild hrefs with
- * `metricsNavChildren` when the country base changes (see `useIslandNavLinks`).
+ * `metricsNavChildren` when the country base changes (see `useSiteNavLinks`).
  */
-export const islandNavLinks: SiteNavLink[] = [
+export const siteNavLinks: SiteNavLink[] = [
   { name: 'Home', pathname: '/', icon: 'home' },
   { name: 'About', pathname: '/about', icon: 'info' },
   { name: 'Articles', pathname: '/articles', icon: 'newspaper' },

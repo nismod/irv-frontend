@@ -18,10 +18,10 @@ import { formatRankSuffix } from '@/lib/playfair/charts/tooltip/presets/formatRa
 import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 
 import { useNationalGeography } from '@/pages/national/boundaries/useNationalGeography';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import { nationalAdminLevelReadout } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { isNationalQueryPending } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import { nationalAdminLevelReadout } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
 import { useRiskAccessibilityLayerControls } from '@/pages/national/risk/social-infrastructure/riskAccessibilityAtoms';
 import { riskAccessibilityDisruptionLabel } from '@/pages/national/risk/social-infrastructure/riskAccessibilityCopy';
 import { useSocialInfrastructureScenarioControls } from '@/pages/national/risk/social-infrastructure/socialInfrastructureScenarioAtoms';

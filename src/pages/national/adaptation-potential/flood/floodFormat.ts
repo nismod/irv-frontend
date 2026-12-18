@@ -2,7 +2,7 @@ import { createNumberFormatter } from '@/lib/playfair/format/spec/createNumberFo
 import type { NumberFormatter } from '@/lib/playfair/format/spec/numberFormatSpec';
 
 import type { FloodCardId } from '@/pages/national/adaptation-potential/flood/floodCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { compactKmFormatter, kmFormatter } from '@/pages/national/shared/format/kmFormat';
 
 /** Size-legend unit for FLOPROS protection standard. */

@@ -1,5 +1,6 @@
 import { DrawerCardStack } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/drawer/DrawerCardStack';
 
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { CapitalStockCard } from '@/pages/national/exposure/capital-stock/CapitalStockCard';
 import { EducationalFacilitiesCard } from '@/pages/national/exposure/educational-facilities/EducationalFacilitiesCard';
 import { HealthcareFacilitiesCard } from '@/pages/national/exposure/healthcare-facilities/HealthcareFacilitiesCard';
@@ -7,7 +8,6 @@ import { PopulationCard } from '@/pages/national/exposure/population/PopulationC
 import { PowerCard } from '@/pages/national/exposure/power/PowerCard';
 import { RailCard } from '@/pages/national/exposure/rail/RailCard';
 import { RoadsCard } from '@/pages/national/exposure/roads/RoadsCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 import {
   nationalLayerCardChrome,
   type NationalStageCardChrome,

@@ -1,8 +1,8 @@
 import type { Feature, FeatureCollection } from 'geojson';
 
 import { fetchNationalJson } from '@/pages/national/api/nationalApi';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 /** Admin-unit FeatureCollection for one country and grain. */
 export function boundariesPath(iso3: NationalIso3, level: NationalAdminLevel): string {

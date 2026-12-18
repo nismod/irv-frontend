@@ -9,6 +9,10 @@ import {
   ADAPTATION_POTENTIAL_DRAWER_TITLE,
 } from '@/pages/national/adaptation-potential/AdaptationPotentialPanelCopy';
 import {
+  NATIONAL_LAYER_IDS,
+  type NationalLayerId,
+} from '@/pages/national/catalogue/nationalLayers';
+import {
   EXPOSURE_DRAWER_DESCRIPTION,
   EXPOSURE_DRAWER_TITLE,
 } from '@/pages/national/exposure/ExposurePanelCopy';
@@ -16,7 +20,6 @@ import {
   HAZARD_DRAWER_DESCRIPTION,
   HAZARD_DRAWER_TITLE,
 } from '@/pages/national/hazard/HazardPanelCopy';
-import { NATIONAL_LAYER_IDS, type NationalLayerId } from '@/pages/national/nationalLayers';
 import { RISK_DRAWER_DESCRIPTION, RISK_DRAWER_TITLE } from '@/pages/national/risk/RiskPanelCopy';
 import {
   VULNERABILITY_DRAWER_DESCRIPTION,

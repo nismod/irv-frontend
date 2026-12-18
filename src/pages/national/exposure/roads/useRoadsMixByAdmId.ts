@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRoadsMetrics } from '@/pages/national/exposure/roads/useRoadsMetrics';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   mixFromMetricQueries,
   type MixFromMetricQueries,

@@ -2,6 +2,7 @@ import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tool
 import { StatCell } from '@/lib/playfair/figure/StatCell';
 import { mapInlineUnit } from '@/lib/playfair/legend/panel/choroplethLegendUnits';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { FacilityCard } from '@/pages/national/exposure/facility/facilityCard';
 import {
   FACILITY_COUNT_CELL_LABEL,
@@ -21,7 +22,6 @@ import {
   facilityRateGroupPendingSlots,
 } from '@/pages/national/exposure/facility/facilityProfile';
 import { useFacilityProfile } from '@/pages/national/exposure/facility/useFacilityProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   PlaceCompositionChart,
   type PlaceCompositionRow,

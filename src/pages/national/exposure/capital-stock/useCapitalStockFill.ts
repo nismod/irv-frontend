@@ -5,6 +5,12 @@ import { buildSequentialColorScale } from '@/lib/playfair/scales/channels/color/
 import type { SequentialColorScale } from '@/lib/playfair/scales/channels/color/colorScaleTypes';
 
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import { useCapitalStockLayerControls } from '@/pages/national/exposure/capital-stock/capitalStockAtoms';
 import {
   CAPITAL_STOCK_TITLE,
@@ -19,9 +25,6 @@ import {
   isNationalQueryPending,
   type NationalQueryPendingInput,
 } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
 import { capitalStockShowsShareOfTotal } from '@/pages/national/shared/controls/capitalStockSectors';
 import { peoplePercentFormatter } from '@/pages/national/shared/format/peopleFormat';
 import { compactUsdFormatter, longUsdFormatter } from '@/pages/national/shared/format/usdFormat';

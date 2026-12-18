@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { DirectDamageClassDetailChart } from '@/pages/national/risk/infrastructure-network/DirectDamageClassDetailChart';
 import { DirectDamageInfrastructureDetailChart } from '@/pages/national/risk/infrastructure-network/DirectDamageInfrastructureDetailChart';
 import { DirectDamageProfileBlock } from '@/pages/national/risk/infrastructure-network/DirectDamageProfileBlock';

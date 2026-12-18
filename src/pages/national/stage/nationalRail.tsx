@@ -14,7 +14,10 @@ import type {
   NavRailItem,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/rail/NavRail';
 
-import { nationalDrawerLabels, type NationalDrawerId } from '@/pages/national/nationalDrawers';
+import {
+  nationalDrawerLabels,
+  type NationalDrawerId,
+} from '@/pages/national/catalogue/nationalDrawers';
 
 const NATIONAL_DRAWER_ICONS: Record<NationalDrawerId, LucideIcon> = {
   overview: LayoutDashboard,

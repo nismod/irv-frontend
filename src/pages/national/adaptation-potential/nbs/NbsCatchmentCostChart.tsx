@@ -23,8 +23,8 @@ import { buildNbsCatchmentCostApproachItems } from '@/pages/national/adaptation-
 import { useRiverCatchmentDims } from '@/pages/national/adaptation-potential/nbs/useNbsFill';
 import { useNbsProfile } from '@/pages/national/adaptation-potential/nbs/useNbsProfile';
 import { useRiverCatchmentRestorationLayerControls } from '@/pages/national/adaptation-potential/river-catchment-restoration/riverCatchmentRestorationAtoms';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';
 import { NATIONAL_PROFILE_ERROR } from '@/pages/national/shared/profile/profileBlockTitle';
 import { usePlaceProfileSubtitle } from '@/pages/national/shared/profile/usePlaceProfileSubtitle';

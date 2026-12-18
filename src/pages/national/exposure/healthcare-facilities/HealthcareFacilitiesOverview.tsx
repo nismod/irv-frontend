@@ -1,7 +1,7 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { FacilityControlsPanel } from '@/pages/national/exposure/facility/FacilityControlsPanel';
 import { FacilityFiguresBody } from '@/pages/national/exposure/facility/FacilityFiguresBody';
 import { useHealthcareFacilitiesLayerControls } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesAtoms';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Country healthcare facilities: controls as the first masonry tile (metric,

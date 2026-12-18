@@ -1,10 +1,10 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { FacilityCard } from '@/pages/national/exposure/facility/facilityCard';
 import type { FacilityMetric } from '@/pages/national/exposure/facility/facilityMetric';
 import { fetchFacilities } from '@/pages/national/exposure/facility/fetchFacilities';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
 
 /** Facility values for one country, grain, card, metric, and demographic group. */

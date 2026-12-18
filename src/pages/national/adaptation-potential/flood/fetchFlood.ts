@@ -2,9 +2,9 @@ import type { FloodCardId } from '@/pages/national/adaptation-potential/flood/fl
 import type { UrbanisationClass } from '@/pages/national/adaptation-potential/river-network-context/riverNetworkContextCopy';
 import { fetchNationalJson } from '@/pages/national/api/nationalApi';
 import type { NationalAdminRow } from '@/pages/national/boundaries/fetchBoundaries';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';
 
 export type FloodSeriesResponse = {

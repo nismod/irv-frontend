@@ -9,8 +9,8 @@ import {
   nbsScoreboardPendingCells,
 } from '@/pages/national/adaptation-potential/nbs/nbsProfile';
 import { useNbsProfile } from '@/pages/national/adaptation-potential/nbs/useNbsProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';
 import {
   chartSubtitle,

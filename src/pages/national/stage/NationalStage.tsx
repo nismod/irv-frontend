@@ -44,6 +44,27 @@ import {
   NATIONAL_GEOGRAPHY_LAYER_ID,
   useNationalGeography,
 } from '@/pages/national/boundaries/useNationalGeography';
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import {
+  NATIONAL_SCOPE,
+  NATIONAL_SCROLL_DRAWERS,
+  nationalDrawerLabels,
+  nationalDrawerParam,
+  nationalOverlayDescriptions,
+  type NationalDrawerId,
+} from '@/pages/national/catalogue/nationalDrawers';
+import {
+  NATIONAL_ISO3_FOCUS,
+  NATIONAL_ISO3_LABELS,
+  NATIONAL_MAX_ZOOM,
+  NATIONAL_MIN_ZOOM,
+  NATIONAL_OPENING_MIN_ZOOM,
+  type NationalIso3,
+} from '@/pages/national/catalogue/nationalIso3';
+import {
+  nationalLayersParam,
+  resolveNationalActiveLayer,
+} from '@/pages/national/catalogue/nationalLayers';
 import { ExposurePanel } from '@/pages/national/exposure/ExposurePanel';
 import { EXPOSURE_DRAWER_DESCRIPTION } from '@/pages/national/exposure/ExposurePanelCopy';
 import { HazardPanel } from '@/pages/national/hazard/HazardPanel';
@@ -54,38 +75,20 @@ import {
   isNationalQueryPending,
   nationalQueryPendingFromResult,
 } from '@/pages/national/loading/nationalQueryPending';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import {
-  NATIONAL_SCOPE,
-  NATIONAL_SCROLL_DRAWERS,
-  nationalDrawerLabels,
-  nationalDrawerParam,
-  nationalOverlayDescriptions,
-  type NationalDrawerId,
-} from '@/pages/national/nationalDrawers';
-import { NationalGeographyFields } from '@/pages/national/NationalGeographyFields';
-import {
-  NATIONAL_ISO3_FOCUS,
-  NATIONAL_ISO3_LABELS,
-  NATIONAL_MAX_ZOOM,
-  NATIONAL_MIN_ZOOM,
-  NATIONAL_OPENING_MIN_ZOOM,
-  type NationalIso3,
-} from '@/pages/national/nationalIso3';
-import { nationalLastIso3Atom } from '@/pages/national/nationalLastIso3Atom';
-import { NATIONAL_LAYER_LABELS } from '@/pages/national/nationalLayerLabels';
-import { nationalLayersParam, resolveNationalActiveLayer } from '@/pages/national/nationalLayers';
-import { nationalRailGroups } from '@/pages/national/nationalRail';
+import { NationalOverview } from '@/pages/national/overview/NationalOverview';
+import { RiskPanel } from '@/pages/national/risk/RiskPanel';
+import { RISK_DRAWER_DESCRIPTION } from '@/pages/national/risk/RiskPanelCopy';
+import { nationalLastIso3Atom } from '@/pages/national/session/nationalLastIso3Atom';
 import {
   NATIONAL_SESSION_PARAMS,
   nationalMountSeeds,
   type NationalSearchParams,
-} from '@/pages/national/nationalSessionSeed';
-import { NationalOverview } from '@/pages/national/overview/NationalOverview';
-import { RiskPanel } from '@/pages/national/risk/RiskPanel';
-import { RISK_DRAWER_DESCRIPTION } from '@/pages/national/risk/RiskPanelCopy';
+} from '@/pages/national/session/nationalSessionSeed';
 import { resolveNationalChoroplethMapReadout } from '@/pages/national/shared/series/nationalChoroplethMapReadout';
 import { nationalChoroplethLegendTitle } from '@/pages/national/shared/series/nationalFillValueDisplay';
+import { NationalGeographyFields } from '@/pages/national/stage/NationalGeographyFields';
+import { NATIONAL_LAYER_LABELS } from '@/pages/national/stage/nationalLayerLabels';
+import { nationalRailGroups } from '@/pages/national/stage/nationalRail';
 import {
   NATIONAL_STAGE_LAYERS,
   nationalStageLayerById,

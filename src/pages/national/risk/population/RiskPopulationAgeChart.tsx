@@ -1,7 +1,7 @@
 import { CompositionMarkCaption } from '@/lib/playfair/charts/band/bar/CompositionMarkCaption';
 import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type {
   RiskPopulationDemographicProfile,
   RiskPopulationProfile,

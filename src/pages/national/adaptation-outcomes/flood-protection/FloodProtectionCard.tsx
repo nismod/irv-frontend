@@ -29,10 +29,13 @@ import {
 } from '@/pages/national/adaptation-outcomes/parameter-group/parameterGroupCopy';
 import { ParameterGroupTitle } from '@/pages/national/adaptation-outcomes/parameter-group/ParameterGroupTitle';
 import { URBANISATION_THRESHOLD_OPTIONS } from '@/pages/national/adaptation-outcomes/urbanisation-threshold/urbanisationThreshold';
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { DESIGN_FLOOD_YEARS } from '@/pages/national/shared/controls/returnPeriod';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 /** Metric and appraisal session is drawer-wide; urbanisation, design flood, and cost band are local. */
 export function FloodProtectionCard({

@@ -7,7 +7,7 @@ import {
 import { DryProofingCard } from '@/pages/national/adaptation-outcomes/dry-proofing/DryProofingCard';
 import { FloodProtectionCard } from '@/pages/national/adaptation-outcomes/flood-protection/FloodProtectionCard';
 import { RelocationCard } from '@/pages/national/adaptation-outcomes/relocation/RelocationCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import {
   nationalLayerCardChrome,
   type NationalStageCardChrome,

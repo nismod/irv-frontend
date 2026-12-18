@@ -58,7 +58,7 @@ playfair/
 ## Stack
 
 Depends on mukhda for shared UI language. Consumed by pawehe recipes and later
-by product routes. Tokens load through the island stylesheet `jadapt.css`.
+by product routes. Tokens load through `jadapt.css`.
 
 ## Develop
 

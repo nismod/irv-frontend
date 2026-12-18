@@ -1,7 +1,7 @@
 import { NbsFiguresBody } from '@/pages/national/adaptation-potential/nbs/NbsFiguresBody';
 import { RiverCatchmentRestorationControlsPanel } from '@/pages/national/adaptation-potential/river-catchment-restoration/RiverCatchmentRestorationControlsPanel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 
 /**
  * Country River Catchment Restoration: controls as the first masonry tile

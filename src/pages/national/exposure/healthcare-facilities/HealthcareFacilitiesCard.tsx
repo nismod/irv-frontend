@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { FacilityExposureCard } from '@/pages/national/exposure/facility/FacilityExposureCard';
 import { useHealthcareFacilitiesLayerControls } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesAtoms';
 import {
   HEALTHCARE_FACILITIES_DESCRIPTION,
   HEALTHCARE_FACILITIES_TITLE,
 } from '@/pages/national/exposure/healthcare-facilities/healthcareFacilitiesCopy';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 
 export function HealthcareFacilitiesCard({
   legend,

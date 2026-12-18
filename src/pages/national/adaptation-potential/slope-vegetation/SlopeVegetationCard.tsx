@@ -9,9 +9,12 @@ import {
   SLOPE_VEGETATION_TITLE,
 } from '@/pages/national/adaptation-potential/slope-vegetation/slopeVegetationCopy';
 import { SlopeVegetationFields } from '@/pages/national/adaptation-potential/slope-vegetation/SlopeVegetationFields';
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 export function SlopeVegetationCard({
   legend,

@@ -11,7 +11,7 @@ import { barTooltipPreset } from '@/lib/playfair/charts/tooltip/presets/barToolt
 import { tooltipValueWithCompactUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { buildSocialFacilitiesEadByFacilityItems } from '@/pages/national/risk/social-infrastructure/socialFacilitiesBarItems';
 import {
   SOCIAL_FACILITIES_EAD_BY_FACILITY_CHART_EMPTY,

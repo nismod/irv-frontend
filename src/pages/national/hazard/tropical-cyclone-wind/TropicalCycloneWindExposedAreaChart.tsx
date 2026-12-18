@@ -15,6 +15,7 @@ import { tooltipValueWithCompactUnit } from '@/lib/playfair/charts/tooltip/prese
 import { chartSegmentColorForId } from '@/lib/playfair/legend/panel/chartLegendColors';
 import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { TropicalCycloneWindProfileResponse } from '@/pages/national/hazard/tropical-cyclone-wind/fetchTropicalCycloneWind';
 import { useTropicalCycloneWindLayerControls } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindAtoms';
 import { buildTropicalCycloneWindThresholdItems } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindBarItems';
@@ -35,7 +36,6 @@ import {
 } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindExclusiveBands';
 import { tropicalCycloneWindValueFormatter } from '@/pages/national/hazard/tropical-cyclone-wind/tropicalCycloneWindFormat';
 import { useTropicalCycloneWindProfile } from '@/pages/national/hazard/tropical-cyclone-wind/useTropicalCycloneWindProfile';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   compositionCenterTotal,
   CompositionDoughnutCenter,

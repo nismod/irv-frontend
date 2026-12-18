@@ -7,7 +7,7 @@ import {
 import type { OutcomesCardId } from '@/pages/national/adaptation-outcomes/shared/outcomesCard';
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 
 /**
  * Outcomes profile for one admin unit (country ISO3 or pinned shape id).

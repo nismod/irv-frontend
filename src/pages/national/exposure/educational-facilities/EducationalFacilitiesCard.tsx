@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import { useEducationalFacilitiesLayerControls } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesAtoms';
 import {
   EDUCATIONAL_FACILITIES_DESCRIPTION,
   EDUCATIONAL_FACILITIES_TITLE,
 } from '@/pages/national/exposure/educational-facilities/educationalFacilitiesCopy';
 import { FacilityExposureCard } from '@/pages/national/exposure/facility/FacilityExposureCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
 
 export function EducationalFacilitiesCard({
   legend,

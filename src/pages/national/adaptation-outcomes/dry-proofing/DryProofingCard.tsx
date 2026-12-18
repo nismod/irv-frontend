@@ -19,9 +19,12 @@ import {
   PLOT_SUBNATIONAL_METRICS_TITLE,
 } from '@/pages/national/adaptation-outcomes/parameter-group/parameterGroupCopy';
 import { ParameterGroupTitle } from '@/pages/national/adaptation-outcomes/parameter-group/ParameterGroupTitle';
-import { NationalLayerResourceLinks } from '@/pages/national/NationalLayerResourceLinks';
-import { NATIONAL_LAYER_IDS, useNationalLayerVisibility } from '@/pages/national/nationalLayers';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerVisibility,
+} from '@/pages/national/catalogue/nationalLayers';
 import { NATIONAL_SERIES_ERROR } from '@/pages/national/shared/series/nationalSeriesStatus';
+import { NationalLayerResourceLinks } from '@/pages/national/stage/NationalLayerResourceLinks';
 
 /** Metric and appraisal session is drawer-wide; only unit cost is local. */
 export function DryProofingCard({

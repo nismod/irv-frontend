@@ -23,9 +23,9 @@ import {
   outcomesCiMetricPendingCells,
 } from '@/pages/national/adaptation-outcomes/shared/outcomesProfile';
 import { useOutcomesConcentration } from '@/pages/national/adaptation-outcomes/shared/useOutcomesConcentration';
-import { ADMIN_LEVEL_0_LABEL } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
-import { useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
+import { ADMIN_LEVEL_0_LABEL } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import { useNationalLayerSeriesEnabled } from '@/pages/national/catalogue/nationalLayers';
 import { formatConcentrationShareTick } from '@/pages/national/shared/concentration/formatConcentrationShareTick';
 import { placeScopeSubtitle } from '@/pages/national/shared/profile/profileBlockTitle';
 import {

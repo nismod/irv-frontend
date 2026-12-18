@@ -1,8 +1,8 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchPopulation } from '@/pages/national/exposure/population/fetchPopulation';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { AbsolutePercentageMode } from '@/pages/national/shared/controls/absolutePercentage';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
 

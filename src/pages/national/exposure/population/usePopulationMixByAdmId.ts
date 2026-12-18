@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
 
+import { useNationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import {
   POPULATION_AGE_BANDS,
   POPULATION_MIX_SEGMENTS,
 } from '@/pages/national/exposure/population/populationCopy';
 import { usePopulationMetrics } from '@/pages/national/exposure/population/usePopulationMetrics';
-import { useNationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import {
   mixFromMetricQueries,
   type MixFromMetricQueries,

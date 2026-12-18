@@ -1,4 +1,4 @@
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { RiskCapitalStockControlsPanel } from '@/pages/national/risk/capital-stock/RiskCapitalStockControlsPanel';
 import { RiskCapitalStockFiguresBody } from '@/pages/national/risk/capital-stock/RiskCapitalStockFiguresBody';
 

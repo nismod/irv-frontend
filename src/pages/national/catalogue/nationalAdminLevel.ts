@@ -1,7 +1,7 @@
 import { useRouteSessionParam } from '@/lib/pawehe/session/routeSessionParamAtoms';
 import type { RouteSessionParamDef } from '@/lib/pawehe/session/routeSessionParamSyncLogic';
 
-import { NATIONAL_SCOPE } from '@/pages/national/nationalDrawers';
+import { NATIONAL_SCOPE } from '@/pages/national/catalogue/nationalDrawers';
 
 /**
  * Map choropleth / series grain (admin 1–2).

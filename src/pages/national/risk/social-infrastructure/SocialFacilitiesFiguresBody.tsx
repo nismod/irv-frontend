@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useSocialFacilitiesLayerControls } from '@/pages/national/risk/social-infrastructure/socialFacilitiesAtoms';
 import { SocialFacilitiesEadByFacilityChart } from '@/pages/national/risk/social-infrastructure/SocialFacilitiesEadByFacilityChart';
 import { SocialFacilitiesRankingChart } from '@/pages/national/risk/social-infrastructure/SocialFacilitiesRankingChart';

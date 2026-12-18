@@ -4,12 +4,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { usePaweheStore } from '@/lib/pawehe/session/routeSessionParamAtoms';
 
-import { nationalIso3Href } from '@/pages/national/nationalIso3';
-import { nationalLastIso3Atom } from '@/pages/national/nationalLastIso3Atom';
+import { nationalIso3Href } from '@/pages/national/catalogue/nationalIso3';
+import { nationalLastIso3Atom } from '@/pages/national/session/nationalLastIso3Atom';
 import {
   nationalEntrySearch,
   nationalSearchParamsFromUrl,
-} from '@/pages/national/nationalSessionSeed';
+} from '@/pages/national/session/nationalSessionSeed';
 
 /**
  * Bare `/national` → last session ISO3 plus National-scoped query.

@@ -3,11 +3,11 @@ import { CompositionMarkCaption } from '@/lib/playfair/charts/band/bar/Compositi
 import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 import { StatCell } from '@/lib/playfair/figure/StatCell';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import {
   POPULATION_CHILDBEARING_CELL_LABEL,
   POPULATION_CHILDBEARING_INFO,
 } from '@/pages/national/exposure/population/populationCopy';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type {
   RiskPopulationDemographicProfile,
   RiskPopulationProfile,

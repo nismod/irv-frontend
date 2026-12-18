@@ -8,8 +8,8 @@ import type { ContinuousSeriesHoverPayload } from '@/lib/playfair/charts/shared/
 import { continuousLineHoverTooltipPreset } from '@/lib/playfair/charts/tooltip/presets/continuousLineHoverTooltipPreset';
 import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { facilityCountFormatter } from '@/pages/national/exposure/facility/facilityFormat';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { useSocialFacilitiesLayerControls } from '@/pages/national/risk/social-infrastructure/socialFacilitiesAtoms';
 import {
   SOCIAL_FACILITIES_COUNT_UNIT,

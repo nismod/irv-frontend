@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { FacilityCard } from '@/pages/national/exposure/facility/facilityCard';
 import type { FacilityMetric } from '@/pages/national/exposure/facility/facilityMetric';
 import { FacilityRankingChart } from '@/pages/national/exposure/facility/FacilityRankingChart';
 import { FacilityRateByGroupDetailChart } from '@/pages/national/exposure/facility/FacilityRateByGroupChart';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import type { DemographicGroup } from '@/pages/national/shared/controls/demographicGroups';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 

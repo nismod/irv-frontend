@@ -63,7 +63,7 @@ export type DocsKitHubConfig = {
   /** Rail label for the Overview leaf (default `"Overview"`). */
   overviewLabel?: string;
   /**
-   * How the kit reads markdown. Required so the island does not claim a
+   * How the kit reads markdown. Required so the kit does not claim a
    * bundled `content/markdown/` tree that product apps own.
    */
   loadMarkdown: DocsMarkdownLoader;

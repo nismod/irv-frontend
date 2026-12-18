@@ -1,5 +1,5 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { TropicalCycloneWindFiguresBody } from '@/pages/national/hazard/tropical-cyclone-wind/TropicalCycloneWindFiguresBody';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 type TropicalCycloneWindDetailPanelProps = {
   iso3: NationalIso3;

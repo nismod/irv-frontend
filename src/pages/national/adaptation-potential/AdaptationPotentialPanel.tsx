@@ -12,7 +12,7 @@ import { MangrovesCard } from '@/pages/national/adaptation-potential/mangroves/M
 import { RiverCatchmentRestorationCard } from '@/pages/national/adaptation-potential/river-catchment-restoration/RiverCatchmentRestorationCard';
 import { RiverNetworkContextCard } from '@/pages/national/adaptation-potential/river-network-context/RiverNetworkContextCard';
 import { SlopeVegetationCard } from '@/pages/national/adaptation-potential/slope-vegetation/SlopeVegetationCard';
-import { NATIONAL_LAYER_IDS } from '@/pages/national/nationalLayers';
+import { NATIONAL_LAYER_IDS } from '@/pages/national/catalogue/nationalLayers';
 import {
   nationalLayerCardChrome,
   type NationalStageCardChrome,

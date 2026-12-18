@@ -1,6 +1,6 @@
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
 import { NetworkRankingChart } from '@/pages/national/exposure/network/NetworkRankingChart';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 import { NationalFigureMosaic } from '@/pages/national/shared/detail/NationalFigureMosaic';
 
 type NetworkFiguresBodyProps = {

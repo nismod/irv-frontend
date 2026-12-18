@@ -4,9 +4,12 @@ import { ContinuousLineChartLegend } from '@/lib/playfair/charts/line/shared/Con
 import { ChartSection } from '@/lib/playfair/charts/shared/ChartSection';
 import { StatCell } from '@/lib/playfair/figure/StatCell';
 
-import { ADMIN_LEVEL_0_LABEL } from '@/pages/national/nationalGeographyCopy';
-import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/nationalIso3';
-import { NATIONAL_LAYER_IDS, useNationalLayerSeriesEnabled } from '@/pages/national/nationalLayers';
+import { ADMIN_LEVEL_0_LABEL } from '@/pages/national/catalogue/nationalGeographyCopy';
+import { NATIONAL_ISO3_LABELS, type NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
+import {
+  NATIONAL_LAYER_IDS,
+  useNationalLayerSeriesEnabled,
+} from '@/pages/national/catalogue/nationalLayers';
 import { buildConcentrationCurveSeries } from '@/pages/national/risk/population/riskPopulationConcentration';
 import {
   RISK_POPULATION_CONCENTRATION_EMPTY,

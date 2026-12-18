@@ -2,9 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 
 import { NATIONAL_QUERY_CACHE } from '@/pages/national/api/nationalApi';
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchRiverFloodingLadder } from '@/pages/national/hazard/river-flooding/fetchRiverFlooding';
 import type { RiverFloodMetric } from '@/pages/national/hazard/river-flooding/riverFloodingCopy';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /**
  * Return-period ladder for one admin unit and metric (country ISO3 or pin).

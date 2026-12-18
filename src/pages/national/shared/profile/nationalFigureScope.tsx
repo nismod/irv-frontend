@@ -3,8 +3,8 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { useChartFeatureInteraction } from '@/lib/pawehe/session/useChartFeatureInteraction';
 
 import { NATIONAL_GEOGRAPHY_LAYER_ID } from '@/pages/national/boundaries/useNationalGeography';
-import { NATIONAL_SCOPE } from '@/pages/national/nationalDrawers';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import { NATIONAL_SCOPE } from '@/pages/national/catalogue/nationalDrawers';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { profileAdmId } from '@/pages/national/shared/profile/profileAdmId';
 
 /**

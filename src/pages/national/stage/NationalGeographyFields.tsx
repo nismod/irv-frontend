@@ -5,18 +5,18 @@ import {
   nationalAdminLevelOptionId,
   parseNationalAdminLevel,
   useNationalAdminLevel,
-} from '@/pages/national/nationalAdminLevel';
+} from '@/pages/national/catalogue/nationalAdminLevel';
 import {
   ADMIN_LEVEL_LABEL,
   COUNTRY_LABEL,
   NATIONAL_ADMIN_LEVEL_OPTIONS,
-} from '@/pages/national/nationalGeographyCopy';
+} from '@/pages/national/catalogue/nationalGeographyCopy';
 import {
   NATIONAL_ISO3_IDS,
   NATIONAL_ISO3_LABELS,
   type NationalIso3,
-} from '@/pages/national/nationalIso3';
-import { useNationalIso3Navigation } from '@/pages/national/overview/useNationalIso3Navigation';
+} from '@/pages/national/catalogue/nationalIso3';
+import { useNationalIso3Navigation } from '@/pages/national/catalogue/useNationalIso3Navigation';
 
 /** Country path + admin grain. Dashboard geography — not a card. */
 export function NationalGeographyFields({ iso3 }: { iso3: NationalIso3 }) {

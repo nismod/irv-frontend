@@ -4,7 +4,7 @@ import { ChartSection } from '@/lib/playfair/charts/shared/ChartSection';
 import { ChartSelectedCaption } from '@/lib/playfair/charts/shared/ChartSelectedCaption';
 import { tooltipValueWithUnit } from '@/lib/playfair/charts/tooltip/presets/tooltipValueWithUnit';
 
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { useRiskPopulationLayerControls } from '@/pages/national/risk/population/riskPopulationAtoms';
 import {
   RISK_POPULATION_ANNUAL_SLICE,

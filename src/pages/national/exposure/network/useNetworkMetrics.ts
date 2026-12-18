@@ -1,9 +1,9 @@
 import { nationalQueryKeys } from '@/pages/national/api/nationalQueryKeys';
+import type { NationalAdminLevel } from '@/pages/national/catalogue/nationalAdminLevel';
+import type { NationalIso3 } from '@/pages/national/catalogue/nationalIso3';
 import { fetchNetwork } from '@/pages/national/exposure/network/fetchNetwork';
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
 import { useNationalQuery } from '@/pages/national/loading/useNationalQuery';
-import type { NationalAdminLevel } from '@/pages/national/nationalAdminLevel';
-import type { NationalIso3 } from '@/pages/national/nationalIso3';
 
 /** Network length values for one country, grain, and card (rail or power). */
 export function useNetworkMetrics(
