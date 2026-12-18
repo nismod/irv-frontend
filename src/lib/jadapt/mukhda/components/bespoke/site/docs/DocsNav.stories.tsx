@@ -17,7 +17,7 @@ const meta = {
   },
   render: () => (
     <div className="flex h-[24rem] md:flex">
-      <DocsNav tree={DOCS_NAV_TREE_FIXTURE} variant="rail" />
+      <DocsNav tree={DOCS_NAV_TREE_FIXTURE} />
     </div>
   ),
 } satisfies Omit<Meta<DocsNavStoryArgs>, 'component'> & {
@@ -48,19 +48,7 @@ export const DeepTree: Story = {
   },
   render: () => (
     <div className="flex h-[28rem]">
-      <DocsNav tree={DOCS_NAV_DEEP_TREE_FIXTURE} variant="rail" />
-    </div>
-  ),
-};
-
-/** Mobile Sheet body variant. */
-export const Panel: Story = {
-  parameters: {
-    pathname: '/docs/guides/install',
-  },
-  render: () => (
-    <div className="flex h-[28rem] w-[20rem] flex-col border border-border">
-      <DocsNav tree={DOCS_NAV_TREE_FIXTURE} variant="panel" />
+      <DocsNav tree={DOCS_NAV_DEEP_TREE_FIXTURE} />
     </div>
   ),
 };

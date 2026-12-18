@@ -1,7 +1,7 @@
 import type { TypeClassNameOptions } from '@/lib/mukhda/utils/typography/typeScale';
 
 /**
- * Site **chrome** typography (footer, docs pager, trail, mobile docs strip).
+ * Site **chrome** typography (footer, docs pager, trail).
  * Dense UI steps — not reading prose (`siteReadingType`). Spread into
  * `typeClassName` or `TypeText`. Text-link hover is
  * {@link siteChromeTextLinkClassName}; pager destinations brighten with
@@ -13,7 +13,7 @@ export const siteChromeLabelType = {
   step: 'label',
 } as const satisfies TypeClassNameOptions;
 
-/** Quiet chrome labels (breadcrumb trail, mobile docs strip). */
+/** Quiet chrome labels (breadcrumb trail). */
 export const siteChromeMutedLabelType = {
   step: 'label',
   emphasis: 'muted',

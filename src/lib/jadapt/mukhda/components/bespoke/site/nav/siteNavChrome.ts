@@ -23,7 +23,7 @@ export const siteDesktopNavMenuLinkClassName =
   'rounded-none hover:bg-(--muk-menu-item-hover-bg) focus:bg-(--muk-menu-item-hover-bg) data-active:bg-(--muk-menu-item-active-bg) data-active:text-primary data-active:hover:bg-(--muk-menu-item-active-bg) data-active:focus:bg-(--muk-menu-item-active-bg)';
 
 export const mobileNavSheetContentClassName =
-  'gap-0 rounded-none p-0 shadow-none w-[20rem] max-w-[85vw] border-border bg-(--muk-shell-navbar-bg) sm:max-w-[20rem] [&_[data-slot=sheet-close]]:rounded-none [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:text-foreground';
+  'gap-0 overflow-hidden rounded-none p-0 shadow-none w-[20rem] max-w-[85vw] border-border bg-(--muk-shell-navbar-bg) sm:max-w-[20rem] [&_[data-slot=sheet-close]]:rounded-none [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:text-foreground';
 
 export const mobileNavAccordionClassName = 'w-full gap-0';
 export const mobileNavAccordionItemClassName = 'border-b border-border';
@@ -51,15 +51,21 @@ export function getDesktopNavLinkClassName(isActive: boolean) {
   );
 }
 
+/** Child indent by depth (1 = direct child of a top-level entry). */
+const mobileNavChildIndent = ['pl-8', 'pl-12', 'pl-16'] as const;
+
 /**
  * Mobile sheet links. `top` matches desktop top-level (text only); `child`
- * matches desktop dropdown leaves (fill + primary when selected).
+ * matches desktop dropdown leaves (fill + primary when selected) and indents
+ * by `depth` for nested `mobileChildren`.
  */
-export function getMobileNavLinkClassName(isActive: boolean, variant: 'top' | 'child') {
+
+export function getMobileNavLinkClassName(isActive: boolean, variant: 'top' | 'child', depth = 1) {
+  const indent = mobileNavChildIndent[Math.min(depth, mobileNavChildIndent.length) - 1];
   const layout =
     variant === 'top'
       ? `flex w-full items-center gap-3 px-4 py-3 ${typeClassName({ step: 'label', presentation: 'comfortable' })}`
-      : `block py-1.5 pr-4 pl-8 ${typeClassName({ step: 'body' })}`;
+      : `block py-1.5 pr-4 ${indent} ${typeClassName({ step: 'body' })}`;
 
   let selected: string;
   if (!isActive) {

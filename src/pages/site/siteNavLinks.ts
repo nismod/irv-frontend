@@ -1,6 +1,8 @@
+import type { DocsNavNode } from '@/lib/mukhda/components/bespoke/site/docs/docsNavNode';
 import type { SiteNavLink } from '@/lib/mukhda/components/bespoke/site/nav/siteNavLink';
 import { drawerParamHref } from '@/lib/pawehe/session/drawerParam';
 
+import { docsKit } from '@/pages/docs/docsKit';
 import {
   NATIONAL_DRAWER_IDS,
   nationalDrawerLabels,
@@ -31,9 +33,26 @@ function metricsNavChild(basePath: string, drawer: NationalDrawerId): SiteNavLin
 }
 
 /**
+ * Documentation catalogue as mobile sheet children (the docs pages have no
+ * mobile catalogue of their own). Exact matching keeps Overview (`/docs`) and
+ * section indexes from lighting up on every page beneath them. Nodes without
+ * an `href` lift their children a level.
+ */
+export function docsMobileNavChildren(tree: readonly DocsNavNode[]): SiteNavLink[] {
+  return tree.flatMap((node) => {
+    const children = node.children?.length ? docsMobileNavChildren(node.children) : undefined;
+    if (node.href == null) {
+      return children ?? [];
+    }
+    return [{ name: node.label, pathname: node.href, exact: true, children }];
+  });
+}
+
+/**
  * Site nav. Map children match `/view/:view`. On desktop, Map and Metrics
  * labels link to their `href` and their dropdowns still open on hover; in the
- * mobile sheet they only open their children.
+ * mobile sheet they only open their children. Documentation is a plain link
+ * on desktop and opens the docs catalogue in the mobile sheet.
  * Metrics children are drawer deep-links; rebuild hrefs with
  * `metricsNavChildren` when the country base changes (see `useSiteNavLinks`).
  */
@@ -61,5 +80,9 @@ export const siteNavLinks: SiteNavLink[] = [
   },
   { name: 'Sources', pathname: '/data' },
   { name: 'Downloads', pathname: '/downloads' },
-  { name: 'Documentation', pathname: '/docs' },
+  {
+    name: 'Documentation',
+    pathname: '/docs',
+    mobileChildren: docsMobileNavChildren(docsKit.getDocsNavTree()),
+  },
 ];

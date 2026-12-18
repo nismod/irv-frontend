@@ -1,5 +1,5 @@
 import { Menu } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
@@ -29,6 +29,7 @@ import {
   isActiveNavLink,
   isNavBranchActive,
   isNavLeafActive,
+  mobileNavLink,
 } from '@/lib/mukhda/components/bespoke/site/nav/siteNavUtils';
 import {
   Accordion,
@@ -166,8 +167,8 @@ function SiteMobileNav({ navLinks, pathname, search, onNavigate }: SiteMobileNav
   );
 
   return (
-    <nav aria-label="Mobile" className="flex flex-col pt-2">
-      {navLinks.map((link) => {
+    <nav aria-label="Mobile" className="flex min-h-0 flex-1 flex-col overflow-y-auto pt-2">
+      {navLinks.map(mobileNavLink).map((link) => {
         if (link.children?.length) {
           const siblings = link.children;
           const branchActive = isNavBranchActive(pathname, search, link);
@@ -200,23 +201,13 @@ function SiteMobileNav({ navLinks, pathname, search, onNavigate }: SiteMobileNav
                   <span className="min-w-0 flex-1 truncate">{link.name}</span>
                 </AccordionTrigger>
                 <AccordionContent className={mobileNavAccordionContentClassName}>
-                  {siblings.map((child) => {
-                    const childActive = isNavLeafActive(pathname, search, child, siblings);
-                    const href = getNavHref(child);
-
-                    return (
-                      <Link
-                        key={href}
-                        href={href}
-                        className={getMobileNavLinkClassName(childActive, 'child')}
-                        aria-current={childActive ? 'page' : undefined}
-                        onClick={() => onNavigate?.()}
-                        {...getLinkProps(child)}
-                      >
-                        {child.name}
-                      </Link>
-                    );
-                  })}
+                  <SiteMobileNavChildren
+                    links={siblings}
+                    depth={1}
+                    pathname={pathname}
+                    search={search}
+                    onNavigate={onNavigate}
+                  />
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -241,6 +232,51 @@ function SiteMobileNav({ navLinks, pathname, search, onNavigate }: SiteMobileNav
       })}
     </nav>
   );
+}
+
+type SiteMobileNavChildrenProps = {
+  links: SiteNavLink[];
+  depth: number;
+  pathname: string;
+  search: string;
+  onNavigate?: () => void;
+};
+
+/** Child links in the mobile sheet; nested `children` follow, indented a step. */
+function SiteMobileNavChildren({
+  links,
+  depth,
+  pathname,
+  search,
+  onNavigate,
+}: SiteMobileNavChildrenProps) {
+  return links.map((child) => {
+    const childActive = isNavLeafActive(pathname, search, child, links);
+    const href = getNavHref(child);
+
+    return (
+      <Fragment key={href}>
+        <Link
+          href={href}
+          className={getMobileNavLinkClassName(childActive, 'child', depth)}
+          aria-current={childActive ? 'page' : undefined}
+          onClick={() => onNavigate?.()}
+          {...getLinkProps(child)}
+        >
+          {child.name}
+        </Link>
+        {child.children?.length ? (
+          <SiteMobileNavChildren
+            links={child.children}
+            depth={depth + 1}
+            pathname={pathname}
+            search={search}
+            onNavigate={onNavigate}
+          />
+        ) : null}
+      </Fragment>
+    );
+  });
 }
 
 /** Site header with brand slot, nav links, mobile sheet menu, and theme toggle slot. */

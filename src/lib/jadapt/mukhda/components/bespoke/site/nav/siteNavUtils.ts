@@ -29,6 +29,9 @@ function pathMatchesLeaf(pathname: string, link: SiteNavLink, hrefPath: string):
   if (pathname === hrefPath) {
     return true;
   }
+  if (link.exact) {
+    return false;
+  }
   return hrefPath === link.pathname && isActiveNavLink(pathname, link.pathname);
 }
 
@@ -100,7 +103,16 @@ export function isNavBranchActive(pathname: string, search: string, link: SiteNa
   }
 
   const siblings = link.children ?? [];
-  return siblings.some((child) => isNavLeafActive(pathname, search, child, siblings));
+  return siblings.some(
+    (child) =>
+      isNavLeafActive(pathname, search, child, siblings) ||
+      isNavBranchActive(pathname, search, child),
+  );
+}
+
+/** The link as the mobile sheet shows it: `mobileChildren` in place of `children`. */
+export function mobileNavLink(link: SiteNavLink): SiteNavLink {
+  return link.mobileChildren ? { ...link, children: link.mobileChildren } : link;
 }
 
 export function getActiveBranchPathnames(
@@ -109,6 +121,7 @@ export function getActiveBranchPathnames(
   search: string,
 ) {
   return navLinks
+    .map(mobileNavLink)
     .filter((link) => link.children?.length && isNavBranchActive(pathname, search, link))
     .map((link) => link.pathname);
 }

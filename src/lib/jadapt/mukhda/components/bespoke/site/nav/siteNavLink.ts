@@ -17,4 +17,11 @@ export type SiteNavLink = {
   href?: string;
   openInNewTab?: boolean;
   children?: SiteNavLink[];
+  /**
+   * Mobile sheet only: replaces `children` there and may nest. Desktop keeps
+   * `children` (or a plain link when it has none).
+   */
+  mobileChildren?: SiteNavLink[];
+  /** Active only on this exact path, not its descendants (nested catalogues). */
+  exact?: boolean;
 };

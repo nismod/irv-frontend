@@ -1,25 +1,10 @@
-import { Fragment, useEffect, useMemo, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
 import { siteFocusRingClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteFocusRing';
 import { docsNavSurfaceClassName } from '@/lib/mukhda/components/bespoke/site/docs/docsChrome';
-import {
-  docsNavNodeMatches,
-  type DocsNavNode,
-} from '@/lib/mukhda/components/bespoke/site/docs/docsNavNode';
-import {
-  mobileNavAccordionClassName,
-  mobileNavAccordionContentClassName,
-  mobileNavAccordionItemClassName,
-  mobileNavAccordionTriggerClassName,
-} from '@/lib/mukhda/components/bespoke/site/nav/siteNavChrome';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/lib/mukhda/components/shadcn/accordion';
+import { type DocsNavNode } from '@/lib/mukhda/components/bespoke/site/docs/docsNavNode';
 import { ScrollArea } from '@/lib/mukhda/components/shadcn/scroll-area';
 import { Separator } from '@/lib/mukhda/components/shadcn/separator';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
@@ -28,41 +13,25 @@ import { typeClassName } from '@/lib/mukhda/utils/typography/typeClassName';
 type DocsNavProps = {
   /** Catalogue tree. Documentation hub is a normal first leaf when included. */
   tree: readonly DocsNavNode[];
-  /**
-   * `rail` is the desktop side column. `panel` fills a mobile Sheet body.
-   * Both render the same tree; panel uses Accordion for branched top-level nodes.
-   */
-  variant?: 'rail' | 'panel';
-  /** Called after a leaf/section link is activated (e.g. close the mobile Sheet). */
+  /** Called after a leaf/section link is activated. */
   onNavigate?: () => void;
 };
 
 /**
- * Documentation catalogue links as a recursive tree.
- * Sticky bounded rail/panel uses `ScrollArea`: thin overlay thumbs on the
+ * Documentation catalogue rail (md+) as a recursive tree. Below md the site
+ * nav sheet lists the same pages.
+ * Sticky bounded rail uses `ScrollArea`: thin overlay thumbs on the
  * catalogue, while the article still uses native document scroll. Catalogue
  * chrome uses `docsNavSurfaceClassName`; the article stays plain. The current
  * page is scrolled into the rail viewport — `Link` does not forward a ref.
- * Panel Accordion remounts on `pathname` (`key`) so open sections follow soft
- * navigations while `DocsShell` stays mounted. Type density stays local here
+ * Type density stays local here
  * (comfortable / label|body) — not `siteChromeType` footer/pager recipes.
  */
-export function DocsNav({ tree, variant = 'rail', onNavigate }: DocsNavProps) {
+export function DocsNav({ tree, onNavigate }: DocsNavProps) {
   const pathname = useLocation().pathname;
   const navRef = useRef<HTMLElement>(null);
 
-  const openAccordionIds = useMemo(
-    () =>
-      tree
-        .filter((node) => (node.children?.length ?? 0) > 0 && docsNavNodeMatches(node, pathname))
-        .map((node) => node.id),
-    [tree, pathname],
-  );
-
   useEffect(() => {
-    if (variant !== 'rail') {
-      return;
-    }
     const nav = navRef.current;
     if (!nav) {
       return;
@@ -99,85 +68,7 @@ export function DocsNav({ tree, variant = 'rail', onNavigate }: DocsNavProps) {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [pathname, variant]);
-
-  if (variant === 'panel') {
-    return (
-      <nav aria-label="Documentation" className={cn('min-h-0 flex-1', docsNavSurfaceClassName)}>
-        <ScrollArea className="h-full">
-          <Accordion
-            key={pathname}
-            defaultValue={openAccordionIds}
-            className={mobileNavAccordionClassName}
-          >
-            {tree.map((node) => {
-              const children = node.children ?? [];
-              if (children.length === 0) {
-                return (
-                  <div key={node.id} className={mobileNavAccordionItemClassName}>
-                    {node.href != null ? (
-                      <Link
-                        href={node.href}
-                        aria-current={pathname === node.href ? 'page' : undefined}
-                        onClick={onNavigate}
-                        className={panelTopLinkClassName(pathname === node.href)}
-                      >
-                        {node.label}
-                      </Link>
-                    ) : (
-                      <span className={panelTopLinkClassName(false)}>{node.label}</span>
-                    )}
-                  </div>
-                );
-              }
-
-              return (
-                <AccordionItem
-                  key={node.id}
-                  value={node.id}
-                  className={mobileNavAccordionItemClassName}
-                >
-                  <AccordionTrigger
-                    className={cn(
-                      mobileNavAccordionTriggerClassName,
-                      docsNavNodeMatches(node, pathname)
-                        ? 'text-primary'
-                        : 'text-muted-foreground hover:text-foreground',
-                    )}
-                  >
-                    {node.label}
-                  </AccordionTrigger>
-                  <AccordionContent className={mobileNavAccordionContentClassName}>
-                    <div className="flex flex-col">
-                      {node.href != null ? (
-                        <Link
-                          href={node.href}
-                          aria-current={pathname === node.href ? 'page' : undefined}
-                          onClick={onNavigate}
-                          className={navClassName(pathname === node.href, 'body', 1)}
-                        >
-                          {node.label}
-                        </Link>
-                      ) : null}
-                      {children.map((child) => (
-                        <DocsNavBranch
-                          key={child.id}
-                          node={child}
-                          depth={1}
-                          pathname={pathname}
-                          onNavigate={onNavigate}
-                        />
-                      ))}
-                    </div>
-                  </AccordionContent>
-                </AccordionItem>
-              );
-            })}
-          </Accordion>
-        </ScrollArea>
-      </nav>
-    );
-  }
+  }, [pathname]);
 
   return (
     <nav
@@ -249,17 +140,6 @@ function DocsNavBranch({
         />
       ))}
     </div>
-  );
-}
-
-function panelTopLinkClassName(current: boolean) {
-  return cn(
-    typeClassName({ step: 'label', presentation: 'comfortable' }),
-    'flex w-full items-center px-4 py-3 transition-colors',
-    siteFocusRingClassName,
-    current
-      ? 'bg-(--muk-menu-item-active-bg) text-primary'
-      : 'text-muted-foreground hover:bg-(--muk-menu-item-hover-bg) hover:text-foreground',
   );
 }
 
