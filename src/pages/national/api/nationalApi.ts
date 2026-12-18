@@ -129,15 +129,6 @@ function releaseNationalFetchSlot(): void {
   waiters.shift()?.resolve();
 }
 
-/** Drop in-flight accounting and reject queued waiters (tests or remount cleanup). */
-export function resetNationalFetchQueue(): void {
-  inFlight = 0;
-  const pending = waiters.splice(0, waiters.length);
-  for (const waiter of pending) {
-    waiter.reject(abortError());
-  }
-}
-
 function nationalFetchSignal(input?: AbortSignal): AbortSignal {
   const timeout = AbortSignal.timeout(NATIONAL_FETCH_TIMEOUT_MS);
   return input ? AbortSignal.any([input, timeout]) : timeout;

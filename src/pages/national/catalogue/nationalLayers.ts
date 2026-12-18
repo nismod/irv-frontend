@@ -109,6 +109,13 @@ export function nationalLayerFamilyForDrawer(
   return NATIONAL_DRAWER_LAYER_FAMILIES[drawer];
 }
 
+/** Card-only ids that cannot paint a choropleth or open a detail pane. */
+const NATIONAL_UNPUBLISHED_LAYER_IDS = new Set<string>([NATIONAL_LAYER_IDS.indirectImpacts]);
+
+function dropUnpublishedNationalLayers(layers: readonly string[]): string[] {
+  return layers.filter((id) => !NATIONAL_UNPUBLISHED_LAYER_IDS.has(id));
+}
+
 /** Overlay drawer that owns this layer card. */
 export function nationalDrawerForLayer(
   layerId: NationalLayerId,
@@ -138,7 +145,7 @@ export function resolveNationalActiveLayer(
     return null;
   }
 
-  const visible = new Set(layers);
+  const visible = new Set(dropUnpublishedNationalLayers(layers));
   return family.find((id) => visible.has(id)) ?? null;
 }
 
@@ -153,7 +160,8 @@ export const nationalLayerVisibilityPolicy = createExactlyOnePerFamilyLayerPolic
 );
 
 export const nationalLayersParam = createLayersSessionParamDef({
-  normalize: (layers) => nationalLayerVisibilityPolicy.normalize(layers),
+  normalize: (layers) =>
+    nationalLayerVisibilityPolicy.normalize(dropUnpublishedNationalLayers(layers)),
 });
 
 /**

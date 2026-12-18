@@ -50,7 +50,6 @@ import {
   NATIONAL_SCROLL_DRAWERS,
   nationalDrawerLabels,
   nationalDrawerParam,
-  nationalOverlayDescriptions,
   type NationalDrawerId,
 } from '@/pages/national/catalogue/nationalDrawers';
 import {
@@ -367,9 +366,7 @@ function NationalDrawer({
             ? RISK_DRAWER_DESCRIPTION
             : drawer === 'adaptation-potential'
               ? ADAPTATION_POTENTIAL_DRAWER_DESCRIPTION
-              : drawer === 'adaptation-outcomes'
-                ? ADAPTATION_OUTCOMES_DRAWER_DESCRIPTION
-                : nationalOverlayDescriptions[drawer];
+              : ADAPTATION_OUTCOMES_DRAWER_DESCRIPTION;
   const panel =
     drawer === 'hazard' ? (
       <HazardPanel chrome={chrome} />
@@ -381,9 +378,9 @@ function NationalDrawer({
       <RiskPanel chrome={chrome} />
     ) : drawer === 'adaptation-potential' ? (
       <AdaptationPotentialPanel chrome={chrome} />
-    ) : drawer === 'adaptation-outcomes' ? (
+    ) : (
       <AdaptationOutcomesPanel chrome={chrome} />
-    ) : null;
+    );
 
   return (
     <>

@@ -1,4 +1,4 @@
 export const INDIRECT_IMPACTS_TITLE = 'Indirect Impacts';
 
-/** Placeholder until the series is published. */
-export const INDIRECT_IMPACTS_DESCRIPTION = 'Coming soon.';
+/** Shown while this series is unpublished. */
+export const INDIRECT_IMPACTS_DESCRIPTION = 'This series is not yet available.';

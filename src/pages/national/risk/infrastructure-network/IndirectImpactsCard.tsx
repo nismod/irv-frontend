@@ -5,10 +5,7 @@ import {
   INDIRECT_IMPACTS_TITLE,
 } from '@/pages/national/risk/infrastructure-network/indirectImpactsCopy';
 
-/**
- * Placeholder layer card — sidebar spec leaves Indirect Impacts blank / coming soon
- * until linked data and controls are defined.
- */
+/** Disabled card for Indirect Impacts until the series is published. */
 export function IndirectImpactsCard() {
   return (
     <VisibilityCard
