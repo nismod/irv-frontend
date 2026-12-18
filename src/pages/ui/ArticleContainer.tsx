@@ -10,6 +10,16 @@ const ParagraphTypography = styled(Typography)(({ theme }) => ({
   letterSpacing: '-0.5px',
   marginBottom: '1rem',
   lineHeight: 1.45,
+  // Tailwind preflight strips list markers and indent; restore them for article lists.
+  '& ul, & ol': {
+    paddingLeft: '2.5rem',
+  },
+  '& ul': {
+    listStyleType: 'disc',
+  },
+  '& ol': {
+    listStyleType: 'decimal',
+  },
   [theme.breakpoints.up('sm')]: {
     fontSize: '1.2rem',
   },
