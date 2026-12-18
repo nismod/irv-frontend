@@ -86,7 +86,7 @@ export const IntroPage = () => {
               href="/view/exposure"
               title="Exposure"
               text="Map the population, infrastructure and other assets that are exposed to a variety of
-                environmental hazards"
+                hazards"
             />
             <Card
               image="./card-vulnerability.png"
