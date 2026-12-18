@@ -1,6 +1,5 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 
-import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/SidebarToggle';
 import type { StagePresentation } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stagePresentation';
 import { isScrollPresentation } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stagePresentation';
 import { StageSheetContext } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stageSheetContext';
@@ -10,7 +9,6 @@ import type {
   NavRailItem,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/rail/NavRail';
 import { Sidebar } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/Sidebar';
-import { TooltipProvider } from '@/lib/mukhda/components/shadcn/tooltip';
 import { useIsMobile } from '@/lib/mukhda/hooks/shadcn/use-mobile';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
@@ -46,10 +44,11 @@ type StageDashboardProps<T extends string> = {
  * Stage-dashboard compositor. Overlay: full-bleed stage with rail, sliding
  * drawer, and optional `overlayBesideSidebar`. Scroll: flex row of rail-only
  * sidebar and PrimaryScrollPanel. Below the mobile breakpoint the column
- * unmounts and the same drawer opens in a sheet. Scroll injects
- * `SidebarToggle` on narrow viewports; overlay callers mount their own
- * (usually in the overlay chrome). Controlled only. Sheet open state stays
- * here so a desktop-open drawer does not cover a narrow viewport.
+ * unmounts. Overlay drawers then open in a sheet from the `SidebarToggle`
+ * callers mount in their overlay chrome; scroll drawers show the panel alone,
+ * with no sheet or toggle (the site nav switches drawers). Controlled only.
+ * Sheet open state stays here so a desktop-open drawer does not cover a
+ * narrow viewport.
  */
 export function StageDashboard<T extends string>({
   presentation,
@@ -90,17 +89,10 @@ export function StageDashboard<T extends string>({
     animate,
   };
 
-  const sheet = mobile ? (
-    <StageDrawerSheet
-      open={sheetOpen}
-      onOpenChange={setSheetOpen}
-      groups={groups}
-      pinnedItems={pinnedItems}
-      activeDrawer={activeDrawer}
-      onDrawerChange={onDrawerChange}
-      drawer={scroll ? undefined : drawer}
-    />
-  ) : null;
+  const sheet =
+    mobile && !scroll ? (
+      <StageDrawerSheet open={sheetOpen} onOpenChange={setSheetOpen} drawer={drawer} />
+    ) : null;
 
   if (scroll) {
     return (
@@ -112,18 +104,10 @@ export function StageDashboard<T extends string>({
                 <Sidebar {...sidebarProps} layout="flow" drawerPanelVisible={false} />
               )}
               <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                {mobile ? (
-                  <div className="pointer-events-auto shrink-0 p-(--muk-padding-compact)">
-                    <TooltipProvider>
-                      <SidebarToggle drawerOpen={false} />
-                    </TooltipProvider>
-                  </div>
-                ) : null}
                 <PrimaryScrollPanel>{primaryScrollPanel}</PrimaryScrollPanel>
               </div>
             </div>
           </div>
-          {sheet}
         </div>
       </StageSheetContext.Provider>
     );
