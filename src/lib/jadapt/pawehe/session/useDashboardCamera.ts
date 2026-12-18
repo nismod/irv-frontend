@@ -2,6 +2,7 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { useEffect } from 'react';
 
 import {
+  dashboardCameraClearEpochAtom,
   dashboardCamerasAtom,
   setDashboardCameraAtom,
   type DashboardCamera,
@@ -37,8 +38,10 @@ export function useDashboardCamera({
   restoredViewState: DashboardCamera | undefined;
 } {
   const cameras = useAtomValue(dashboardCamerasAtom);
+  const clearEpochs = useAtomValue(dashboardCameraClearEpochAtom);
   const setCamera = useSetAtom(setDashboardCameraAtom);
   const stored = cameras[scope];
+  const clearEpoch = clearEpochs[scope] ?? 0;
   const restoredViewState = restore ? stored : undefined;
 
   useEffect(() => {
@@ -100,7 +103,7 @@ export function useDashboardCamera({
 
       detachMoveEnd?.();
     };
-  }, [active, mapRef, scope, setCamera]);
+  }, [active, clearEpoch, mapRef, scope, setCamera]);
 
   return { restoredViewState };
 }

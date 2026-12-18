@@ -15,6 +15,12 @@ export type DashboardCamera = {
 /** Per-scope stored cameras. Not URL-mirrored. */
 export const dashboardCamerasAtom = atom<Partial<Record<RouteSessionScope, DashboardCamera>>>({});
 
+/**
+ * Bumped when a scope's camera is cleared so persist listeners restart and
+ * drop timeouts scheduled before the clear.
+ */
+export const dashboardCameraClearEpochAtom = atom<Partial<Record<RouteSessionScope, number>>>({});
+
 /** Write the camera for one dashboard scope. */
 export const setDashboardCameraAtom = atom(
   null,
@@ -36,8 +42,14 @@ export const setDashboardCameraAtom = atom(
   },
 );
 
-/** Drop the dashboard camera so the next overlay mount fits opening bounds. */
+/** Drop the dashboard camera so the next opening fit can run. */
 export const clearDashboardCameraAtom = atom(null, (get, set, scope: RouteSessionScope) => {
+  const epochs = get(dashboardCameraClearEpochAtom);
+  set(dashboardCameraClearEpochAtom, {
+    ...epochs,
+    [scope]: (epochs[scope] ?? 0) + 1,
+  });
+
   const current = get(dashboardCamerasAtom);
   if (!(scope in current)) {
     return;
