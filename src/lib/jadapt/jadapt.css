@@ -242,7 +242,8 @@
   --border: var(--muk-shell-navbar-bg);
 }
 
-[data-site-header] [aria-current='page'] {
+/* Current page links and current section triggers. */
+[data-site-header] :is([aria-current='page'], [aria-current='true']) {
   text-decoration: underline;
   text-underline-offset: 0.25em;
   text-decoration-thickness: 2px;
