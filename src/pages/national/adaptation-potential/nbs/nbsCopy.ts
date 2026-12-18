@@ -67,7 +67,7 @@ export function nbsCostClassChartEmpty(kind: 'land_use' | 'shoreline'): string {
 
 /**
  * Catchment-only cost chart — two planting approaches, no class axis.
- * Always mounted on Catchment detail (unlike Slope/Mangroves dual subplots).
+ * Always mounted on Catchment Overview and Detail (unlike Slope/Mangroves dual subplots).
  */
 export function nbsCatchmentCostApproachChartTitle(): string {
   return `${adaptationMetricChartTitle('implementation_cost')} by Planting Approach`;

@@ -40,7 +40,6 @@ export const POPULATION_LAYER_INFO =
 
 export type PopulationLayer = 'wealth' | 'demographics';
 
-/** The spec names no default; the first option is the initial value. */
 export const POPULATION_LAYER_OPTIONS: SegmentedControlOption<PopulationLayer>[] = [
   { id: 'wealth', label: 'Wealth' },
   { id: 'demographics', label: 'Demographics' },

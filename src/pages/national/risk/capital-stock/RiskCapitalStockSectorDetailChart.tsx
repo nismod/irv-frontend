@@ -16,7 +16,7 @@ type RiskCapitalStockSectorDetailChartProps = {
   iso3: NationalIso3;
 };
 
-/** Sector loss chart for opaque detail — same risk capital-stock profile query. */
+/** Sector loss chart for Overview and Detail — same risk capital-stock profile query. */
 export function RiskCapitalStockSectorDetailChart({
   iso3,
 }: RiskCapitalStockSectorDetailChartProps) {

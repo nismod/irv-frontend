@@ -30,7 +30,7 @@ type FacilityFiguresBodyProps = {
  * stays the choropleth series. Metric and population group are edited in
  * `FacilityControlsPanel` (Overview) and `FacilityExposureCard` (drawer) —
  * same per-layer jotai atoms, passed in by the caller. Rate-chart clicks
- * write them only when `NationalFigureScope` is `stage`. No profile tile.
+ * write those atoms in both Overview and Detail. No profile tile.
  */
 export function FacilityFiguresBody({
   card,

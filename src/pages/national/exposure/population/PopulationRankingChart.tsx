@@ -33,7 +33,7 @@ type PopulationRankingChartProps = {
 };
 
 /**
- * Population rankings for the opaque pane.
+ * Population rankings for Overview and Detail.
  * Magnitude is the map metric. Mix is a categorical age stack of the same
  * places — offered only for Total. Age-band, sex, and childbearing stay
  * Magnitude-only. Mix legend is a read-only color key (group changes stay

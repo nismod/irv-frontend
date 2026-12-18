@@ -15,10 +15,7 @@ import type {
 import { demographicGroupLabel } from '@/pages/national/shared/controls/demographicGroups';
 import type { MetricFact } from '@/pages/national/shared/series/metricFact';
 
-/**
- * Absolute Facility Count figure for the rate-chart inline StatCell.
- * Callers that need a scoreboard `key` set it themselves.
- */
+/** Absolute Facility Count figure for the rate-chart inline StatCell. */
 export type FacilityCountProfileCell = {
   label: string;
   /** Formatted absolute count, or null when the fact is missing. */

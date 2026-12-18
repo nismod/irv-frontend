@@ -56,7 +56,7 @@ type FloodRankingChartProps = {
 };
 
 /**
- * Flood ranking for the opaque pane.
+ * Flood ranking for Overview and Detail.
  * Magnitude is the map metric. Mix is a categorical urbanisation stack of
  * river length on River Network Context when All/total is selected; rural /
  * town / city and Existing Flood Protection stay Magnitude-only. Mix legend

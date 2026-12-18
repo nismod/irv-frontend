@@ -8,8 +8,8 @@ import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationa
 import { usePlaceProfileSubtitle } from '@/pages/national/shared/profile/usePlaceProfileSubtitle';
 
 /**
- * River urbanisation composition for opaque detail.
- * Chart + card own the class pin; detail has no separate profile tile.
+ * River urbanisation composition for Overview and Detail.
+ * Chart + card own the class pin; there is no separate profile tile.
  */
 export function FloodUrbanisationDetailChart({ iso3 }: { iso3: NationalIso3 }) {
   const { pin, admId } = useNationalProfilePlace(iso3);

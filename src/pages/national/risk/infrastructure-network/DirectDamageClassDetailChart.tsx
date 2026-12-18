@@ -16,7 +16,7 @@ type DirectDamageClassDetailChartProps = {
 };
 
 /**
- * Road-class damage composition for opaque detail.
+ * Road-class damage composition for Overview and Detail.
  * Flooding + roads only — pairs with Damage by Infrastructure Type.
  */
 export function DirectDamageClassDetailChart({ iso3 }: DirectDamageClassDetailChartProps) {

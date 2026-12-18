@@ -78,16 +78,6 @@ export function riskAccessibilityProfileMetricValue(
 }
 
 /**
- * Axis slots for the people-disruption composition while the profile fetches.
- * Ids are `RiskAccessibilityDisruptionType` map controls.
- */
-export const RISK_ACCESSIBILITY_PEOPLE_DISRUPTION_SLOTS: readonly PlaceCompositionSlot[] =
-  RISK_ACCESSIBILITY_DISRUPTION_IDS.map((id) => ({
-    id,
-    axisLabel: riskAccessibilityDisruptionLabel(id),
-  }));
-
-/**
  * Axis slots for the population-group composition while profiles fetch.
  * Ids are `DemographicGroup` map controls.
  */
@@ -99,9 +89,9 @@ export const RISK_ACCESSIBILITY_GROUP_PENDING_SLOTS: readonly PlaceCompositionSl
 
 /**
  * Mutually exclusive people AAL slices (closed / route / isolated).
- * Fixed ladder for detail `BarChart` — omit `profile` for labelled null rows
- * while the place gate is busy. Pass `color` for facility peer fill on the
- * dual-subplot detail chart.
+ * Fixed ladder for Overview and Detail `BarChart` — omit `profile` for
+ * labelled null rows while the place gate is busy. Pass `color` for facility
+ * peer fill on the dual-subplot chart.
  */
 export function buildRiskAccessibilityPeopleDisruptionItems(
   profile?: RiskAccessibilityProfileResponse | null,
@@ -119,7 +109,7 @@ export function buildRiskAccessibilityPeopleDisruptionItems(
  * Travel-time increase for Facility closed vs Route disrupted only.
  * Not a three-way exclusive total (Isolated has no person-min row).
  * Omit `profile` for labelled empty rows while pending. Pass `color` for
- * facility peer fill on the dual-subplot detail chart.
+ * facility peer fill on the dual-subplot chart.
  */
 export function buildRiskAccessibilityTravelTimeItems(
   profile?: RiskAccessibilityProfileResponse | null,

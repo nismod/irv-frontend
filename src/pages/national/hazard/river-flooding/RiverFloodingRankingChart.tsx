@@ -47,7 +47,7 @@ type RiverFloodingRankingChartProps = {
 };
 
 /**
- * River flooding rankings for the opaque pane.
+ * River flooding rankings for Overview and Detail.
  * Bars match the map fill for the active return period × metric.
  * Subtitle is place · RP (measure stays in the title). Percent Flooded locks
  * the value axis at 0–100. Extent metrics use Size dual tooltips (viz +

@@ -3,7 +3,7 @@ import type { SegmentedControlOption } from '@/lib/mukhda/components/bespoke/tog
 
 /**
  * Sidebar card and pane header. Map / ranking titles are measure-only;
- * population group lives on the card control and ranking/detail subtitles.
+ * population group lives on the card control and Overview / Detail subtitles.
  * Facility, mode, and disruption stay on controls / subtitles.
  */
 export const RISK_ACCESSIBILITY_TITLE = 'Disrupted Access';
@@ -96,43 +96,43 @@ export function riskAccessibilitySizeLegendLabel(measure: RiskAccessibilityMeasu
 }
 
 /**
- * Short measure noun — Overview people composition and map/ranking people
- * titles. Exclusive AAL slices.
+ * Short measure noun — Overview, Detail, and map/ranking people titles.
+ * Exclusive AAL slices.
  */
 export const RISK_ACCESSIBILITY_PEOPLE_DISRUPTED_TITLE = 'People Disrupted';
 
 export const RISK_ACCESSIBILITY_PEOPLE_DISRUPTED_EMPTY = 'No disrupted access for this place.';
 
 /**
- * Detail dual facility×disruption chart while Measure is People.
+ * Dual facility×disruption chart while Measure is People.
  * Distinct from the short Overview / map noun above.
  */
 export const RISK_ACCESSIBILITY_PEOPLE_BY_FACILITY_CHART_TITLE =
   'People Disrupted by Facility & Disruption Type';
 
 /**
- * Short measure noun — Overview travel scoreboard + map/ranking titles.
+ * Short measure noun — Overview, Detail, and map/ranking titles.
  */
 export const RISK_ACCESSIBILITY_TRAVEL_TIME_TITLE = 'Travel Time Increase';
 
 export const RISK_ACCESSIBILITY_TRAVEL_TIME_EMPTY = 'No travel-time increase for this place.';
 
 /**
- * Detail dual facility×disruption chart while Measure is Travel time increase.
+ * Dual facility×disruption chart while Measure is Travel time increase.
  * Closed / route only (no Isolated person-min row).
  */
 export const RISK_ACCESSIBILITY_TRAVEL_BY_FACILITY_CHART_TITLE =
   'Travel Time Increase by Facility & Disruption Type';
 
 /**
- * Detail population-group chart while Measure is People.
+ * Population-group chart while Measure is People.
  * Bars = groups at session facility · mode · disruption.
  */
 export const RISK_ACCESSIBILITY_PEOPLE_BY_GROUP_CHART_TITLE =
   'People Disrupted by Population Group';
 
 /**
- * Detail population-group chart while Measure is Travel time increase.
+ * Population-group chart while Measure is Travel time increase.
  * Closed / route disruption only (session clamp excludes Isolated).
  */
 export const RISK_ACCESSIBILITY_TRAVEL_BY_GROUP_CHART_TITLE =
@@ -141,14 +141,14 @@ export const RISK_ACCESSIBILITY_TRAVEL_BY_GROUP_CHART_TITLE =
 export const RISK_ACCESSIBILITY_GROUP_CHART_EMPTY = 'No population-group figures for this place.';
 
 /**
- * Detail dual facility×mode chart while Measure is People.
+ * Dual facility×mode chart while Measure is People.
  * Bars = Pedestrian / Motorised at session disruption · group.
  */
 export const RISK_ACCESSIBILITY_PEOPLE_BY_FACILITY_MODE_CHART_TITLE =
   'People Disrupted by Facility & Travel Mode';
 
 /**
- * Detail dual facility×mode chart while Measure is Travel time increase.
+ * Dual facility×mode chart while Measure is Travel time increase.
  */
 export const RISK_ACCESSIBILITY_TRAVEL_BY_FACILITY_MODE_CHART_TITLE =
   'Travel Time Increase by Facility & Travel Mode';
@@ -199,7 +199,7 @@ const TRAVEL_TIME_METRIC: Record<
  * Compose the published metric id from UI disruption + measure.
  * Throws when Isolated is paired with travel-time increase (not published).
  */
-export function storedRiskAccessibilityMetric(
+function storedRiskAccessibilityMetric(
   disruptionType: RiskAccessibilityDisruptionType,
   measure: RiskAccessibilityMeasure,
 ): RiskAccessibilityStoredMetric {
@@ -226,23 +226,6 @@ export function riskAccessibilityActiveMetric(
   return storedRiskAccessibilityMetric(disruptionType, measure);
 }
 
-/** Split a stored metric id back into UI disruption + measure. */
-export function riskAccessibilityEncodingFromStoredMetric(metric: RiskAccessibilityStoredMetric): {
-  disruptionType: RiskAccessibilityDisruptionType;
-  measure: RiskAccessibilityMeasure;
-} {
-  if (metric.startsWith('ea_people_')) {
-    return {
-      disruptionType: metric.slice('ea_people_'.length) as RiskAccessibilityDisruptionType,
-      measure: 'people',
-    };
-  }
-  return {
-    disruptionType: metric.slice('ea_person_min_'.length) as RiskAccessibilityDisruptionType,
-    measure: 'travel_time_increase',
-  };
-}
-
 /** Select label for one disruption type. */
 export function riskAccessibilityDisruptionLabel(
   disruptionType: RiskAccessibilityDisruptionType,
@@ -255,7 +238,7 @@ export function riskAccessibilityDisruptionLabel(
 
 /**
  * Map / ranking measure noun (`People Disrupted` / `Travel Time Increase`).
- * Population group stays on the card control and ranking/detail subtitles —
+ * Population group stays on the card control and Overview / Detail subtitles —
  * not in this title. Units stay on `sizeLegendLabel`.
  */
 export function riskAccessibilitySliceLabel(measure: RiskAccessibilityMeasure): string {

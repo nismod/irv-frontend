@@ -140,11 +140,11 @@ are then aggregated to each administrative area.
    reduction should be interpreted as an exploratory proxy for people
    associated with protected cells, not as people removed from the flood
    extent or protected from every consequence of flooding.
-6. The concentration index measures how population exposure is distributed
-   across people ranked from lower to higher relative wealth within each
-   administrative area. Negative values indicate greater concentration among
-   lower-wealth people, positive values indicate greater concentration among
-   higher-wealth people, and zero indicates no wealth-related concentration.
+6. The concentration index measures how annual population exposure is
+   distributed across people ranked from lower to higher relative wealth.
+   Negative values indicate greater concentration among lower-wealth people,
+   positive values indicate greater concentration among higher-wealth people,
+   and zero indicates no wealth-related concentration.
 7. `avoided` equals baseline minus adapted for loss and exposure. Concentration
    index `change` equals adapted minus baseline. Permanent-water cells and
    cells without the required input data are excluded before aggregation.

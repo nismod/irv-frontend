@@ -33,7 +33,7 @@ type CapitalStockRankingChartProps = {
 };
 
 /**
- * Capital stock rankings for the opaque pane.
+ * Capital stock rankings for Overview and Detail.
  * Magnitude is the map metric. Mix is a categorical sector stack of the same
  * places — offered only for Total. Individual sectors stay Magnitude-only.
  *

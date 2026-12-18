@@ -56,9 +56,8 @@ type PopulationSexChartProps = {
   /** Same place line as the profile header, e.g. ``Kenya · Admin 0``. */
   subtitle: string;
   /**
-   * Detail-only Females 15–49 figure before the encoding legend.
-   * Omit on Overview —
-   * the scoreboard already shows Total + childbearing.
+   * Optional Females 15–49 figure before the encoding legend.
+   * Detail and Overview both pass this from `PopulationSexDetailChart`.
    */
   childbearing?: PopulationChildbearingMetric;
   rows: readonly PlaceCompositionRow[];
@@ -188,7 +187,7 @@ export function PopulationSexChart({
 }
 
 /**
- * Female / Male (+ childbearing StatCell) for the opaque detail pane.
+ * Female / Male (+ childbearing StatCell) for Overview and Detail.
  * Owns busy / empty for the place — no separate profile tile.
  */
 export function PopulationSexDetailChart({ iso3 }: { iso3: NationalIso3 }) {

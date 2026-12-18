@@ -145,7 +145,7 @@ type FacilityRateByGroupDetailChartProps = {
 };
 
 /**
- * Rate composition for opaque facility detail. One profile query feeds rate
+ * Rate composition for Overview and Detail. One profile query feeds rate
  * bars and the formatted Facility Count value for the inline metric.
  */
 export function FacilityRateByGroupDetailChart({

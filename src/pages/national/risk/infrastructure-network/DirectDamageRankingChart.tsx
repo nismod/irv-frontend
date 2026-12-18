@@ -37,7 +37,7 @@ type DirectDamageRankingChartProps = {
 };
 
 /**
- * Direct-damage ranking for the opaque pane.
+ * Direct-damage ranking for Overview and Detail.
  * Magnitude is Expected Annual Damage. Mix is a categorical road-class stack
  * at the current hazard — offered only for road + All. Individual classes,
  * rail, and power stay Magnitude-only. Mix legend is a read-only color key;

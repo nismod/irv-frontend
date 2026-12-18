@@ -1,13 +1,13 @@
 /**
  * Shared national profile chrome and chart subtitle helpers.
- * Layer identity and measure titles live on each chart / opaque pane.
+ * Layer identity and measure titles live on each chart / figure header.
  * The place and admin level sit on a subtitle, not in the title.
  */
 
 export const NATIONAL_PROFILE_TITLE = 'National Profile';
 export const REGIONAL_PROFILE_TITLE = 'Regional Profile';
 
-/** Status panel / StatBlock — layer identity is already in the opaque header. */
+/** Status panel / StatBlock — layer identity is already in the figure header. */
 export const NATIONAL_PROFILE_EMPTY = 'No profile for this place.';
 export const NATIONAL_PROFILE_ERROR = 'Could not load the profile.';
 

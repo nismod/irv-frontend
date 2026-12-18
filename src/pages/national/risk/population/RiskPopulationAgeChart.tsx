@@ -135,7 +135,7 @@ export function RiskPopulationAgeChart({
 }
 
 /**
- * Age composition for the opaque detail pane — Demographics peer with Sex.
+ * Age composition for Overview and Detail — Demographics peer with Sex.
  * Owns busy / empty for the place — no separate profile tile.
  */
 export function RiskPopulationAgeDetailChart({ iso3 }: { iso3: NationalIso3 }) {

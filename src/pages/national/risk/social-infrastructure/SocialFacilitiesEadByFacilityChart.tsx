@@ -24,13 +24,9 @@ import {
   facilityTypeLabel,
   type FacilityType,
 } from '@/pages/national/shared/controls/facilityType';
-import { returnPeriodLabel } from '@/pages/national/shared/controls/returnPeriod';
 import { compactUsdFormatter, USD_PER_YEAR_LABEL } from '@/pages/national/shared/format/usdFormat';
 import { useNationalProfilePlace } from '@/pages/national/shared/profile/nationalFigureScope';
-import {
-  chartSubtitle,
-  NATIONAL_PROFILE_ERROR,
-} from '@/pages/national/shared/profile/profileBlockTitle';
+import { NATIONAL_PROFILE_ERROR } from '@/pages/national/shared/profile/profileBlockTitle';
 import { usePlaceProfileSubtitle } from '@/pages/national/shared/profile/usePlaceProfileSubtitle';
 import { isCategoryOptionId } from '@/pages/national/shared/series/nextCategorySelection';
 
@@ -39,9 +35,9 @@ const formatEadTooltipValue = tooltipValueWithCompactUnit(compactUsdFormatter, U
 
 /**
  * Expected Annual Damages for healthcare vs schools at the place.
- * Mounted only while Metric is EAD (detail mosaic). Bar click writes facility
- * type only — sticky, no dismiss, no metric flip. Metric control alone leaves
- * EAD for Damaged Facility Count.
+ * Overview and Detail mount this only while Metric is EAD. Bar click writes
+ * facility type only — sticky, no dismiss, no metric flip. Metric control
+ * alone leaves EAD for Damaged Facility Count.
  */
 export function SocialFacilitiesEadByFacilityChart({ iso3 }: { iso3: NationalIso3 }) {
   const { pin, admId } = useNationalProfilePlace(iso3);
@@ -50,7 +46,6 @@ export function SocialFacilitiesEadByFacilityChart({ iso3 }: { iso3: NationalIso
     useSocialInfrastructureScenarioControls();
   const highlight = useChartHighlight();
   const title = SOCIAL_FACILITIES_EAD_BY_FACILITY_CHART_TITLE;
-  const subtitle = chartSubtitle(place, returnPeriodLabel(floodScenario));
 
   const hospitals = useSocialFacilitiesProfile(iso3, admId, 'hospitals', floodScenario, true);
   const schools = useSocialFacilitiesProfile(iso3, admId, 'schools', floodScenario, true);
@@ -99,7 +94,7 @@ export function SocialFacilitiesEadByFacilityChart({ iso3 }: { iso3: NationalIso
     <ForegroundPanel aria-label={title}>
       <ChartSection
         title={title}
-        subtitle={subtitle}
+        subtitle={place}
         busy={busy}
         error={error}
         errorDetail={NATIONAL_PROFILE_ERROR}

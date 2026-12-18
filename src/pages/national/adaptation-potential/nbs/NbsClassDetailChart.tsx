@@ -51,7 +51,7 @@ function nbsClassChartKind(card: NbsCardId): 'land_use' | 'shoreline' | null {
 }
 
 /**
- * Class comparison for opaque detail.
+ * Class comparison for Overview and Detail.
  * Non-cost metrics: single-series composition from the active profile.
  * Cost: dual approach subplots from both approach profiles (class bars).
  */

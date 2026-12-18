@@ -20,7 +20,6 @@ export const SOCIAL_FACILITY_METRIC_INFO = 'Select how facility impacts are summ
 
 export type SocialFacilityMetric = 'ea_damages' | 'count_rp_threshold';
 
-/** The spec names no default; the first option is the initial value. */
 export const SOCIAL_FACILITY_METRIC_OPTIONS: SegmentedControlOption<SocialFacilityMetric>[] = [
   { id: 'ea_damages', label: 'Expected Annual Damages' },
   { id: 'count_rp_threshold', label: 'Damaged Facility Count' },
@@ -61,18 +60,15 @@ export const SOCIAL_FACILITIES_RETURN_PERIOD_CURVE_EMPTY =
   'No damaged facilities across return periods for this place.';
 
 /**
- * Dual-facility cumulative threshold chart (detail + overview). Distinct from
+ * Dual-facility cumulative threshold chart for Overview and Detail. Distinct from
  * the RP curve title (`Damaged Facilities by RP`).
  */
 export const SOCIAL_FACILITIES_THRESHOLD_CHART_TITLE = 'Damaged Facilities by Threshold';
 
 export const SOCIAL_FACILITIES_THRESHOLD_CHART_EMPTY = 'No damaged facilities for this place.';
 
-/** EAD StatCell label (Overview profile cells). */
-export const SOCIAL_FACILITIES_EAD_CELL_LABEL = 'Expected Annual Damages';
-
 /**
- * Detail EAD compare — hospitals vs schools at the place.
+ * EAD compare — hospitals vs schools at the place.
  * Distinct from ranking (`Expected Annual Damages` by region).
  */
 export const SOCIAL_FACILITIES_EAD_BY_FACILITY_CHART_TITLE =

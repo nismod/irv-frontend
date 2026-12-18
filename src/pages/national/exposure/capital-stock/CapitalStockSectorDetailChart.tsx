@@ -13,7 +13,7 @@ type CapitalStockSectorDetailChartProps = {
   iso3: NationalIso3;
 };
 
-/** Sector composition for opaque detail — same capital-stock profile query. */
+/** Sector composition for Overview and Detail — same capital-stock profile query. */
 export function CapitalStockSectorDetailChart({ iso3 }: CapitalStockSectorDetailChartProps) {
   const { pin, admId } = useNationalProfilePlace(iso3);
   const { sector, setSector, displayMode } = useCapitalStockLayerControls();

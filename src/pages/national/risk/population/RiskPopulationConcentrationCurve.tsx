@@ -41,8 +41,8 @@ type RiskPopulationConcentrationCurveProps = {
 /**
  * Country baseline Lorenz curve plus inline CI (people ranked by wealth).
  * Owns its `ForegroundPanel` frame. Always Admin 0 country-wide — data is
- * independent of pin, group, and risk metric. Detail mosaic mounts this on
- * the wealth layer only; Overview always shows it. The legend stays while
+ * independent of pin, group, and risk metric. Overview and Detail mount this
+ * on the wealth layer only. The legend stays while
  * the curve is empty: equality diagonal, then the concentration curve.
  * Hover titles the series and labels each share. Title `info` carries the
  * long reading guide. An empty string keeps the unit square with no message

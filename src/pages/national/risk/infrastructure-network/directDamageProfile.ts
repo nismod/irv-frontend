@@ -55,14 +55,6 @@ export function directDamageProfilePendingCells(): DirectDamageProfileCell[] {
   return buildDirectDamageProfileCells(emptyClasses());
 }
 
-/** Published All as a formatted USD figure — overview network peers, not a class cell. */
-export function directDamageNetworkTotalValueText(
-  classes: DirectDamageProfileClasses | undefined,
-): string | null {
-  const amount = barMarkValue(classes?.all.value);
-  return amount == null ? null : longUsdFormatter(amount);
-}
-
 /**
  * Flooding Roads vs Rail from each published All EAD.
  * Peer bars only — not a partition of a network whole (share stays null).

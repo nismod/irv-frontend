@@ -29,7 +29,7 @@ type RoadsRankingChartProps = {
 };
 
 /**
- * Roads rankings for the opaque pane.
+ * Roads rankings for Overview and Detail.
  * Magnitude is km (the map metric). Mix is a categorical class stack of the
  * same places — offered only for All. Individual classes stay Magnitude-only.
  * Mix legend is a read-only color key; road class changes stay on the card.

@@ -49,7 +49,7 @@ type SocialFacilitiesRankingChartProps = {
 };
 
 /**
- * Social-facilities ranking for the opaque pane.
+ * Social-facilities ranking for Overview and Detail.
  * Bars match the map fill. The title is the metric label. Facility type,
  * and (for counts) RP × threshold, stay on the subtitle. No share footer —
  * the series is not a part of a second published total.

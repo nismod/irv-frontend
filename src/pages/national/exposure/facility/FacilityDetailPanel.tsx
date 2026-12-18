@@ -32,7 +32,6 @@ export function FacilityDetailPanel({
     <FacilityFiguresBody
       card={card}
       iso3={iso3}
-
       metric={metric}
       populationGroup={populationGroup}
       onMetricChange={onMetricChange}

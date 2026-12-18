@@ -197,7 +197,7 @@ export function RiskPopulationSexChart({
 }
 
 /**
- * Female / Male (+ childbearing StatCell) for the opaque detail pane.
+ * Female / Male (+ childbearing StatCell) for Overview and Detail.
  * Owns busy / empty for the place — no separate profile tile.
  */
 export function RiskPopulationSexDetailChart({ iso3 }: { iso3: NationalIso3 }) {

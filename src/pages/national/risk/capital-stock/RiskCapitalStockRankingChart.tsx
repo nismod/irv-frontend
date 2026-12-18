@@ -41,7 +41,7 @@ type RiskCapitalStockRankingChartProps = {
 };
 
 /**
- * Capital-stock risk ranking for the opaque pane.
+ * Capital-stock risk ranking for Overview and Detail.
  * Magnitude is the map loss metric (`Loss` / `Average Annual Loss`). Return
  * period sits on the subtitle when the title is the generic `Loss` noun (AAL
  * already names the metric in the title). Mix is a categorical sector stack

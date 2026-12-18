@@ -13,7 +13,7 @@ type DirectDamageInfrastructureDetailChartProps = {
 };
 
 /**
- * Roads vs Rail EAD for opaque detail when hazard is Flooding.
+ * Roads vs Rail EAD for Overview and Detail when hazard is Flooding.
  * Fetches both network profiles for the current place; click selects type.
  */
 export function DirectDamageInfrastructureDetailChart({

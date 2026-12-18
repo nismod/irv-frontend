@@ -60,7 +60,7 @@ type RiskAccessibilityFacilityDisruptionChartProps = {
 };
 
 /**
- * Dual facility×disruption compare for Disrupted Access detail.
+ * Dual facility×disruption compare for Disrupted Access Overview and Detail.
  * Subplot = facility (`FACILITY_TYPE_COLOR`); bars = disruption types.
  * People includes Isolated; travel time is closed / route only. Click writes
  * facility + disruption; same pair re-click is sticky. Selected has no

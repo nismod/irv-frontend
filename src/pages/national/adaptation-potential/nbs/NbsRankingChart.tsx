@@ -53,7 +53,7 @@ type NbsRankingChartProps = {
 };
 
 /**
- * NBS ranking for the opaque pane.
+ * NBS ranking for Overview and Detail.
  * Bars match the map fill. The title is the quantity, not the short dropdown. Land-use /
  * shoreline / approach stay on the subtitle. No share footer.
  * Ranking window + pin come from `NationalFigureScope` via

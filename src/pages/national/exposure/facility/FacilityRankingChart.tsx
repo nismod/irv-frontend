@@ -54,7 +54,7 @@ type FacilityRankingChartProps = {
 };
 
 /**
- * Facility rankings for the opaque pane.
+ * Facility rankings for Overview and Detail.
  * Bars match the map fill. No share captions (no published total denom).
  * Rate subtitle includes population group; count stays place-only.
  * Ranking window and pin come from `NationalFigureScope` via

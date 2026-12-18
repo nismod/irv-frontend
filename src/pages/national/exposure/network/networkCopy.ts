@@ -1,8 +1,6 @@
 import type { NetworkCard } from '@/pages/national/exposure/network/networkCard';
 import { KM_LABEL } from '@/pages/national/shared/format/kmFormat';
 
-/** Shared Recipe B copy for rail / power length cards. */
-
 /** Size-legend / map-unit token. */
 export const NETWORK_UNIT_LABEL = KM_LABEL;
 

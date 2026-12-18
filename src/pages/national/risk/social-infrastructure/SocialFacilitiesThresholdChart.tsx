@@ -20,7 +20,7 @@ import { usePlaceProfileSubtitle } from '@/pages/national/shared/profile/usePlac
 import { isCategoryOptionId } from '@/pages/national/shared/series/nextCategorySelection';
 
 /**
- * Map dual threshold chart (same figure as Overview). Mounted only while
+ * Dual threshold chart for Overview and Detail. Mounted only while
  * Metric is Damaged Facility Count. Bar click writes facility type + damage
  * threshold; same pair re-click is sticky (no-op). Selected is sticky —
  * Metric control alone returns to EAD. Subtitle is place + flood RP.

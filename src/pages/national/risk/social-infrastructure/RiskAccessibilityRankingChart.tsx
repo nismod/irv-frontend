@@ -50,7 +50,7 @@ type RiskAccessibilityRankingChartProps = {
 };
 
 /**
- * Disrupted Access ranking for the opaque pane.
+ * Disrupted Access ranking for Overview and Detail.
  * Bars match the map fill. Title is the measure noun; facility, mode, group,
  * and disruption stay on the subtitle (map chrome uses the sidebar for who).
  * Ranking window + pin come from `NationalFigureScope` via

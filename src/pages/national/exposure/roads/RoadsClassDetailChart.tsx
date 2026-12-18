@@ -9,7 +9,7 @@ type RoadsClassDetailChartProps = {
   iso3: NationalIso3;
 };
 
-/** Class composition for opaque detail — same roads profile query. */
+/** Class composition for Overview and Detail — same roads profile query. */
 export function RoadsClassDetailChart({ iso3 }: RoadsClassDetailChartProps) {
   const { pin, admId } = useNationalProfilePlace(iso3);
   const profile = useRoadsProfile(iso3, admId, true);

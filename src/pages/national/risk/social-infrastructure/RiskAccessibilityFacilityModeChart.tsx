@@ -59,7 +59,7 @@ type RiskAccessibilityFacilityModeChartProps = {
 };
 
 /**
- * Dual facility×mode compare for Disrupted Access detail.
+ * Dual facility×mode compare for Disrupted Access Overview and Detail.
  * Subplot = facility (`FACILITY_TYPE_COLOR`); bars = Pedestrian / Motorised.
  * Fixed dims: session disruption · measure · population group. Click writes
  * facility + mode; same pair re-click is sticky. Selected has no dismiss.

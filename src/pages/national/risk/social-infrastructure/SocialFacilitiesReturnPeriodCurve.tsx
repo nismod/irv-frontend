@@ -40,9 +40,9 @@ import {
 import { usePlaceProfileSubtitle } from '@/pages/national/shared/profile/usePlaceProfileSubtitle';
 
 /**
- * Damaged healthcare and school facilities across flood years. Mounted on
- * detail only while Metric is Damaged Facility Count (Overview always shows
- * it). Point click writes facility + flood year; tick click is year only;
+ * Damaged healthcare and school facilities across flood years. Overview and
+ * Detail mount this only while Metric is Damaged Facility Count. Point click
+ * writes facility + flood year; tick click is year only;
  * same-year re-click is sticky for the year. Selected is Facility · RP year.
  * Metric control alone leaves count — this curve never flips to EAD.
  */

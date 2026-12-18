@@ -127,7 +127,7 @@ export function PopulationAgeChart({
 }
 
 /**
- * Age-band chart for the opaque detail pane.
+ * Age-band chart for Overview and Detail.
  * Owns busy / empty for the place — no separate profile tile.
  */
 export function PopulationAgeDetailChart({ iso3 }: { iso3: NationalIso3 }) {

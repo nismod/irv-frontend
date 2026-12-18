@@ -60,7 +60,7 @@ type NetworkRankingChartProps = {
 };
 
 /**
- * Network-length rankings for the opaque pane.
+ * Network-length rankings for Overview and Detail.
  * Bars match the map fill. Thin series — no share captions and no separate
  * profile tile: admin0 Total (`Total Rail` / `Total Power`) sits on
  * `ChartSection.figures` as an inline StatCell. Ranking window and pin come

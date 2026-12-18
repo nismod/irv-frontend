@@ -34,7 +34,7 @@ type TropicalCycloneWindRankingChartProps = {
 };
 
 /**
- * Tropical cyclone wind rankings for the opaque pane.
+ * Tropical cyclone wind rankings for Overview and Detail.
  * Magnitude is the map metric (selected RP × threshold × mode). Mix is the
  * exclusive category breakdown **of that same threshold** (e.g. Cat 3+ →
  * Cat3/4/5). Cat 5+ is Magnitude-only — one band is not a mix. Mix legend is

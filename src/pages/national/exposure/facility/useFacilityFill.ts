@@ -38,7 +38,7 @@ export type FacilityFill = {
   /** Map hover/callout measure (`Healthcare` / `Education`). */
   mapMeasureTitle: string;
   /**
-   * Map hover/callout, ranking Size tip, and profile Top Region unit —
+   * Map hover/callout, ranking Size tip, and rate-chart unit —
    * `facilitySliceUnit` (`facilities` / `facilities per 100K`). Population
    * group on card / rate subtitle.
    */

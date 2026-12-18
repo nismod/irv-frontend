@@ -49,7 +49,7 @@ type RiskAccessibilityGroupChartProps = {
 };
 
 /**
- * Absolute demographic-group bars for Disrupted Access detail.
+ * Absolute demographic-group bars for Disrupted Access Overview and Detail.
  * Fixed dims: session facility · mode · disruption · measure (title carries
  * measure; subtitle carries the rest). Bars = population groups, painted with
  * `FACILITY_TYPE_COLOR` for the session facility. Click writes population

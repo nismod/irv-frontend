@@ -180,8 +180,8 @@ export function RiskPopulationQuintileChart({
 }
 
 /**
- * Wealth-quintile composition (+ Poorest 40% StatCell) for the opaque detail
- * pane. Wealth layer only. Owns busy / empty for the place — no profile tile.
+ * Wealth-quintile composition (+ Poorest 40% StatCell) for Overview and
+ * Detail. Wealth layer only. Owns busy / empty for the place — no profile tile.
  */
 export function RiskPopulationCompositionDetailChart({ iso3 }: { iso3: NationalIso3 }) {
   const { pin, admId } = useNationalProfilePlace(iso3);
