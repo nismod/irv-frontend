@@ -1,4 +1,5 @@
-// mukhda-policy: branded default variant; cursor-pointer on Slider thumb.
+// mukhda-policy: branded default variant; cursor-pointer on Slider thumb;
+// cursor-not-allowed when disabled.
 
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import type { CSSProperties } from 'react';
@@ -27,7 +28,7 @@ type SliderProps = SliderPrimitive.Root.Props & {
 /**
  * Range slider control.
  * Mukhda: `default` uses branded track/fill/thumb; `stock` uses upstream catalogue
- * styling. Adds cursor-pointer on thumb.
+ * styling. Thumb uses cursor-pointer, and cursor-not-allowed when disabled.
  */
 function Slider({
   className,
@@ -65,7 +66,7 @@ function Slider({
       style={{ ...brandedStyle, ...style }}
       {...props}
     >
-      <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
+      <SliderPrimitive.Control className="relative flex w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
           className={sliderTrackVariants({ variant })}

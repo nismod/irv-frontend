@@ -37,12 +37,12 @@ export const sliderIndicatorVariants = cva(
 );
 
 export const sliderThumbVariants = cva(
-  'relative block shrink-0 cursor-pointer select-none disabled:pointer-events-auto disabled:cursor-not-allowed disabled:opacity-50',
+  'relative block shrink-0 cursor-pointer select-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
   {
     variants: {
       variant: {
         default:
-          'rounded-sm border-0 bg-muted-foreground shadow-none transition-none focus-visible:ring-1 focus-visible:ring-ring [width:var(--muk-slider-thumb-size)] [height:var(--muk-slider-thumb-size)]',
+          'rounded-full border-0 bg-muted-foreground shadow-none transition-none focus-visible:ring-1 focus-visible:ring-ring [width:var(--muk-slider-thumb-size)] [height:var(--muk-slider-thumb-size)]',
         stock:
           'size-3 rounded-full border border-ring bg-white ring-ring/50 transition-[color,box-shadow] after:absolute after:-inset-2 hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3',
       },

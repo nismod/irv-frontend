@@ -6,8 +6,17 @@ import {
 } from '@/lib/mukhda/components/bespoke/label/LabelWithInfo';
 import { FieldLabel, FieldLegend } from '@/lib/mukhda/components/shadcn/field';
 
+/** Full-width row so the trailing accessory (e.g. slider readout) can sit at end. */
 const fieldHeaderTitleAccessoryRowClassName =
-  'inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1';
+  'flex w-full max-w-full flex-wrap items-center gap-x-2 gap-y-1';
+
+/** Trailing slot — same line box and flex alignment as FieldLabel. */
+const fieldHeaderAccessoryClassName =
+  'ms-auto inline-flex min-w-0 shrink-0 items-center leading-snug';
+
+function FieldHeaderAccessory({ children }: { children: ReactNode }) {
+  return <span className={fieldHeaderAccessoryClassName}>{children}</span>;
+}
 
 type ComposeFieldHeaderWithInfoProps = {
   title?: ReactNode;
@@ -63,7 +72,7 @@ function composeFieldHeaderWithInfo({
     return (
       <div className={fieldHeaderTitleAccessoryRowClassName}>
         {inlineTitleAndInfo}
-        {showAccessory ? labelAccessory : null}
+        {showAccessory ? <FieldHeaderAccessory>{labelAccessory}</FieldHeaderAccessory> : null}
       </div>
     );
   }
@@ -73,7 +82,7 @@ function composeFieldHeaderWithInfo({
       showTitle || showAccessory ? (
         <div className={fieldHeaderTitleAccessoryRowClassName}>
           {titleChrome}
-          {showAccessory ? labelAccessory : null}
+          {showAccessory ? <FieldHeaderAccessory>{labelAccessory}</FieldHeaderAccessory> : null}
         </div>
       ) : undefined;
 
@@ -84,7 +93,7 @@ function composeFieldHeaderWithInfo({
     return (
       <div className={fieldHeaderTitleAccessoryRowClassName}>
         {titleChrome}
-        {showAccessory ? labelAccessory : null}
+        {showAccessory ? <FieldHeaderAccessory>{labelAccessory}</FieldHeaderAccessory> : null}
       </div>
     );
   }
