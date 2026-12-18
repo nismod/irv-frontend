@@ -10,7 +10,7 @@
   --muk-color-shell-navbar-light: #172617;
   --muk-color-navbar-active-light: rgb(255 255 255 / 0.12);
   /* Top accent stripe on SiteNavBar (house green; not a chart color import). */
-  --muk-color-shell-navbar-accent-light: #59a14f;
+  --muk-color-shell-navbar-accent-light: #8ec155;
   --muk-size-shell-navbar-accent: 6px;
   /* Popover / catalogue row washes. Mix with `--foreground` so light and dark follow the surface. */
   --muk-color-menu-item-hover: color-mix(in oklch, var(--foreground) 5%, transparent);
