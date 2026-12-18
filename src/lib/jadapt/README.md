@@ -49,6 +49,6 @@ are generated; add further `pages/…` trees the same way when they mount.
 - Product: open `/national` for the mukhda Metrics shell; `/docs` for
   methodology notes. Home, Map, and the other document routes share the same
   mukhda site chrome.
-- Metrics API: same-origin `/national-api` via `dev-proxy/proxy-table` (cloud
-  example rewrites to `/api` on the shared IRV host). Optional absolute
+- Metrics API: same-origin `/api` (`/api/metrics`, `/api/boundaries`,
+  `/api/downloads`), as in prod; `dev-proxy/proxy-table` forwards it. Optional
   `VITE_NATIONAL_API_URL` override
