@@ -54,8 +54,8 @@ export const ThreeSponsors: Story = {
 };
 
 /**
- * Four link columns + three marks — cluster drops as a unit at mid widths;
- * on very narrow widths marks may wrap inside the cluster (no off-screen).
+ * Four link columns + three marks — marks drop when they cannot sit beside
+ * the column row; columns wrap from available width (no horizontal overflow).
  */
 export const WideColumns: Story = {
   args: {
@@ -66,7 +66,8 @@ export const WideColumns: Story = {
 
 /**
  * Many marks — cluster drops first; if still tight, marks wrap inside the
- * cluster rather than overflowing.
+ * cluster rather than overflowing. Columns wrap the same way when the
+ * unwrapped row cannot fit.
  */
 export const ManySponsors: Story = {
   args: {

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { LabelWithInfoLayout } from '@/lib/mukhda/components/bespoke/label/LabelWithInfo';
 
 import { DiscreteSliderField } from './DiscreteSliderField';
+import type { SliderFieldPresentation } from './sliderFieldStyles';
 
 const labels = ['1×', '2×', '4×', '8×', '16×'];
 
@@ -15,6 +16,7 @@ type DiscreteSliderFieldStoryArgs = {
   infoLayout: LabelWithInfoLayout;
   srLabel: string;
   value: number;
+  presentation?: SliderFieldPresentation;
 };
 
 const meta = {
@@ -39,8 +41,8 @@ const meta = {
     value: 1,
   },
   decorators: [
-    (Story) => (
-      <div className="max-w-sm">
+    (Story, { args }) => (
+      <div className={args.presentation === 'reading' ? 'max-w-md' : 'max-w-sm'}>
         <Story />
       </div>
     ),
@@ -62,6 +64,12 @@ export default meta;
 type Story = StoryObj<Meta<DiscreteSliderFieldStoryArgs>>;
 
 export const Default = {} satisfies Story;
+
+export const Reading = {
+  args: {
+    presentation: 'reading',
+  },
+} satisfies Story;
 
 export const WithInfoInline = {
   args: {

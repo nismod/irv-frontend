@@ -47,6 +47,7 @@ const SectionImpl: FC<SectionProps> = ({ title, children }) => {
       >
         <AccordionTitle
           title={title}
+          bold
           actions={
             <VisibilityToggle
               visibility={visible}

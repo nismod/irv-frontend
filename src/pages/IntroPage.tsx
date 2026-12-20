@@ -15,6 +15,7 @@ import {
 } from './ui/ArticleContainer';
 import { Card } from './ui/Card';
 import { HeadingBox, HeadingBoxText } from './ui/HeadingBox';
+import { PartnerLogo } from './ui/PartnerLogo';
 
 export const IntroPage = () => {
   return (
@@ -85,7 +86,7 @@ export const IntroPage = () => {
               href="/view/exposure"
               title="Exposure"
               text="Map the population, infrastructure and other assets that are exposed to a variety of
-                environmental hazards"
+                hazards"
             />
             <Card
               image="./card-vulnerability.png"
@@ -130,8 +131,8 @@ export const IntroPage = () => {
             }}
           >
             <ExtLink href="https://opsis.eci.ox.ac.uk">
-              <img
-                height="120"
+              <PartnerLogo
+                height={120}
                 src="/logo-opsis.png"
                 alt="Oxford Programme for Sustainable Infrastructure Systems"
               />

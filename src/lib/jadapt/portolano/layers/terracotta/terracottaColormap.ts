@@ -10,7 +10,7 @@ function rgbaToCss(rgba: readonly [number, number, number, number]): string {
 
 /**
  * Stretches normalized Terracotta stops to a layer data range.
- * `color` is `rgb(r,g,b)` for exact reverse lookup — no nearest-color match.
+ * `color` is exact `rgb(r,g,b)` from the stop RGBA (alpha dropped).
  */
 export function stretchTerracottaColormapStops(
   stops: readonly TerracottaColormapStop[],
@@ -23,16 +23,4 @@ export function stretchTerracottaColormapStops(
     value: rangeMin + value * rangeSize,
     color: rgbaToCss(rgba),
   }));
-}
-
-/**
- * Exact RGB reverse lookup from a picked pixel. Miss (nodata / dither) →
- * `undefined`. Does not invent a nearest colour.
- */
-export function lookupTerracottaValueFromColor(
-  color: readonly [number, number, number, number],
-  entries: readonly TerracottaColormapEntry[],
-): number | undefined {
-  const key = rgbaToCss(color);
-  return entries.find((entry) => entry.color === key)?.value;
 }

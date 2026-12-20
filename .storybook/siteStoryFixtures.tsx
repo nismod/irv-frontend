@@ -10,11 +10,10 @@ export const siteStoryPathnameControl = {
 };
 
 export const mockSiteNavLinks: SiteNavLink[] = [
-  { name: 'Home', pathname: '/', icon: 'home' },
+  { name: 'Home', pathname: '/' },
   {
     name: 'Reference',
     pathname: '/reference',
-    icon: 'book-open',
     children: [
       { name: 'UI', pathname: '/reference/ui' },
       { name: 'Charts', pathname: '/reference/charts' },

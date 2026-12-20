@@ -57,7 +57,7 @@ export const TitleOnly: Story = {
   },
 };
 
-/** Single place title + one choropleth readout (National map hover shape). */
+/** Single place title + one choropleth readout (map hover shape). */
 export const TitleAndReadout: Story = {
   args: {
     title: 'Maputo City',

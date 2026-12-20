@@ -12,11 +12,11 @@ import {
 import { RankedBarExpandControl } from '@/lib/playfair/charts/band/bar/RankedBarExpandControl';
 import { RankedBarSortCaption } from '@/lib/playfair/charts/band/bar/RankedBarSortButton';
 import { RankedMixCaption } from '@/lib/playfair/charts/band/bar/RankedMixCaption';
-import { ChartLegendSizeItem } from '@/lib/playfair/charts/legend/ChartLegendSizeItem';
 import { ChartSelectedCaption } from '@/lib/playfair/charts/shared/ChartSelectedCaption';
 import { formatRankSuffix } from '@/lib/playfair/charts/tooltip/presets/formatRankSuffix';
 import { StatBlockGrid } from '@/lib/playfair/figure/StatBlockGrid';
 import { StatCell } from '@/lib/playfair/figure/StatCell';
+import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 import { buildSequentialColorScale } from '@/lib/playfair/scales/channels/color/colorScale';
 
 import { ChartStoryHost, storyRankedBarItems } from '@/.storybook/chartStoryFixtures';

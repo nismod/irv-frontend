@@ -8,7 +8,7 @@ import {
 } from '@/lib/mukhda/components/shadcn/sliderVariants';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
-import { markedSliderLabelClassName, markedSliderTickClassName } from './markedSliderDecorations';
+import { markedSliderTickClassName } from './markedSliderDecorations';
 import {
   clampSliderIndex,
   resolveMarkedSliderFillWidth,
@@ -16,6 +16,11 @@ import {
   resolveStepPositionPercent,
 } from './markedSliderLayout';
 import { normalizeSliderChangeValue } from './normalizeSliderChange';
+import {
+  markedSliderLabelClassName,
+  markedSliderLabelRowClassName,
+  type SliderFieldPresentation,
+} from './sliderFieldStyles';
 
 type MarkedSliderProps = {
   id?: string;
@@ -32,6 +37,11 @@ type MarkedSliderProps = {
   ariaValueText?: string;
   invalid?: boolean;
   size?: 'default' | 'compact';
+  /**
+   * Track-label density under the slider.
+   * `default` is the dashboard `data` step. `reading` uses `label`.
+   */
+  presentation?: SliderFieldPresentation;
 };
 
 /** Discrete slider with on-track tick marks and optional position-aligned bottom labels. */
@@ -46,6 +56,7 @@ export function MarkedSlider({
   ariaValueText,
   invalid,
   size = 'default',
+  presentation = 'default',
 }: MarkedSliderProps) {
   const safeCount = Math.max(count, 1);
   const maxIndex = Math.max(safeCount - 1, 0);
@@ -93,7 +104,7 @@ export function MarkedSlider({
           }
         }}
         className={cn(
-          'relative flex w-full cursor-pointer touch-none items-center select-none data-disabled:opacity-50',
+          'relative flex w-full cursor-pointer touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50',
           compact ? 'min-h-3' : 'min-h-4',
         )}
       >
@@ -154,7 +165,7 @@ export function MarkedSlider({
       </SliderPrimitive.Root>
 
       {showLabels ? (
-        <div className="relative mt-1 h-4 w-full">
+        <div className={markedSliderLabelRowClassName(presentation)}>
           {labels!.map((label, index) => {
             if (!label) {
               return null;
@@ -166,7 +177,7 @@ export function MarkedSlider({
               <span
                 key={`${index}-${label}`}
                 className={cn(
-                  markedSliderLabelClassName,
+                  markedSliderLabelClassName(presentation),
                   index === safeValue ? 'text-foreground' : 'text-muted-foreground',
                 )}
                 style={{

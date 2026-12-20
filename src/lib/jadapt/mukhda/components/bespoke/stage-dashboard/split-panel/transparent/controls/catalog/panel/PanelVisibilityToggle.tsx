@@ -1,9 +1,8 @@
 import { PanelBottom, PanelBottomClose, PanelRight, PanelRightClose } from 'lucide-react';
 import type { ComponentPropsWithoutRef, ReactElement } from 'react';
 
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
 import type { SplitPanelPlacement } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/splitPanelDefaults';
-
-import { ControlButton } from '../../generic/ControlButton';
 
 export type PanelVisibilityToggleProps = Omit<
   ComponentPropsWithoutRef<typeof ControlButton>,

@@ -68,15 +68,6 @@ export type BarReferenceLine = {
   showLine?: boolean;
 };
 
-/** Part-to-whole — fill width within a full context track per category. */
-export type ContextBarItem = BandChartItem & {
-  contextValue: number;
-  /** Fill width when it differs from `value` (e.g. per-capita bar vs absolute label). Defaults to `value`. */
-  barValue?: number;
-  /** Pre-formatted share line; defaults to percent-of-`contextValue` (e.g. `"35% of 120"`). */
-  sublabel?: string;
-};
-
 /**
  * One stack segment. `value: null` skips the segment fill (pending).
  * Zero is a real length of zero and is not drawn. Positive values stack.

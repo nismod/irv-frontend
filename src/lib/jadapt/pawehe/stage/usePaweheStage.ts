@@ -32,8 +32,9 @@ type UsePaweheStageOptions<T extends string> = {
 };
 
 /**
- * Props this hook owns for mukhda `StageDashboard`.
- * Spread onto the shell when not using `PaweheStage`.
+ * Drawer fields for mukhda `StageDashboard`.
+ * Spread onto the shell; compose opaque / slot chrome via `SplitPanel` in
+ * `overlayBesideSidebar` (not on the shell).
  */
 export type PaweheStageDashboardProps<T extends string> = {
   presentation: StagePresentation;
@@ -41,12 +42,16 @@ export type PaweheStageDashboardProps<T extends string> = {
   drawerOpen: boolean;
   animate: boolean;
   onDrawerChange: (drawer: T) => void;
-  slotViewportRef: RefObject<HTMLDivElement | null>;
 };
 
 type UsePaweheStageResult<T extends string> = {
-  /** Spread onto `StageDashboard` for chrome + viewport hole. */
+  /** Spread onto `StageDashboard` for drawer chrome only. */
   dashboard: PaweheStageDashboardProps<T>;
+  /**
+   * Pass to `SplitPanel` `slotViewportRef` for hole measure.
+   * Owned here so padding and the overlay stay on one ref.
+   */
+  slotViewportRef: RefObject<HTMLDivElement | null>;
   /**
    * Pass to portolano `BaseMap` `padding`.
    * Zero when `cameraLayout` is `layout-agnostic`.
@@ -62,7 +67,10 @@ type UsePaweheStageResult<T extends string> = {
   /** True after the map container and the hole have both been measured. */
   mapPaddingReady: boolean;
   setDrawerOpen: (next: boolean | ((previous: boolean) => boolean)) => void;
-  /** Pass open, placement, and size onto `StageDashboard` when building a custom tree. */
+  /**
+   * Pass open, placement, and size onto `SplitPanel` when building a custom
+   * tree (`overlayBesideSidebar={<SplitPanel … />}`).
+   */
   pane: OpaquePaneChrome;
 };
 
@@ -71,7 +79,9 @@ type UsePaweheStageResult<T extends string> = {
  * and MapLibre padding.
  *
  * Prefer `PaweheStage` for product routes and Storybook. Use this only when
- * you need a custom stage tree or chrome without a map. Pass `pane` onto the shell.
+ * you need a custom stage tree or chrome without a map. Wire:
+ * - `dashboard` → `StageDashboard`
+ * - `pane` + `slotViewportRef` → `SplitPanel` in `overlayBesideSidebar`
  *
  * Both camera cells still measure the hole. Only `layout-aware` writes it to
  * `BaseMap` — see portolano `executeCameraCommand` LayoutAware / LayoutAgnostic.
@@ -123,8 +133,8 @@ export function usePaweheStage<T extends string>({
       drawerOpen,
       animate,
       onDrawerChange,
-      slotViewportRef,
     },
+    slotViewportRef,
     mapPadding: layoutAgnostic ? ZERO_MAP_PADDING : mapPadding,
     holePadding: mapPadding,
     measuredMapPadding: measuredPadding,

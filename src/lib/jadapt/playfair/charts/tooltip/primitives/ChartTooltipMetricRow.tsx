@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
-import { ChartLegendColorSquareSwatch } from '@/lib/playfair/charts/legend/chartLegendSwatches';
+import { ChartLegendColorSquareSwatch } from '@/lib/playfair/legend/panel/chartLegendSwatches';
 
 type ChartTooltipMetricRowProps = {
   /** Muted field name before the value. Omit for value-only rows (e.g. ranked). */

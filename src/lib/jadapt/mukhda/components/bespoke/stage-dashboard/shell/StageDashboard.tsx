@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ReactNode, type Ref } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 
 import type { StagePresentation } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stagePresentation';
 import { isScrollPresentation } from '@/lib/mukhda/components/bespoke/stage-dashboard/shell/stagePresentation';
@@ -9,17 +9,12 @@ import type {
   NavRailItem,
 } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/rail/NavRail';
 import { Sidebar } from '@/lib/mukhda/components/bespoke/stage-dashboard/sidebar/Sidebar';
-import { SplitPanel } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/SplitPanel';
-import type { SplitPanelPlacement } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/splitPanelDefaults';
-import { SidebarToggle } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/controls/catalog/SidebarToggle';
-import type { SlotFrameSlots } from '@/lib/mukhda/components/bespoke/stage-dashboard/split-panel/transparent/SlotFrame';
-import { TooltipProvider } from '@/lib/mukhda/components/shadcn/tooltip';
 import { useIsMobile } from '@/lib/mukhda/hooks/shadcn/use-mobile';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
 import { PrimaryScrollPanel } from './PrimaryScrollPanel';
 
-type StageDashboardProps<T extends string> = SlotFrameSlots & {
+type StageDashboardProps<T extends string> = {
   /** `overlay` keeps the stage full-bleed; `scroll` replaces it with the scroll panel. */
   presentation: StagePresentation;
   stage: ReactNode;
@@ -35,34 +30,25 @@ type StageDashboardProps<T extends string> = SlotFrameSlots & {
   drawerOpen?: boolean;
   /** Arm the drawer width transition. */
   animate?: boolean;
-  /** Opaque pane body. */
-  opaque?: ReactNode;
-  /** Title block above the pane scroll. Mounts the pane when `opaque` is omitted. */
-  opaqueHeader?: ReactNode;
-  opaqueOpen?: boolean;
-  /** Which edge hosts the opaque pane. */
-  placement?: SplitPanelPlacement;
-  opaqueWidthPx?: number;
-  /** Drag floor for the right-edge pane. Default is the catalogue 490. */
-  opaqueMinWidthPx?: number;
-  onOpaqueWidthChange?: (widthPx: number) => void;
-  opaqueHeightPx?: number;
-  onOpaqueHeightChange?: (heightPx: number) => void;
-  /** Overlay only — SlotFrame hole for layout / padding measure. */
-  slotViewportRef?: Ref<HTMLDivElement | null>;
+  /**
+   * Overlay only — content beside the sidebar (control stack, panes, etc.).
+   * Fills the remaining flex row next to rail/drawer.
+   */
+  overlayBesideSidebar?: ReactNode;
   /** `fixed` sits under the site header; `absolute` fills a positioned parent. */
   position?: 'fixed' | 'absolute';
   className?: string;
 };
 
 /**
- * Stage-dashboard compositor. Overlay presentation: full-bleed stage with rail,
- * sliding drawer overlay, and split-panel beside the sidebar. Scroll presentation:
- * flex row of rail-only sidebar and PrimaryScrollPanel. Below the mobile
- * breakpoint the column unmounts and the same drawer opens in a sheet.
- * Overlay callers mount SidebarToggle in topLeft; scroll injects one.
- * Controlled only. Sheet open state stays here so a desktop-open drawer does
- * not cover a narrow viewport.
+ * Stage-dashboard compositor. Overlay: full-bleed stage with rail, sliding
+ * drawer, and optional `overlayBesideSidebar`. Scroll: flex row of rail-only
+ * sidebar and PrimaryScrollPanel. Below the mobile breakpoint the column
+ * unmounts. Overlay drawers then open in a sheet from the `SidebarToggle`
+ * callers mount in their overlay chrome; scroll drawers show the panel alone,
+ * with no sheet or toggle (the site nav switches drawers). Controlled only.
+ * Sheet open state stays here so a desktop-open drawer does not cover a
+ * narrow viewport.
  */
 export function StageDashboard<T extends string>({
   presentation,
@@ -75,9 +61,9 @@ export function StageDashboard<T extends string>({
   onDrawerChange,
   drawerOpen = true,
   animate = false,
+  overlayBesideSidebar,
   position = 'fixed',
   className,
-  ...splitPanelProps
 }: StageDashboardProps<T>) {
   const isFixed = position === 'fixed';
   const mobile = useIsMobile();
@@ -103,17 +89,10 @@ export function StageDashboard<T extends string>({
     animate,
   };
 
-  const sheet = mobile ? (
-    <StageDrawerSheet
-      open={sheetOpen}
-      onOpenChange={setSheetOpen}
-      groups={groups}
-      pinnedItems={pinnedItems}
-      activeDrawer={activeDrawer}
-      onDrawerChange={onDrawerChange}
-      drawer={scroll ? undefined : drawer}
-    />
-  ) : null;
+  const sheet =
+    mobile && !scroll ? (
+      <StageDrawerSheet open={sheetOpen} onOpenChange={setSheetOpen} drawer={drawer} />
+    ) : null;
 
   if (scroll) {
     return (
@@ -125,18 +104,10 @@ export function StageDashboard<T extends string>({
                 <Sidebar {...sidebarProps} layout="flow" drawerPanelVisible={false} />
               )}
               <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                {mobile ? (
-                  <div className="pointer-events-auto shrink-0 p-(--muk-padding-compact)">
-                    <TooltipProvider>
-                      <SidebarToggle drawerOpen={false} />
-                    </TooltipProvider>
-                  </div>
-                ) : null}
                 <PrimaryScrollPanel>{primaryScrollPanel}</PrimaryScrollPanel>
               </div>
             </div>
           </div>
-          {sheet}
         </div>
       </StageSheetContext.Provider>
     );
@@ -150,7 +121,9 @@ export function StageDashboard<T extends string>({
         </div>
         <div className={cn('pointer-events-none flex min-h-0', layerClass)} style={layerStyle}>
           {mobile ? null : <Sidebar {...sidebarProps} layout="flow" drawerPanelVisible />}
-          <SplitPanel className="min-h-0 flex-1" animate={animate} {...splitPanelProps} />
+          {overlayBesideSidebar != null ? (
+            <div className="relative flex min-h-0 min-w-0 flex-1">{overlayBesideSidebar}</div>
+          ) : null}
         </div>
         {sheet}
       </div>

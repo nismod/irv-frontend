@@ -1,7 +1,6 @@
 /*
  * pawehe design tokens (integration layer).
- * Shell surface clients (--paw-rail-*, --paw-drawer-*) are composed in app/globals.css;
- * this file holds shared roles.
+ * This file holds shared roles. `jadapt.css` imports it after mukhda tokens.
  */
 
 :root {

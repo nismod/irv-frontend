@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
-import { ChartLegend } from '@/lib/playfair/charts/legend/ChartLegend';
-import { DoughnutChartLegend } from '@/lib/playfair/charts/legend/DoughnutChartLegend';
+import { DoughnutChartLegend } from '@/lib/playfair/charts/doughnut/DoughnutChartLegend';
 import { defaultBarValueFormatter } from '@/lib/playfair/charts/shared/format/chartFormatters';
 import type { ChartTooltipContentProps } from '@/lib/playfair/charts/shared/interaction/chartTooltipProps';
 import type { DoughnutSegment } from '@/lib/playfair/charts/shared/interaction/chartTypes';
 import { doughnutTooltipPreset } from '@/lib/playfair/charts/tooltip/presets/doughnutTooltipPreset';
+import { ChartLegend } from '@/lib/playfair/legend/panel/ChartLegend';
 
 import { ChartStoryHost, useStoryChartHighlightAndSelect } from '@/.storybook/chartStoryFixtures';
 

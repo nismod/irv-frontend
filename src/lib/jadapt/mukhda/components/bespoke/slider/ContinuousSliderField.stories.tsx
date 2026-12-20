@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { LabelWithInfoLayout } from '@/lib/mukhda/components/bespoke/label/LabelWithInfo';
 
 import { ContinuousSliderField } from './ContinuousSliderField';
+import type { SliderFieldPresentation } from './sliderFieldStyles';
 
 type ContinuousSliderFieldStoryArgs = {
   label: string;
@@ -15,6 +16,7 @@ type ContinuousSliderFieldStoryArgs = {
   min: number;
   max: number;
   step: number;
+  presentation?: SliderFieldPresentation;
 };
 
 const meta = {
@@ -41,8 +43,8 @@ const meta = {
     step: 0.01,
   },
   decorators: [
-    (Story) => (
-      <div className="max-w-sm">
+    (Story, { args }) => (
+      <div className={args.presentation === 'reading' ? 'max-w-md' : 'max-w-sm'}>
         <Story />
       </div>
     ),
@@ -115,19 +117,24 @@ function WithMarksStory({ value, info, ...args }: ContinuousSliderFieldStoryArgs
   const [current, setCurrent] = useState(value);
 
   return (
-    <div className="max-w-sm">
-      <ContinuousSliderField
-        {...args}
-        info={info || undefined}
-        value={current}
-        onValueChange={setCurrent}
-        formatValueReadout={(v) => v.toFixed(2)}
-        marks={cutMarks}
-      />
-    </div>
+    <ContinuousSliderField
+      {...args}
+      info={info || undefined}
+      value={current}
+      onValueChange={setCurrent}
+      formatValueReadout={(v) => v.toFixed(2)}
+      marks={cutMarks}
+    />
   );
 }
 
 export const WithMarks = {
+  render: (args: ContinuousSliderFieldStoryArgs) => <WithMarksStory {...args} />,
+} satisfies Story;
+
+export const Reading = {
+  args: {
+    presentation: 'reading',
+  },
   render: (args: ContinuousSliderFieldStoryArgs) => <WithMarksStory {...args} />,
 } satisfies Story;

@@ -1,22 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import {
-  storyDrawerCopy,
-  storyPinnedRailItems,
-  storyRailGroups,
-  storyScrollDrawers,
-  type StoryDrawer,
-} from '@/lib/mukhda/components/bespoke/stage-dashboard/shared/storybook/stageStoryRailConfig';
+import { storyDrawerCopy } from '@/lib/mukhda/components/bespoke/stage-dashboard/shared/storybook/stageStoryRailConfig';
 import { TypeText } from '@/lib/mukhda/components/bespoke/typography/TypeText';
 import { Button } from '@/lib/mukhda/components/shadcn/button';
 
 import { StageDrawerSheet } from './StageDrawerSheet';
 
-function SheetHost({ initialDrawer }: { initialDrawer: StoryDrawer }) {
+function SheetHost() {
   const [open, setOpen] = useState(true);
-  const [drawer, setDrawer] = useState<StoryDrawer>(initialDrawer);
-  const scroll = storyScrollDrawers.has(drawer);
 
   return (
     <>
@@ -26,16 +18,10 @@ function SheetHost({ initialDrawer }: { initialDrawer: StoryDrawer }) {
       <StageDrawerSheet
         open={open}
         onOpenChange={setOpen}
-        groups={storyRailGroups}
-        pinnedItems={storyPinnedRailItems}
-        activeDrawer={drawer}
-        onDrawerChange={(value) => setDrawer(value as StoryDrawer)}
         drawer={
-          scroll ? undefined : (
-            <TypeText as="p" step="body" className="p-(--muk-padding-compact)">
-              {storyDrawerCopy[drawer].title}
-            </TypeText>
-          )
+          <TypeText as="p" step="body" className="p-(--muk-padding-compact)">
+            {storyDrawerCopy.layers.title}
+          </TypeText>
         }
       />
     </>
@@ -56,12 +42,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<Meta<StageDrawerSheetStoryArgs>>;
 
-/** Sheet open on an overlay destination, with a drawer body. */
+/** Sheet open on an overlay drawer. */
 export const Open = {
-  render: () => <SheetHost initialDrawer="layers" />,
-} satisfies Story;
-
-/** Scroll destination has no panel — the sheet lists the other rail destinations. */
-export const NoPanel = {
-  render: () => <SheetHost initialDrawer="overview" />,
+  render: () => <SheetHost />,
 } satisfies Story;

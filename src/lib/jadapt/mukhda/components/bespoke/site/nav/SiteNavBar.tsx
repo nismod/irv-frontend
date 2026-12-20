@@ -1,13 +1,13 @@
-import { Menu, type LucideIcon } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { Menu } from 'lucide-react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
+import { siteBrandLinkClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteBrandLinkClassName';
 import {
   siteChromeInnerClassName,
   siteChromePadXClassName,
 } from '@/lib/mukhda/components/bespoke/site/chrome/siteChromePad';
-import { siteHeaderIconButtonClassName } from '@/lib/mukhda/components/bespoke/site/chrome/siteHeaderIconButtonClassName';
 import {
   getDesktopNavLinkClassName,
   getMobileNavLinkClassName,
@@ -20,15 +20,16 @@ import {
   siteDesktopNavMenuContentClassName,
   siteDesktopNavMenuLinkClassName,
 } from '@/lib/mukhda/components/bespoke/site/nav/siteNavChrome';
-import { resolveSiteNavIcon } from '@/lib/mukhda/components/bespoke/site/nav/siteNavIcons';
 import type { SiteNavLink } from '@/lib/mukhda/components/bespoke/site/nav/siteNavLink';
 import {
   getActiveBranchPathnames,
   getLinkAriaLabel,
   getLinkProps,
+  getNavHref,
   isActiveNavLink,
-  isExactNavLink,
   isNavBranchActive,
+  isNavLeafActive,
+  mobileNavLink,
 } from '@/lib/mukhda/components/bespoke/site/nav/siteNavUtils';
 import {
   Accordion,
@@ -36,6 +37,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/lib/mukhda/components/shadcn/accordion';
+import { Button } from '@/lib/mukhda/components/shadcn/button';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -63,37 +65,40 @@ type SiteNavBarProps = {
   brandHref?: string;
 };
 
-function MobileNavIcon({ icon: Icon }: { icon?: LucideIcon }) {
-  if (!Icon) {
-    return null;
-  }
-
-  return <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />;
-}
-
 type SiteDesktopNavItemProps = {
   link: SiteNavLink;
   pathname: string;
+  search: string;
 };
 
-function SiteDesktopNavItem({ link, pathname }: SiteDesktopNavItemProps) {
+function SiteDesktopNavItem({ link, pathname, search }: SiteDesktopNavItemProps) {
   if (link.children?.length) {
-    const isActive = isNavBranchActive(pathname, link);
+    const siblings = link.children;
+    const isActive = isNavBranchActive(pathname, search, link);
 
     return (
       <NavigationMenuItem value={link.pathname}>
-        <NavigationMenuTrigger className={getDesktopNavLinkClassName(isActive)}>
+        <NavigationMenuTrigger
+          className={getDesktopNavLinkClassName(isActive)}
+          aria-current={isActive ? 'true' : undefined}
+          {...(link.href && {
+            // Label navigates on click; hover and ArrowDown still open the dropdown.
+            render: <Link href={link.href} {...getLinkProps(link)} />,
+            nativeButton: false,
+          })}
+        >
           {link.name}
         </NavigationMenuTrigger>
         <NavigationMenuContent className={siteDesktopNavMenuContentClassName}>
           <ul className="flex flex-col gap-0.5">
-            {link.children.map((child) => {
-              const childActive = isExactNavLink(pathname, child.pathname);
+            {siblings.map((child) => {
+              const childActive = isNavLeafActive(pathname, search, child, siblings);
+              const href = getNavHref(child);
 
               return (
-                <li key={child.pathname}>
+                <li key={href}>
                   <NavigationMenuLink
-                    render={<Link href={child.pathname} {...getLinkProps(child)} />}
+                    render={<Link href={href} {...getLinkProps(child)} />}
                     active={childActive}
                     className={siteDesktopNavMenuLinkClassName}
                     aria-label={getLinkAriaLabel(child)}
@@ -114,7 +119,7 @@ function SiteDesktopNavItem({ link, pathname }: SiteDesktopNavItemProps) {
   return (
     <NavigationMenuItem>
       <NavigationMenuLink
-        render={<Link href={link.pathname} {...getLinkProps(link)} />}
+        render={<Link href={getNavHref(link)} {...getLinkProps(link)} />}
         className={getDesktopNavLinkClassName(isActive)}
         aria-current={isActive ? 'page' : undefined}
         aria-label={getLinkAriaLabel(link)}
@@ -128,9 +133,10 @@ function SiteDesktopNavItem({ link, pathname }: SiteDesktopNavItemProps) {
 type SiteDesktopNavProps = {
   navLinks: SiteNavLink[];
   pathname: string;
+  search: string;
 };
 
-function SiteDesktopNav({ navLinks, pathname }: SiteDesktopNavProps) {
+function SiteDesktopNav({ navLinks, pathname, search }: SiteDesktopNavProps) {
   const [openValue, setOpenValue] = useState<string | null>(null);
 
   return (
@@ -141,7 +147,7 @@ function SiteDesktopNav({ navLinks, pathname }: SiteDesktopNavProps) {
     >
       <NavigationMenuList>
         {navLinks.map((link) => (
-          <SiteDesktopNavItem key={link.pathname} link={link} pathname={pathname} />
+          <SiteDesktopNavItem key={link.pathname} link={link} pathname={pathname} search={search} />
         ))}
       </NavigationMenuList>
     </NavigationMenu>
@@ -151,19 +157,21 @@ function SiteDesktopNav({ navLinks, pathname }: SiteDesktopNavProps) {
 type SiteMobileNavProps = {
   navLinks: SiteNavLink[];
   pathname: string;
+  search: string;
   onNavigate?: () => void;
 };
 
-function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
+function SiteMobileNav({ navLinks, pathname, search, onNavigate }: SiteMobileNavProps) {
   const [openBranches, setOpenBranches] = useState<string[]>(() =>
-    getActiveBranchPathnames(navLinks, pathname),
+    getActiveBranchPathnames(navLinks, pathname, search),
   );
 
   return (
-    <nav aria-label="Mobile" className="flex flex-col pt-2">
-      {navLinks.map((link) => {
+    <nav aria-label="Mobile" className="flex min-h-0 flex-1 flex-col overflow-y-auto pt-2">
+      {navLinks.map(mobileNavLink).map((link) => {
         if (link.children?.length) {
-          const branchActive = isNavBranchActive(pathname, link);
+          const siblings = link.children;
+          const branchActive = isNavBranchActive(pathname, search, link);
           const isOpen = openBranches.includes(link.pathname);
 
           return (
@@ -188,29 +196,18 @@ function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
                     mobileNavAccordionTriggerClassName,
                     branchActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
                   )}
+                  aria-current={branchActive ? 'true' : undefined}
                 >
-                  <span className="flex min-w-0 flex-1 items-center gap-3">
-                    <MobileNavIcon icon={resolveSiteNavIcon(link.icon)} />
-                    <span className="truncate">{link.name}</span>
-                  </span>
+                  <span className="min-w-0 flex-1 truncate">{link.name}</span>
                 </AccordionTrigger>
                 <AccordionContent className={mobileNavAccordionContentClassName}>
-                  {link.children.map((child) => {
-                    const childActive = isExactNavLink(pathname, child.pathname);
-
-                    return (
-                      <Link
-                        key={child.pathname}
-                        href={child.pathname}
-                        className={getMobileNavLinkClassName(childActive, 'child')}
-                        aria-current={childActive ? 'page' : undefined}
-                        onClick={() => onNavigate?.()}
-                        {...getLinkProps(child)}
-                      >
-                        {child.name}
-                      </Link>
-                    );
-                  })}
+                  <SiteMobileNavChildren
+                    links={siblings}
+                    depth={1}
+                    pathname={pathname}
+                    search={search}
+                    onNavigate={onNavigate}
+                  />
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -222,14 +219,13 @@ function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
         return (
           <Link
             key={link.pathname}
-            href={link.pathname}
+            href={getNavHref(link)}
             className={cn(getMobileNavLinkClassName(isActive, 'top'), 'border-b border-border')}
             aria-current={isActive ? 'page' : undefined}
             aria-label={getLinkAriaLabel(link)}
             onClick={() => onNavigate?.()}
             {...getLinkProps(link)}
           >
-            <MobileNavIcon icon={resolveSiteNavIcon(link.icon)} />
             <span className="truncate">{link.name}</span>
           </Link>
         );
@@ -238,21 +234,67 @@ function SiteMobileNav({ navLinks, pathname, onNavigate }: SiteMobileNavProps) {
   );
 }
 
+type SiteMobileNavChildrenProps = {
+  links: SiteNavLink[];
+  depth: number;
+  pathname: string;
+  search: string;
+  onNavigate?: () => void;
+};
+
+/** Child links in the mobile sheet; nested `children` follow, indented a step. */
+function SiteMobileNavChildren({
+  links,
+  depth,
+  pathname,
+  search,
+  onNavigate,
+}: SiteMobileNavChildrenProps) {
+  return links.map((child) => {
+    const childActive = isNavLeafActive(pathname, search, child, links);
+    const href = getNavHref(child);
+
+    return (
+      <Fragment key={href}>
+        <Link
+          href={href}
+          className={getMobileNavLinkClassName(childActive, 'child', depth)}
+          aria-current={childActive ? 'page' : undefined}
+          onClick={() => onNavigate?.()}
+          {...getLinkProps(child)}
+        >
+          {child.name}
+        </Link>
+        {child.children?.length ? (
+          <SiteMobileNavChildren
+            links={child.children}
+            depth={depth + 1}
+            pathname={pathname}
+            search={search}
+            onNavigate={onNavigate}
+          />
+        ) : null}
+      </Fragment>
+    );
+  });
+}
+
 /** Site header with brand slot, nav links, mobile sheet menu, and theme toggle slot. */
 export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: SiteNavBarProps) {
-  const pathname = useLocation().pathname;
+  const { pathname, search } = useLocation();
+  const locationKey = `${pathname}${search}`;
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [prevPathname, setPrevPathname] = useState(pathname);
+  const [prevLocationKey, setPrevLocationKey] = useState(locationKey);
 
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
+  if (locationKey !== prevLocationKey) {
+    setPrevLocationKey(locationKey);
     setMobileNavOpen(false);
   }
 
   return (
     <header
       data-site-header
-      className="sticky top-0 z-50 flex h-(--muk-header-height) w-full shrink-0 items-center border-b border-border bg-(--muk-shell-navbar-bg)"
+      className="sticky top-0 z-50 flex h-(--muk-header-height) w-full shrink-0 items-center border-b border-border border-t-(length:--muk-shell-navbar-accent-width) border-t-(--muk-shell-navbar-accent) bg-(--muk-shell-navbar-bg)"
     >
       <div
         className={cn(
@@ -261,23 +303,38 @@ export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: Si
           'flex min-h-(--muk-header-height) items-center gap-4',
         )}
       >
-        <Link href={brandHref} className="flex items-center transition-opacity hover:opacity-80">
+        <Link href={brandHref} className={siteBrandLinkClassName}>
           {brand}
         </Link>
 
-        <div className="ml-auto flex items-center gap-2 md:gap-3">
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-            <SiteDesktopNav key={pathname} navLinks={navLinks} pathname={pathname} />
+        <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-2 md:gap-3">
+          <nav
+            aria-label="Primary"
+            className="hidden min-w-0 max-w-full items-center gap-1 overflow-x-auto md:flex"
+          >
+            <SiteDesktopNav
+              key={locationKey}
+              navLinks={navLinks}
+              pathname={pathname}
+              search={search}
+            />
           </nav>
 
           {themeToggle}
 
           <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
             <SheetTrigger
-              className={cn(siteHeaderIconButtonClassName, 'md:hidden')}
-              render={<button type="button" />}
+              className="md:hidden"
+              render={
+                <Button
+                  type="button"
+                  variant="plain"
+                  size="icon-lg"
+                  className="rounded-none text-foreground"
+                />
+              }
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="size-5" />
               <span className="sr-only">Open site navigation</span>
             </SheetTrigger>
             <SheetContent
@@ -287,9 +344,10 @@ export function SiteNavBar({ brand, navLinks, themeToggle, brandHref = '/' }: Si
             >
               <SheetTitle className="sr-only">Site navigation</SheetTitle>
               <SiteMobileNav
-                key={pathname}
+                key={locationKey}
                 navLinks={navLinks}
                 pathname={pathname}
+                search={search}
                 onNavigate={() => setMobileNavOpen(false)}
               />
             </SheetContent>

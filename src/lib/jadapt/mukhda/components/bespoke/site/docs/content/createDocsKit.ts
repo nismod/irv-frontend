@@ -4,6 +4,7 @@ import type {
   DocsPageRef,
   DocsScopeDef,
   DocsSectionDef,
+  DocsSectionRef,
   LoadedDocScope,
   LoadedDocSection,
 } from '@/lib/mukhda/components/bespoke/site/docs/content/docsContentTypes';
@@ -22,12 +23,15 @@ function joinPosix(...parts: string[]): string {
  * Apps supply sections (or scopes + sections), relative markdown paths that
  * mirror the URL after `hubHref`, and a {@link DocsKitConfig.loadMarkdown}
  * loader (use {@link createDocsMarkdownLoaderFromGlob} when bundling with Vite):
- * - unscoped: `{section}/{page}.md`
- * - scoped: `{scope}/{section}/{page}.md`
+ * - unscoped nested article: `{section}/{page}.md`
+ * - unscoped leaf section: `{section}.md`
+ * - scoped nested article: `{scope}/{section}/{page}.md`
+ * - scoped leaf section: `{scope}/{section}.md`
  *
- * The kit owns href helpers, catalogue materialization, nav tree, trail, and
- * async markdown loading. Article display titles come from the markdown `#`
- * heading; rail/trail labels come from `navTitle`.
+ * A section with no child pages is the article. The kit owns href helpers,
+ * catalogue materialization, nav tree, trail, and async markdown loading.
+ * Article display titles come from the markdown `#` heading; rail/trail
+ * labels come from `navTitle` or the section title.
  */
 export function createDocsKit(config: DocsKitConfig) {
   const overviewLabel = config.overviewLabel ?? 'Overview';
@@ -46,6 +50,12 @@ export function createDocsKit(config: DocsKitConfig) {
     return ref.scopeId != null && ref.scopeId !== ''
       ? `${ref.scopeId}/${ref.section}/${ref.page}`
       : `${ref.section}/${ref.page}`;
+  }
+
+  function sectionRefKey(ref: DocsSectionRef): string {
+    return ref.scopeId != null && ref.scopeId !== ''
+      ? `${ref.scopeId}/${ref.section}`
+      : ref.section;
   }
 
   function requireScope(scopeId: string | undefined): DocsScopeDef {
@@ -89,8 +99,12 @@ export function createDocsKit(config: DocsKitConfig) {
     return `${sectionHref(ref.section, ref.scopeId)}/${ref.page}`;
   }
 
+  function findSectionDef(ref: DocsSectionRef): DocsSectionDef | null {
+    return sectionsFor(ref.scopeId).find((item) => item.id === ref.section) ?? null;
+  }
+
   function findPageDef(ref: DocsPageRef): { section: DocsSectionDef; page: DocsPageDef } | null {
-    const section = sectionsFor(ref.scopeId).find((item) => item.id === ref.section);
+    const section = findSectionDef(ref);
     if (section == null) {
       return null;
     }
@@ -161,10 +175,16 @@ export function createDocsKit(config: DocsKitConfig) {
   }
 
   function sectionBranch(section: LoadedDocSection): DocsNavNode {
-    return {
+    const node: DocsNavNode = {
       id: section.scopeId != null ? `${section.scopeId}-${section.id}` : section.id,
       label: section.title,
       href: section.href,
+    };
+    if (section.pages.length === 0) {
+      return node;
+    }
+    return {
+      ...node,
       children: section.pages.map((page) => ({
         id: page.href,
         label: page.title,
@@ -205,6 +225,15 @@ export function createDocsKit(config: DocsKitConfig) {
     return joinPosix(...parts);
   }
 
+  /** Relative markdown path for a leaf section article. */
+  function relativeSectionMarkdownPath(ref: DocsSectionRef): string {
+    const parts = [
+      ...(ref.scopeId != null && ref.scopeId !== '' ? [ref.scopeId] : []),
+      `${ref.section}.md`,
+    ];
+    return joinPosix(...parts);
+  }
+
   /**
    * Reads and splits the markdown note for a catalogue page.
    * Throws when the page is missing, marked `hasMarkdown: false`, or has no `#` title.
@@ -218,6 +247,21 @@ export function createDocsKit(config: DocsKitConfig) {
       throw new Error(`Documentation page ${pageRefKey(ref)} has no markdown file.`);
     }
     return config.loadMarkdown(relativeMarkdownPath(ref));
+  }
+
+  /**
+   * Reads and splits the markdown note for a leaf section.
+   * Throws when the section is missing, has child pages, or has no `#` title.
+   */
+  async function loadSectionDoc(ref: DocsSectionRef): Promise<DocSource> {
+    const section = findSectionDef(ref);
+    if (section == null) {
+      throw new Error(`No documentation section for ${sectionRefKey(ref)}.`);
+    }
+    if (section.pages.length > 0) {
+      throw new Error(`Documentation section ${sectionRefKey(ref)} is a hub, not an article.`);
+    }
+    return config.loadMarkdown(relativeSectionMarkdownPath(ref));
   }
 
   /**
@@ -328,6 +372,7 @@ export function createDocsKit(config: DocsKitConfig) {
     getScopes,
     getDocsNavTree,
     loadDoc,
+    loadSectionDoc,
     docsTrail,
   };
 }

@@ -1,7 +1,7 @@
 import { Maximize2 } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 
-import { ControlButton } from '../../generic/ControlButton';
+import { ControlButton } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
 
 type FitBoundsButtonProps = Omit<
   ComponentPropsWithoutRef<typeof ControlButton>,

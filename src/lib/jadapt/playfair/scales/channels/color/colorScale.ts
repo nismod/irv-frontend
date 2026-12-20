@@ -1,41 +1,26 @@
-/** Color channel builders — categorical, sequential, diverging, and threshold CSS encodings. */
+/** Color channel builders — sequential, diverging, and threshold CSS encodings. */
 
 import { formatThresholdBinLabels } from '@/lib/playfair/format/bounds/interval';
 import type { NumberFormatter } from '@/lib/playfair/format/spec/numberFormatSpec';
 
 import { resolveContinuousDomain } from '../../domain/continuousDomain';
 import { resolveDivergingDomain } from '../../domain/divergingDomain';
-import { resolveReferenceDomain } from '../../domain/referenceDomain';
 import { createScale } from '../../engine/createScale';
 import { createDivergingScale } from '../../engine/divergingScale';
 import { createSequentialScale } from '../../engine/sequentialScale';
-import {
-  DEFAULT_CATEGORICAL_FALLBACK,
-  DEFAULT_CATEGORICAL_PALETTE,
-} from '../../ramps/categoricalPalette';
 import {
   DEFAULT_DIVERGING_RAMP_ID,
   DEFAULT_SEQUENTIAL_RAMP_ID,
   resolveColorRampInterpolator,
 } from '../../ramps/colorRampCatalog';
+import type { ContinuousDomainSpec, DivergingDomainSpec } from '../../spec/domainSpec';
 import type {
-  ContinuousDomainSpec,
-  DivergingDomainSpec,
-  ReferenceDomainSpec,
-} from '../../spec/domainSpec';
-import type {
-  CategoricalColorScale,
   ColorLegendEntry,
   ColorStop,
   DivergingColorScale,
   SequentialColorScale,
   ThresholdColorScale,
 } from './colorScaleTypes';
-
-export type BuildCategoricalColorScaleOptions = {
-  palette?: readonly string[];
-  fallback?: string;
-};
 
 function sampleColorStops(
   domain: [number, number],
@@ -79,32 +64,6 @@ function buildLegendStepEntries(
 function legendStepsForDomain(domain: [number, number], getColor: (value: number) => string) {
   return (steps: number, formatValue: NumberFormatter) =>
     buildLegendStepEntries(domain, getColor, steps, formatValue);
-}
-
-/** Assigns stable palette colors to categories (sorted for determinism). */
-export function buildCategoricalColorScale(
-  categories: string[],
-  options: BuildCategoricalColorScaleOptions = {},
-): CategoricalColorScale {
-  const palette = options.palette ?? DEFAULT_CATEGORICAL_PALETTE;
-  const fallback = options.fallback ?? DEFAULT_CATEGORICAL_FALLBACK;
-  const unique = Array.from(
-    new Set(categories.map((category) => category.trim()).filter(Boolean)),
-  ).sort((left, right) => left.localeCompare(right));
-
-  const legendEntries = unique.map((label, index) => ({
-    id: label,
-    label,
-    color: palette[index % palette.length] ?? fallback,
-  }));
-
-  const lookup = new Map(legendEntries.map((entry) => [entry.label.toLowerCase(), entry.color]));
-
-  return {
-    kind: 'categorical',
-    getColor: (category) => lookup.get(category.trim().toLowerCase()) ?? fallback,
-    legendEntries,
-  };
 }
 
 export type BuildSequentialColorScaleOptions = {
@@ -181,42 +140,6 @@ export function buildDivergingColorScale(
 
   return {
     kind: 'diverging',
-    domain,
-    getColor,
-    sampleStops: (count) => sampleColorStops(domain, getColor, count),
-    legendSteps: legendStepsForDomain(domain, getColor),
-  };
-}
-
-export type BuildReferenceColorScaleOptions = {
-  referenceSpec: ReferenceDomainSpec;
-  rampId?: string;
-  clamp?: boolean;
-};
-
-/** Sequential color scale from zero to a reference maximum. */
-export function buildReferenceColorScale(
-  values: number[],
-  options: BuildReferenceColorScaleOptions,
-): SequentialColorScale | null {
-  const resolved = resolveReferenceDomain(values, options.referenceSpec);
-  if (!resolved) {
-    return null;
-  }
-
-  const { domain } = resolved;
-  const rampId = options.rampId ?? DEFAULT_SEQUENTIAL_RAMP_ID;
-  const interpolator = resolveColorRampInterpolator(rampId, 'sequential');
-  const scale = createSequentialScale({
-    domain,
-    interpolator,
-    clamp: options.clamp ?? true,
-  });
-
-  const getColor = (value: number) => scale(value);
-
-  return {
-    kind: 'sequential',
     domain,
     getColor,
     sampleStops: (count) => sampleColorStops(domain, getColor, count),

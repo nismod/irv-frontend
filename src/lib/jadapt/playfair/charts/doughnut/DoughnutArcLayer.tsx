@@ -1,8 +1,8 @@
 import type { PointerEvent } from 'react';
 
-import { CHART_COLORED_BAR_OPACITY } from '@/lib/playfair/charts/legend/chartLegendColors';
 import { isChartMarkChromeActive } from '@/lib/playfair/charts/shared/interaction/chartMarkChrome';
 import { chartSelectionStrokeProps } from '@/lib/playfair/charts/theme/chartStyleRecipes';
+import { CHART_COLORED_BAR_OPACITY } from '@/lib/playfair/legend/panel/chartLegendColors';
 
 import type { DoughnutArcDatum } from './layoutDoughnutArcs';
 import type { DoughnutPaintSegment } from './prepareDoughnutArcs';

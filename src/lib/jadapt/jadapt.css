@@ -1,13 +1,12 @@
 /*
- * Island stylesheet for IRV jadapt UI libs
+ * Stylesheet for IRV jadapt UI libs
  * (mukhda + playfair + portolano + pawehe).
  *
  * IRV house style: Inter / InterDisplay from `/fonts`, mukhda tokens, playfair
  * `--play-*` tokens, pawehe `--paw-*` tokens, semantic theme, and site-header
  * chrome. Portolano has no token sheet — MapLibre CSS loads from BaseMap.
- * Loaded by Storybook now; product routes may import the same file later. Do
- * not import from the global MUI shell (`src/index.css` / App) until a jadapt
- * surface needs it.
+ * Storybook and `AppChromeLayout` import this file. Do not import it from the
+ * global MUI shell (`src/index.css` / App).
  */
 
 @import 'tailwindcss';
@@ -19,12 +18,17 @@
 /* Pawehe aliases mukhda type; keep after mukhda tokens. */
 @import './pawehe/styles/tokens.css';
 
-/* Generate utilities only for the island and Storybook helpers. */
+/* Generate utilities for the jadapt libraries, Storybook helpers, and product
+ * surfaces that import this sheet (list each `pages/…` tree that uses Tailwind
+ * here). */
 @source "./mukhda/**/*.{ts,tsx,css}";
 @source "./playfair/**/*.{ts,tsx,css}";
 @source "./portolano/**/*.{ts,tsx,css}";
 @source "./pawehe/**/*.{ts,tsx,css}";
 @source "../../../.storybook/**/*.{ts,tsx}";
+@source "../../pages/national/**/*.{ts,tsx}";
+@source "../../pages/docs/**/*.{ts,tsx}";
+@source "../../pages/site/**/*.{ts,tsx}";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -84,7 +88,7 @@
   --font-ui: var(--font-ui-sans);
   --font-data: var(--font-ui-sans);
   --font-code: var(--font-ui-mono);
-  --font-brand: var(--font-ui-display);
+  --font-brand: var(--font-ui-sans);
   --font-sans: var(--font-ui);
   --font-mono: var(--font-code);
   --font-heading: var(--font-ui-display);
@@ -238,7 +242,8 @@
   --border: var(--muk-shell-navbar-bg);
 }
 
-[data-site-header] [aria-current='page'] {
+/* Current page links and current section triggers. */
+[data-site-header] :is([aria-current='page'], [aria-current='true']) {
   text-decoration: underline;
   text-underline-offset: 0.25em;
   text-decoration-thickness: 2px;

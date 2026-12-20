@@ -47,9 +47,9 @@ type ChartSectionProps = {
   legend?: ReactNode;
   /**
    * Meta-type StatCell readouts after View/Selected in the StatBlock copy
-   * column (Facility Count, National Protection Standard, …). Header→body
-   * gap separates them from the legend — not ChartFigure. Ranking expand is
-   * `footer`. Scoreboards without a legend still use StatBlock `metrics`.
+   * column. Header→body gap separates them from the legend — not ChartFigure.
+   * Ranking expand is `footer`. Scoreboards without a legend still use
+   * StatBlock `metrics`.
    */
   figures?: ReactNode;
   /** Content under the graphic — e.g. ranked-bar Show all / more / less. */
@@ -58,8 +58,9 @@ type ChartSectionProps = {
 };
 
 /**
- * Slotted chart panel: StatBlock chrome around ChartFigure.
- * Mount inside `ForegroundPanel` (or a tabbed panel body that supplies that frame).
+ * Chart-panel entry: StatBlock chrome around `ChartFigure`.
+ * Mount inside `ForegroundPanel` (or a tabbed panel body that supplies that
+ * frame). Prefer this over mounting `ChartFigure` directly.
  *
  * Panel taxonomy (top → bottom):
  * - `title` (+ `info` / busy / error / `action`) — identity

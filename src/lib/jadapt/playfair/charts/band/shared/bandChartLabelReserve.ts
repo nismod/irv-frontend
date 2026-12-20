@@ -49,8 +49,6 @@ export type BandChartPlotMarginFeatures = {
   /** Bar-end value labels to the right of horizontal bars. */
   hasBarEndValueLabels?: boolean;
   hasDualBarEndValueLabels?: boolean;
-  /** ContextBarChart always renders a primary + secondary bar-end pair. */
-  hasContextBarEndLabels?: boolean;
   /** Ranked-bar reference line labels above the plot. */
   hasReferenceLineLabels?: boolean;
   hasReferenceLineSublabels?: boolean;
@@ -343,9 +341,7 @@ export function resolveBandChartPlotMargins(
     margin.top = Math.min(margin.top, COMPACT_HORIZONTAL_TOP);
   }
 
-  if (features.hasContextBarEndLabels) {
-    margin.right = Math.max(margin.right, barEndValueLabelRightReserve(true));
-  } else if (features.hasDualBarEndValueLabels) {
+  if (features.hasDualBarEndValueLabels) {
     margin.right = Math.max(margin.right, barEndValueLabelRightReserve(true));
   } else if (features.hasBarEndValueLabels) {
     margin.right = Math.max(margin.right, barEndValueLabelRightReserve(false));
@@ -524,23 +520,6 @@ export function showsRankedValueBaselineLabel(
   }
 
   return !(referenceLines?.some((referenceLine) => Math.abs(referenceLine.value) <= 1e-9) ?? false);
-}
-
-export function contextBarPlotMarginFeatures(
-  orientation: ResolvedBandChartOrientation,
-  items: Array<{ sublabel?: string }>,
-): BandChartPlotMarginFeatures {
-  return {
-    orientation,
-    hasContextBarEndLabels: orientation === 'horizontal',
-    hasColumnTopValueLabels: orientation === 'vertical',
-    hasDualColumnTopValueLabels: orientation === 'vertical',
-    hasSlantedCategoryLabels: orientation === 'vertical',
-    hasCategorySublabels:
-      orientation === 'horizontal' && items.some((item) => Boolean(item.sublabel)),
-    hasValueBaselineLabel: orientation === 'horizontal',
-    ...rankedBarValueLabelReserveFeatures(orientation, items),
-  };
 }
 
 /** Stacked rows use the same end-label reserve as ranked bars (total at bar end). */

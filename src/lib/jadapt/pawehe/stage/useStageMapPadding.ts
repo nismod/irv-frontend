@@ -10,7 +10,7 @@ import { useViewportPadding } from '@/lib/portolano/viewport/useViewportPadding'
 
 type UseStageMapPaddingOptions = {
   mapRef: BaseMapRef;
-  /** SlotFrame viewport hole from `StageDashboard` `slotViewportRef`. */
+  /** SlotFrame viewport hole from `SplitPanel` `slotViewportRef`. */
   viewportRef: RefObject<HTMLElement | null>;
   chrome: StageMapPaddingChrome;
   /**

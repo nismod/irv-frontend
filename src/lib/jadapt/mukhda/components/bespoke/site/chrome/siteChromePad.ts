@@ -1,9 +1,9 @@
 /**
  * Horizontal inset shared by the sticky site header and footer **inner** row.
- * Grows by breakpoint. Kept as Tailwind steps so flush chrome stays
- * pixel-stable (do not replace with untested CSS-variable padding).
+ * IRV house inset is 32px on every breakpoint, matching the home heading band
+ * and the page footer.
  */
-export const siteChromePadXClassName = 'px-6 md:px-8 xl:px-12';
+export const siteChromePadXClassName = 'px-8';
 
 /**
  * Centered chrome content row. Uses `--muk-chrome-max-width` (default `none` =

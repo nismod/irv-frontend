@@ -17,6 +17,10 @@ export type UseHeldWhilePendingArgs<T> = {
    * transient error that should keep the last good frame).
    */
   pending: boolean;
+  /**
+   * Live value. Must keep a stable identity across re-renders when content
+   * is unchanged — otherwise render-time bag updates never converge.
+   */
   value: T;
   /** True when `value` may be captured as the next hold. */
   isCoherent: (value: T) => boolean;
@@ -24,8 +28,9 @@ export type UseHeldWhilePendingArgs<T> = {
 
 /**
  * React wrapper around {@link resolveHeldWhilePending}.
- * Bag state updates during render when the resolved bag changes (React
- * “adjust state when props change”) so render never reads a mutable ref.
+ * Bag updates during render when the resolved bag changes (React “adjust
+ * state when props change”). Callers must pass a referentially stable
+ * `value` when content is unchanged so the bag can settle.
  */
 export function useHeldWhilePending<T>({
   holdKey,
@@ -46,7 +51,7 @@ export function useHeldWhilePending<T>({
     bag,
   });
 
-  if (nextBag.lastKey !== bag.lastKey || nextBag.last !== bag.last) {
+  if (nextBag.lastKey !== bag.lastKey || !Object.is(nextBag.last, bag.last)) {
     setBag(nextBag);
   }
 

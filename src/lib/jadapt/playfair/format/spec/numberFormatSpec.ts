@@ -1,6 +1,6 @@
 /**
  * Declarative rules for turning numbers into display strings.
- * Compile with {@link createNumberFormatter} — the canonical formatting entry.
+ * Compile with createNumberFormatter; prefer resolveFormatter for surface-aware policy.
  */
 
 /** Compiled formatter: finite number in, display string out. Assumes finite input. */

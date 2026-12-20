@@ -398,8 +398,8 @@ export type ChoroplethMapReadout = {
  * Readout module for `StageHoverTooltip`. Polygon glyph when a scale is set.
  * Outline / no formatted value → `null` (title-only card).
  *
- * Prefer `readoutForDatum` when the product owns unit / dual policy (National
- * map hover + callout share one builder). Without it, uses `model.formatValue`
+ * Prefer `readoutForDatum` when the host owns unit / dual policy (map hover +
+ * callout share one builder). Without it, uses `model.formatValue`
  * and optional `title` (stories / simple fills).
  */
 export function choroplethHoverModule<T>(

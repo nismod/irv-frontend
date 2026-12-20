@@ -25,7 +25,3 @@ export function CustomBrushHandle({ x, height, isBrushActive }: BrushHandleRende
     </g>
   );
 }
-
-export function formatLabelValue(value: number, formatValue: (value: number) => string) {
-  return formatValue(Math.round(value));
-}

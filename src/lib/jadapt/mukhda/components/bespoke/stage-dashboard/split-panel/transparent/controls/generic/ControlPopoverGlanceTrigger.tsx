@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 
+import { controlButtonClassName } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlButton';
+import { ControlGlanceTooltip } from '@/lib/mukhda/components/bespoke/stage-dashboard/controls/ControlGlanceTooltip';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
-import { controlButtonClassName } from './ControlButton';
-import { ControlGlanceTooltip } from './ControlGlanceTooltip';
 import { ControlPopoverTrigger, controlPopoverTriggerClassName } from './ControlPopover';
 
 export type ControlPopoverGlanceTriggerProps = {

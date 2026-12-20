@@ -1,5 +1,6 @@
 import { X } from 'lucide-react';
 
+import { Button } from '@/lib/mukhda/components/shadcn/button';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
 import {
@@ -20,13 +21,15 @@ type DismissButtonProps = {
  */
 export function DismissButton({ onClick, ariaLabel = 'Remove' }: DismissButtonProps) {
   return (
-    <button
+    <Button
       type="button"
+      variant="plain"
+      size="icon"
       onClick={onClick}
       aria-label={ariaLabel}
-      className={cn(dismissButtonClassName, dismissButtonSizeClassName)}
+      className={cn(dismissButtonClassName, dismissButtonSizeClassName, 'rounded-none')}
     >
       <X className={dismissButtonIconClassName} />
-    </button>
+    </Button>
   );
 }

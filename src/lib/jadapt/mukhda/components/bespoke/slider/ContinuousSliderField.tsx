@@ -5,10 +5,17 @@ import { LabeledField } from '@/lib/mukhda/components/bespoke/field/LabeledField
 import { Slider } from '@/lib/mukhda/components/shadcn/slider';
 import { cn } from '@/lib/mukhda/utils/shadcn/utils';
 
-import { markedSliderLabelClassName } from './markedSliderDecorations';
 import { resolveContinuousPositionPercent, resolveStepLeftPercent } from './markedSliderLayout';
 import { normalizeSliderChangeValue } from './normalizeSliderChange';
-import { sliderFieldClassName, sliderFieldReadoutClassName } from './sliderFieldStyles';
+import {
+  markedSliderLabelClassName,
+  markedSliderLabelRowClassName,
+  sliderFieldClassName,
+  sliderFieldReadoutClassName,
+  type SliderFieldPresentation,
+} from './sliderFieldStyles';
+
+export type { SliderFieldPresentation };
 
 /** Decorative landmark under a continuous track (not the value model). */
 export type ContinuousSliderMark = {
@@ -37,6 +44,12 @@ type ContinuousSliderFieldProps = FieldInfoProps & {
   error?: ReactNode;
   invalid?: boolean;
   disabled?: boolean;
+  /**
+   * Landmark-label density under the track.
+   * Default is the dashboard `data` step. `reading` uses `label`.
+   * The header readout stays on the `label` step.
+   */
+  presentation?: SliderFieldPresentation;
 };
 
 /**
@@ -62,6 +75,7 @@ export function ContinuousSliderField({
   invalid,
   srLabel,
   disabled,
+  presentation = 'default',
 }: ContinuousSliderFieldProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
@@ -108,7 +122,7 @@ export function ContinuousSliderField({
             aria-valuetext={valueReadout}
           />
           {showMarks ? (
-            <div className="relative mt-1 h-4 w-full" aria-hidden>
+            <div className={markedSliderLabelRowClassName(presentation)} aria-hidden>
               {visibleMarks.map((mark) => {
                 const position = resolveContinuousPositionPercent(mark.value, min, max);
                 const isActive = Math.abs(clamped - mark.value) <= activeTolerance;
@@ -116,7 +130,7 @@ export function ContinuousSliderField({
                   <span
                     key={`${mark.value}-${mark.label}`}
                     className={cn(
-                      markedSliderLabelClassName,
+                      markedSliderLabelClassName(presentation),
                       isActive ? 'text-foreground' : 'text-muted-foreground',
                     )}
                     style={{

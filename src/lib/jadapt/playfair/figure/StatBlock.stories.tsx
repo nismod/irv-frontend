@@ -77,8 +77,8 @@ export const WithView = {
         view={
           <ChartViewCaption>
             <Button
-              variant="ghost"
-              className="h-auto cursor-pointer gap-1 rounded-none px-0 py-0 text-[length:var(--muk-type-size-body)] font-normal text-muted-foreground hover:bg-transparent hover:text-foreground active:bg-transparent dark:hover:bg-transparent dark:active:bg-transparent aria-pressed:bg-transparent"
+              variant="plain"
+              className="h-auto gap-1 rounded-none px-0 py-0 text-[length:var(--muk-type-size-body)] font-normal text-muted-foreground"
               aria-pressed={lowest}
               aria-label={lowest ? 'Show highest first' : 'Show lowest first'}
               onClick={() => setLowest((value) => !value)}
@@ -108,8 +108,8 @@ export const WithViewAndSelected = {
         view={
           <ChartViewCaption>
             <Button
-              variant="ghost"
-              className="h-auto cursor-pointer gap-1 rounded-none px-0 py-0 text-[length:var(--muk-type-size-body)] font-normal text-muted-foreground hover:bg-transparent hover:text-foreground active:bg-transparent dark:hover:bg-transparent dark:active:bg-transparent aria-pressed:bg-transparent"
+              variant="plain"
+              className="h-auto gap-1 rounded-none px-0 py-0 text-[length:var(--muk-type-size-body)] font-normal text-muted-foreground"
               aria-pressed={lowest}
               aria-label={lowest ? 'Show highest first' : 'Show lowest first'}
               onClick={() => setLowest((value) => !value)}
@@ -134,7 +134,7 @@ export const WithViewAndSelected = {
 } satisfies Story;
 
 /**
- * Metrics after subtitle, before View/Selected — national totals and similar
+ * Metrics after subtitle, before View/Selected — aggregate totals and similar
  * readouts that are not presentation controls.
  */
 export const WithMetricsAboveView = {
@@ -161,8 +161,8 @@ export const WithMetricsAboveView = {
         view={
           <ChartViewCaption>
             <Button
-              variant="ghost"
-              className="h-auto cursor-pointer gap-1 rounded-none px-0 py-0 text-[length:var(--muk-type-size-body)] font-normal text-muted-foreground hover:bg-transparent hover:text-foreground active:bg-transparent dark:hover:bg-transparent dark:active:bg-transparent aria-pressed:bg-transparent"
+              variant="plain"
+              className="h-auto gap-1 rounded-none px-0 py-0 text-[length:var(--muk-type-size-body)] font-normal text-muted-foreground"
               aria-pressed={lowest}
               aria-label={lowest ? 'Show highest first' : 'Show lowest first'}
               onClick={() => setLowest((value) => !value)}
@@ -255,7 +255,7 @@ export const Error = {
 } satisfies Story;
 
 const LONG_TITLE =
-  'National capital stock values disaggregated over gridded building density by administrative unit';
+  'Capital stock values disaggregated over gridded building density by administrative unit';
 
 export const BusyLongTitle = {
   args: {

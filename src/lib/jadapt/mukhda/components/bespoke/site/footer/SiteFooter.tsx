@@ -1,6 +1,8 @@
+import { ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { AppLink as Link } from '@/lib/mukhda/components/bespoke/link/AppLink';
+import { textLinkIconClassName } from '@/lib/mukhda/components/bespoke/link/textLinkStyles';
 import {
   siteChromeInnerClassName,
   siteChromePadXClassName,
@@ -23,7 +25,10 @@ export type { SiteFooterSponsor };
 export type SiteFooterLink = {
   href: string;
   label: string;
-  /** Opens in a new tab when true. */
+  /**
+   * Opens in a new tab when true. Draws a trailing external mark so the
+   * column label stays left-aligned. Footer columns stay chrome text.
+   */
   external?: boolean;
 };
 
@@ -50,10 +55,11 @@ type SiteFooterProps = {
 /**
  * Site footer: link columns + optional sponsors, then legal.
  *
- * Primary layout is **content-driven flex wrap** (any column / mark count —
- * no fixed `lg`/`xl` split):
- * - Link columns are one `flex-none` group (nowrap except `max-sm`) so they
- *   stay side-by-side instead of collapsing when marks appear.
+ * Primary layout is **content-driven wrap** (any column / mark count — no
+ * fixed `lg`/`xl` split):
+ * - Link columns are one `w-max max-w-full` wrap row from an `11rem` floor,
+ *   so the row wraps when that unwrapped width cannot fit. Sponsors still
+ *   drop first when the full column row fits beside them.
  * - Sponsors ({@link SiteFooterSponsors}): flush-end when sharing a row with
  *   columns; **centered** (`mx-auto`, not `w-full`) when the cluster drops to
  *   its own row so it can return beside columns when width returns; marks may
@@ -83,16 +89,16 @@ export function SiteFooter({ columns = [], sponsors = [], legal, className }: Si
         {hasColumns || hasSponsors ? (
           <div className="flex flex-wrap items-start gap-x-8 gap-y-(--muk-size-space-xl) md:gap-x-12 xl:gap-x-16">
             {hasColumns ? (
-              <div className="flex flex-none max-sm:flex-wrap sm:flex-nowrap gap-x-8 gap-y-(--muk-size-space-lg) md:gap-x-12 xl:gap-x-16">
+              <div className="flex w-max max-w-full min-w-0 flex-wrap gap-x-8 gap-y-(--muk-size-space-lg) md:gap-x-12 xl:gap-x-16">
                 {columns.map((column) => (
                   <div
                     key={column.title}
-                    className="flex min-w-[11rem] flex-col gap-(--muk-size-space-sm)"
+                    className="flex min-w-[11rem] max-w-full flex-col gap-(--muk-size-space-sm)"
                   >
                     <p className={typeClassName(siteChromeLabelType)}>{column.title}</p>
                     <ul className="flex flex-col gap-(--muk-size-space-xs)">
                       {column.links.map((link) => (
-                        <li key={`${column.title}-${link.href}`}>
+                        <li key={`${column.title}-${link.label}-${link.href}`}>
                           <FooterLink link={link} />
                         </li>
                       ))}
@@ -121,8 +127,21 @@ function FooterLink({ link }: { link: SiteFooterLink }) {
 
   if (link.external) {
     return (
-      <a href={link.href} className={className} target="_blank" rel="noreferrer noopener">
+      <a
+        href={link.href}
+        className={cn(className, 'inline-flex items-center gap-[0.2em]')}
+        target="_blank"
+        rel="noreferrer noopener"
+      >
         {link.label}
+        {/* Lucide ExternalLink sits low in its canvas. */}
+        <ExternalLink
+          aria-hidden
+          className={textLinkIconClassName({
+            flow: 'row',
+            className: '-translate-y-[1.5px]',
+          })}
+        />
       </a>
     );
   }

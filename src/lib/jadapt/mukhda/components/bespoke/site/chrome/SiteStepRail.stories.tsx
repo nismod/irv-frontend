@@ -2,30 +2,30 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { SiteStepRail, type SiteStepRailItem } from './SiteStepRail';
 
-const pipelineFixture: SiteStepRailItem[] = [
-  { label: 'Prepare', href: '/prepare', status: 'done' },
-  { label: 'Compute', href: '/compute', status: 'done' },
+const stepsFixture: SiteStepRailItem[] = [
+  { label: 'Overview', href: '/overview', status: 'done' },
+  { label: 'Details', href: '/details', status: 'done' },
   {
-    label: 'Cluster',
+    label: 'Review',
     status: 'current',
   },
   {
-    label: 'Validate',
-    href: '/validate',
+    label: 'Confirm',
+    href: '/confirm',
     status: 'ahead',
-    title: 'Usually after Cluster',
+    title: 'Available after Review',
   },
   {
-    label: 'Analyse',
-    href: '/analyse',
+    label: 'Publish',
+    href: '/publish',
     status: 'ahead',
-    title: 'Usually after Validate',
+    title: 'Available after Confirm',
   },
   {
-    label: 'Upload',
-    href: '/upload',
+    label: 'Done',
+    href: '/done',
     status: 'ahead',
-    title: 'Usually after Analyse',
+    title: 'Available after Publish',
   },
 ];
 
@@ -34,31 +34,31 @@ const meta = {
   title: 'components/bespoke/site/chrome/SiteStepRail',
   tags: ['autodocs'],
   args: {
-    items: pipelineFixture,
+    items: stepsFixture,
   },
 } satisfies Meta<typeof SiteStepRail>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Mid-pipeline: earlier steps done, later steps quieter but still linked. */
-export const MidPipeline: Story = {};
+/** Mid sequence: earlier steps done, later steps quieter but still linked. */
+export const MidSequence: Story = {};
 
 export const FirstStep: Story = {
   args: {
     items: [
-      { label: 'Prepare', status: 'current' },
+      { label: 'Overview', status: 'current' },
       {
-        label: 'Compute',
-        href: '/compute',
+        label: 'Details',
+        href: '/details',
         status: 'ahead',
-        title: 'Usually after Prepare',
+        title: 'Available after Overview',
       },
       {
-        label: 'Cluster',
-        href: '/cluster',
+        label: 'Review',
+        href: '/review',
         status: 'ahead',
-        title: 'Usually after Compute',
+        title: 'Available after Details',
       },
     ],
   },
@@ -67,9 +67,9 @@ export const FirstStep: Story = {
 export const LastStep: Story = {
   args: {
     items: [
-      { label: 'Prepare', href: '/prepare', status: 'done' },
-      { label: 'Compute', href: '/compute', status: 'done' },
-      { label: 'Upload', status: 'current' },
+      { label: 'Overview', href: '/overview', status: 'done' },
+      { label: 'Details', href: '/details', status: 'done' },
+      { label: 'Done', status: 'current' },
     ],
   },
 };

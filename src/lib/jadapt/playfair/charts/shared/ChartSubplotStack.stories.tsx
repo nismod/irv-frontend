@@ -4,9 +4,9 @@ import type { ComponentType } from 'react';
 import { ForegroundPanel } from '@/lib/mukhda/components/bespoke/foreground-panel/ForegroundPanel';
 import { BarChart } from '@/lib/playfair/charts/band/bar/BarChart';
 import { sharedBarValueDomain } from '@/lib/playfair/charts/band/bar/sharedBarValueDomain';
-import { CHART_SEGMENT_COLORS } from '@/lib/playfair/charts/legend/chartLegendColors';
-import { ChartLegendSizeItem } from '@/lib/playfair/charts/legend/ChartLegendSizeItem';
 import type { BarItem } from '@/lib/playfair/charts/shared/interaction/chartTypes';
+import { CHART_SEGMENT_COLORS } from '@/lib/playfair/legend/panel/chartLegendColors';
+import { ChartLegendSizeItem } from '@/lib/playfair/legend/panel/ChartLegendSizeItem';
 
 import { ChartStoryHost } from '@/.storybook/chartStoryFixtures';
 

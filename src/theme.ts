@@ -108,6 +108,9 @@ export const theme = createTheme({
     },
   },
   typography: {
+    // Matches `--font-ui-sans` in jadapt.css. A custom family also makes MUI drop its
+    // Roboto-tuned letter-spacing from every variant (CssBaseline puts body1 on `body`).
+    fontFamily: "'Inter', ui-sans-serif, system-ui, sans-serif",
     h1: {
       fontWeight: 600,
       fontFamily: 'InterDisplay, sans-serif',

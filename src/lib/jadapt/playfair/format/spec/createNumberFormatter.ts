@@ -1,8 +1,4 @@
-/**
- * Canonical number-formatting entry for playfair and consumers (pawehe legends,
- * chart axes/tooltips). Compile a {@link NumberFormatSpec}; do not add parallel
- * resolve/policy layers.
- */
+/** Compiles NumberFormatSpec into cached NumberFormatter functions. */
 
 import { formatCompact, formatSignedCompact } from '../engine/compact';
 import { createD3Formatter } from '../engine/d3Format';

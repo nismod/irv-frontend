@@ -3,7 +3,7 @@
 Integration layer for spatial dashboards — session, URL sync, stage joins, and
 recipes that compose mukhda, playfair, and portolano.
 
-Import as `@/lib/pawehe/...` (resolves to this island folder).
+Import as `@/lib/pawehe/...` (resolves to this folder).
 
 ## Owns
 
@@ -57,3 +57,6 @@ mukhda ← portolano
 ## Develop
 
 Review in Storybook (`pawehe` sidebar group): `npm run storybook`
+
+`StageTerracottaLegend` Stretch needs `ARM_MAP_DEMO_ORIGIN` (same tile proxy as
+portolano).
